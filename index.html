@@ -619,19 +619,22 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
     ]);
     const app = initializeApp(CFG);
     const db = fs.getFirestore(app), auth = au.getAuth(app);
+    // Firestore не приймає вкладені масиви, тому кожен документ зберігаємо як один JSON-рядок
+    const pack = o => ({json: JSON.stringify(o)});
+    const unpack = d => { if(!d) return null; if(typeof d.json === "string"){ try{ return JSON.parse(d.json); }catch(e){ return null; } } return d; };
     return {
       online: true,
       watch(onState, onParty, onError){
-        fs.onSnapshot(fs.doc(db, "public", "state"), s => onState(s.exists() ? s.data() : {}), onError);
-        fs.onSnapshot(fs.collection(db, "party"), qs => { const o = {}; qs.forEach(d => o[d.id] = d.data()); onParty(o); }, onError);
+        fs.onSnapshot(fs.doc(db, "public", "state"), s => onState(s.exists() ? (unpack(s.data()) || {}) : {}), onError);
+        fs.onSnapshot(fs.collection(db, "party"), qs => { const o = {}; qs.forEach(d => { const v = unpack(d.data()); if(v) o[d.id] = v; }); onParty(o); }, onError);
       },
-      saveState: s => fs.setDoc(fs.doc(db, "public", "state"), s),
-      saveHero: (id, d) => fs.setDoc(fs.doc(db, "party", id), d),
+      saveState: s => fs.setDoc(fs.doc(db, "public", "state"), pack(s)),
+      saveHero: (id, d) => fs.setDoc(fs.doc(db, "party", id), pack(d)),
       onAuth: cb => au.onAuthStateChanged(auth, u => cb(u ? {email: u.email} : null)),
       login: (e, p) => au.signInWithEmailAndPassword(auth, e, p),
       logout: () => au.signOut(auth),
-      async loadCampaign(){ const s = await fs.getDoc(fs.doc(db, "dm", "campaign")); return s.exists() ? s.data() : null; },
-      saveCampaign: c => fs.setDoc(fs.doc(db, "dm", "campaign"), c)
+      async loadCampaign(){ const s = await fs.getDoc(fs.doc(db, "dm", "campaign")); return s.exists() ? unpack(s.data()) : null; },
+      saveCampaign: c => fs.setDoc(fs.doc(db, "dm", "campaign"), pack(c))
     };
   }
   function localStore(){
@@ -1110,12 +1113,13 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
       catch(e){ toast("Не вдалося прочитати картинку."); }
     }
     if(t.id === "campFile" && t.files[0]){
+      let c = null;
+      try{ c = JSON.parse(await t.files[0].text()); }catch(e){}
+      if(!c || !c.paths || !c.paths.length || !c.paths[0].steps){ toast("Це не файл сюжету кампанії."); t.value = ""; return; }
       try{
-        const c = JSON.parse(await t.files[0].text());
-        if(!c.paths || !c.paths.length || !c.paths[0].steps) throw new Error("bad");
         await store.saveCampaign({paths: c.paths}); campaign = {paths: c.paths}; toast("Сюжет завантажено. Тепер ви керуєте шляхами.");
         route(false);
-      }catch(e){ toast(e.code === "permission-denied" ? "Цей акаунт не має прав майстра." : "Це не файл сюжету кампанії."); }
+      }catch(e){ toast(e.code === "permission-denied" ? "Цей акаунт не має прав майстра: перевірте пошту в правилах Firestore." : "Не вдалося зберегти сюжет: " + (e.code || e.message)); }
       t.value = "";
     }
   });
