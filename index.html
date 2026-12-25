@@ -517,6 +517,16 @@ body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 @media (max-width:900px){.hcard,.hcard>img{height:112px}.charv{background:none}.hs-pic{height:auto;background:none}.hs-pic::before{display:none}.hs-pic>div:not(.hs-ac){background:none}.hs-pic>img,.hs-pic>.noimg{border-radius:0;box-shadow:0 0 0 1px var(--gold)}.hs-top{border-bottom:1px solid #6b5a3a;background:#0e0c0a}.hs-ac svg{color:#3a2f20}
   .now{border:0}.map .lab{font-size:34px}.gate-t h1{font-size:34px}.btn{font-size:16px}.top .t{font-size:17px}.donemark{opacity:.35}}
 .kb-pick,.kbadd,.ce-file,.modal-act button[type=submit],.noimg{font-weight:400;letter-spacing:.04em;border-radius:0;border-color:var(--ink-3)}.leaf h3{clear:both}.back{white-space:nowrap}.story{display:flow-root}
+.iwt{width:58px;margin-left:4px;padding:2px 6px;font:inherit;color:var(--lt);background:#0b0908;border:1px solid #4d402b}
+@media (max-width:900px){.iwt{font-size:16px}}
+
+.hs-cam{position:absolute;z-index:3;right:12px;top:12px;display:flex;align-items:center;gap:8px;min-height:40px;padding:4px 13px;background:rgba(10,8,6,.82);border:1px solid var(--gold);color:var(--gold-hi);font-size:16px}.hs-cam:hover{background:#2a221a}
+.ph-box{width:min(680px,100%);max-height:calc(100dvh - 32px);overflow-y:auto}.ph-in{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:22px;align-items:start}
+.ph-st{display:grid;place-items:center;background:#080706;border:1px solid #4d402b;min-height:180px}#phStage{position:relative;cursor:crosshair;line-height:0}#phStage img{max-width:100%;max-height:46vh}#phStage i{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border:2px solid #fff0cc;box-shadow:0 0 0 2px #1a0d06,0 0 16px #f0a050;transform:rotate(45deg);pointer-events:none}
+#phPrev{display:grid;grid-template-columns:1fr 74px;gap:10px;align-items:start}#phPrev span{overflow:hidden;border:1px solid #6b5a3a;display:block}#phPrev img{width:100%;height:100%;object-fit:cover;display:block}#phPrev .a{height:160px;grid-row:1/3;aspect-ratio:auto}#phPrev .b{all:unset;display:block;overflow:hidden;border:1px solid #6b5a3a;height:84px}#phPrev .c{height:66px}
+.ph-act{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}.ph-act label{margin:0;padding:0;position:relative}.ph-act label>span{padding:9px 16px;font-size:17px}.ce-file:focus-within{outline:2px solid var(--gold-hi);outline-offset:2px}
+@media (max-width:900px){.hs-cam{left:0;top:0;right:auto;width:50px;height:50px;min-height:0;padding:0;background:none;border:0;justify-content:flex-end;align-items:flex-end}.hs-cam span{display:none}.hs-cam svg{width:22px;height:22px;padding:3px;background:#0b0908;border:1px solid var(--gold);margin:0 -7px -5px 0}.hs-cam:hover{background:none}
+  .ph-in{grid-template-columns:1fr}#phPrev{grid-template-columns:1fr 74px 74px}#phPrev .a{height:84px;grid-row:auto}#phPrev .c{height:84px}#phStage img{max-height:38vh}}
 
 </style>
 </head>
@@ -554,6 +564,7 @@ body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
       <path d="M16 12H104V128L98 140 93 126 86 152 78 138 70 164 62 148 55 172 47 146 40 158 33 134 26 144 16 122Z" fill="currentColor"/><path d="M16 12H104V128L98 140 93 126 86 152 78 138 70 164 62 148 55 172 47 146 40 158 33 134 26 144 16 122Z" fill="url(#cloth)"/>
       <path d="M22 18H98V112H22Z" fill="none" stroke="#c7a765" stroke-opacity=".45" stroke-width="1.5"/></symbol>
     <linearGradient id="cloth" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".2" stop-color="#fff" stop-opacity=".07"/><stop offset=".42" stop-color="#000" stop-opacity=".35"/><stop offset=".62" stop-color="#fff" stop-opacity=".09"/><stop offset=".8" stop-color="#000" stop-opacity=".3"/><stop offset="1" stop-color="#000" stop-opacity=".65"/></linearGradient>
+    <symbol id="cam" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v11H3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor"/></symbol>
     <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></symbol>
     <symbol id="i-vol" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
@@ -627,6 +638,12 @@ body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 <div id="roll" class="roll" role="status" aria-live="polite"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+<div id="photoModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="photoH">
+  <div class="modal-box ph-box"><h2 id="photoH">Фото</h2>
+    <p>Виберіть фото, а потім натисніть на обличчя: воно завжди буде в кадрі.</p>
+    <div class="ph-in"><div class="ph-st"><div id="phStage"></div></div><div id="phPrev" aria-hidden="true"></div></div>
+    <div class="ph-act"><label class="ce-file" ><input type="file" id="phFile" accept="image/*"><span id="phPick" tabindex="-1">Вибрати фото</span></label><button type="button" class="b f" id="phSave">Зберегти</button><button type="button" class="link" id="phBack">Повернути початкове</button><button type="button" class="link" data-phclose>Скасувати</button></div></div>
+</div>
 <div id="loginModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="loginH">
   <form class="modal-box" id="loginForm">
     <h2 id="loginH">Вхід майстра</h2>
@@ -864,6 +881,191 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
     const p = META.find(x => x.id === state.last && done(x.id)) || META.filter(x => done(x.id)).sort((a,b) => done(b.id) - done(a.id))[0];
     return p ? {p, n: done(p.id)} : null;
   }
+  /* прапори домів: viewBox 0 0 400 600 */
+  const FLAGDEFS = `<linearGradient id="fgold" x2=".3" y2="1"><stop offset="0" stop-color="#f6e2ac"/><stop offset=".45" stop-color="#c99b4a"/><stop offset="1" stop-color="#8a6126"/></linearGradient>
+    <linearGradient id="fsilv" x2=".2" y2="1"><stop offset="0" stop-color="#f4f2ea"/><stop offset=".5" stop-color="#b9bcc0"/><stop offset="1" stop-color="#747c88"/></linearGradient>
+    <linearGradient id="fred" x2="0" y2="1"><stop offset="0" stop-color="#a3231a"/><stop offset="1" stop-color="#5a0f0c"/></linearGradient>
+    <linearGradient id="fblue" x2="0" y2="1"><stop offset="0" stop-color="#1f4a9c"/><stop offset="1" stop-color="#0d2458"/></linearGradient>
+    <linearGradient id="ffold"><stop offset="0" stop-color="#000" stop-opacity=".5"/><stop offset=".14" stop-color="#fff" stop-opacity=".1"/><stop offset=".3" stop-color="#000" stop-opacity=".28"/><stop offset=".47" stop-color="#fff" stop-opacity=".1"/><stop offset=".64" stop-color="#000" stop-opacity=".24"/><stop offset=".82" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#000" stop-opacity=".58"/></linearGradient>
+    <linearGradient id="fgrime" x2="0" y2="1"><stop offset=".5" stop-color="#0a0605" stop-opacity="0"/><stop offset="1" stop-color="#0a0605" stop-opacity=".72"/></linearGradient>
+    <linearGradient id="fbone" x2=".25" y2="1"><stop offset="0" stop-color="#f3e8cd"/><stop offset=".55" stop-color="#cdb891"/><stop offset="1" stop-color="#8d7550"/></linearGradient><radialGradient id="fhalo" cx=".5" cy=".4" r=".55"><stop offset="0" stop-color="#c23a22" stop-opacity=".55"/><stop offset="1" stop-color="#1a0605" stop-opacity=".55"/></radialGradient>
+    <clipPath id="fcloth"><path d="M30 26H370V462L352 500 338 456 318 536 296 484 272 566 246 508 220 590 196 512 170 556 148 488 122 540 100 470 74 516 52 462 30 492Z"/></clipPath>`;
+  const CLOTH = "M30 26H370V462L352 500 338 456 318 536 296 484 272 566 246 508 220 590 196 512 170 556 148 488 122 540 100 470 74 516 52 462 30 492Z";
+  const SWORD = `<path d="M-9 -84H9L7 118L0 142L-7 118Z" fill="url(#fsilv)" stroke="#221815" stroke-width="2.5"/><path d="M0 -80V128" stroke="#5e6570" stroke-width="2.5"/>
+    <path d="M-52 -98Q-56 -84 -46 -80L-12 -86H12L46 -80Q56 -84 52 -98L12 -104H-12Z" fill="url(#fgold)" stroke="#2a1508" stroke-width="2.5"/><path d="M-7 -104H7V-150H-7Z" fill="#33201a" stroke="#c99b4a" stroke-width="2"/><path d="M-7 -115L7 -121M-7 -127L7 -133M-7 -139L7 -145" stroke="#c99b4a" stroke-width="2"/><circle cy="-161" r="13" fill="url(#fgold)" stroke="#2a1508" stroke-width="2.5"/>`;
+  const CROWN = `<path d="M-74 34L-90 -34L-48 -2L-30 -58L0 -14L30 -58L48 -2L90 -34L74 34Z" fill="url(#fgold)" stroke="#2a1508" stroke-width="3" stroke-linejoin="round"/><path d="M-74 34H74V52H-74Z" fill="url(#fgold)" stroke="#2a1508" stroke-width="3"/>
+    <g fill="#f6e2ac" stroke="#2a1508" stroke-width="2"><circle cx="-90" cy="-38" r="7"/><circle cx="90" cy="-38" r="7"/><circle cx="-30" cy="-63" r="8"/><circle cx="30" cy="-63" r="8"/></g><g fill="#7a1512" stroke="#2a1508" stroke-width="1.5"><path d="M0 35L9 43L0 51L-9 43ZM-42 36L-34 43L-42 50L-50 43ZM42 36L50 43L42 50L34 43Z"/></g>`;
+  const star = (x, y, r) => `<path d="${Array.from({length:10}, (_,i) => { const a = Math.PI * i / 5 - Math.PI / 2, k = i % 2 ? r * .4 : r; return (i ? "L" : "M") + (x + k * Math.cos(a)).toFixed(1) + " " + (y + k * Math.sin(a)).toFixed(1); }).join("")}Z" fill="url(#fgold)" stroke="#1b1405" stroke-width="1.5"/>`;
+  function thorns(R){
+    let o = `<circle r="${R}" fill="none" stroke="#2a1508" stroke-width="13"/><circle r="${R}" fill="none" stroke="url(#fgold)" stroke-width="8"/>`;
+    for(let i = 0; i < 28; i++) o += `<path transform="rotate(${i * 360 / 28})" d="M-7 ${-R}Q0 ${-R - (i % 2 ? 24 : -20)} 12 ${-R - (i % 2 ? 26 : -22)}Q6 ${-R - (i % 2 ? 8 : -8)} 7 ${-R}Z" fill="#c99b4a" stroke="#2a1508" stroke-width="1.5"/>`;
+    return o;
+  }
+  function eagle(){
+    const F = (x, y, a, l, w) => `<path transform="translate(${x} ${y}) rotate(${a})" d="M${-w} 0C${-w * 1.3} ${l * .5} ${-w * .6} ${l * .85} ${w * .5} ${l}C${w * 1.1} ${l * .75} ${w * 1.2} ${l * .4} ${w} 0Z" fill="url(#fsilv)" stroke="#141b28" stroke-width="2.2"/>`;
+    let wing = "";
+    [[96,-86,-158,46],[100,-76,-138,58],[98,-64,-116,66],[92,-52,-94,72],[83,-41,-73,78],[72,-32,-54,82],[59,-24,-37,82],[45,-16,-22,78],[31,-8,-10,66]].forEach(([x,y,a,l]) => wing += F(x, y, a, l, 9));
+    [[82,-62,-84,34],[72,-52,-66,36],[60,-43,-50,37],[47,-34,-36,37],[34,-26,-24,35]].forEach(([x,y,a,l]) => wing += F(x, y, a, l, 8));
+    wing += `<path d="M12 -28C30 -44 46 -56 62 -72C74 -92 90 -106 104 -98C112 -88 104 -70 88 -60C66 -48 46 -34 32 -14L14 2Z" fill="url(#fsilv)" stroke="#141b28" stroke-width="2.6"/><path d="M34 -36C54 -50 74 -64 92 -86" fill="none" stroke="#5a6472" stroke-width="2.4"/>`;
+    const tail = [-40,-27,-14,40,27,14,0].map(a => F(0, 58, a, 82 - Math.abs(a) * .35, 9)).join("");
+    const leg = `<path d="M8 48L26 62L30 78L44 74L38 84L48 94L34 91L32 104L24 90L14 96L19 82L12 68L2 60Z" fill="url(#fgold)" stroke="#141b28" stroke-width="2.2" stroke-linejoin="round"/>`;
+    return `${tail}${leg}<g transform="scale(-1 1)">${leg}</g><g>${wing}</g><g transform="scale(-1 1)">${wing}</g>
+      <path d="M-13 -62L-20 -44L-16 -44L-25 -24L-20 -24L-26 0C-26 30 -12 54 0 72C12 54 26 30 26 0L20 -24L25 -24L16 -44L20 -44L14 -62Z" fill="url(#fsilv)" stroke="#141b28" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M-14 -20L-7 -11L0 -20L7 -11L14 -20M-16 -2L-8 8L0 -2L8 8L16 -2M-13 17L-6 26L0 17L6 26L13 17M-7 36L0 45L7 36" fill="none" stroke="#5a6472" stroke-width="2.6"/>
+      <path d="M-13 -60L-22 -72L-14 -72L-20 -86L-10 -84C-8 -98 8 -106 22 -100C36 -99 48 -90 46 -68C40 -78 32 -78 25 -76C18 -72 15 -66 14 -60Q0 -50 -13 -60Z" fill="url(#fsilv)" stroke="#141b28" stroke-width="2.6" stroke-linejoin="round"/>
+      <path d="M22 -100C38 -100 50 -90 46 -66C41 -78 32 -78 24 -77Q29 -88 22 -100Z" fill="url(#fgold)" stroke="#141b28" stroke-width="2.2" stroke-linejoin="round"/><path d="M4 -93L20 -88L12 -83Z" fill="#141b28"/>`;
+  }
+  const HELM = `<path d="M-70 -66Q0 -96 70 -66L80 26L46 102L0 132L-46 102L-80 26Z" fill="#0d0908" stroke="#0d0908" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M-70 -66Q0 -96 0 -82V132L-46 102L-80 26Z" fill="#3a3230"/><path d="M0 -82Q30 -84 70 -66L80 26L46 102L0 132Z" fill="#1d1716"/>
+    <path d="M-80 26L-46 102L0 132V96L-32 74L-56 22Z" fill="#231c1b"/><path d="M80 26L46 102L0 132V96L32 74L56 22Z" fill="#110c0b"/>
+    <path d="M-70 -66Q0 -96 70 -66L80 26L46 102L0 132L-46 102L-80 26Z" fill="none" stroke="url(#fgold)" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M-76 -22L-9 -14V-86H9V-14L76 -22L78 6L9 16V118L0 126L-9 118V16L-78 6Z" fill="url(#fgold)" stroke="#1a0d08" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M-66 -12L-16 -5V5L-67 -2Z" fill="#e0301e" stroke="#1a0503" stroke-width="4"/><path d="M66 -12L16 -5V5L67 -2Z" fill="#e0301e" stroke="#1a0503" stroke-width="4"/>
+    <g fill="#050303" stroke="#6b5230" stroke-width="1.5">${[[24,36],[42,34],[24,54],[40,52],[24,72]].map(([x,y]) => `<path d="M${x} ${y-6}L${x+5} ${y}L${x} ${y+6}L${x-5} ${y}ZM${-x} ${y-6}L${-x+5} ${y}L${-x} ${y+6}L${-x-5} ${y}Z"/>`).join("")}</g>`;
+  // чіткі грані: ліва половина світліша, права в тіні
+  const G1 = "#f0d08a", G2 = "#c08f41", G3 = "#8a5f25", INK = "#120806";
+  function bull(){
+    const half = (a, b, c) => `<path d="M28 -60L52 -72L92 -78L116 -100L124 -148L146 -98L132 -56L94 -36L56 -36Z" fill="${a}"/><path d="M92 -78L116 -100L124 -148L146 -98L132 -56Z" fill="${b}"/>
+      <path d="M54 -30L104 -22L82 0L50 -4Z" fill="${b}"/><path d="M0 -66L30 -60L56 -34L48 6L34 58L0 40Z" fill="${a}"/><path d="M56 -34L48 6L34 58L20 20L30 -30Z" fill="${b}"/>
+      <path d="M0 40L34 58L30 94L16 112L0 112Z" fill="${c}"/><path d="M14 -4L44 -22L40 0L22 6Z" fill="${INK}"/><path d="M10 82L24 74L22 90Z" fill="${INK}"/>`;
+    return `<g stroke="${INK}" stroke-width="3" stroke-linejoin="round"><g>${half(G2, G3, G3)}</g><g transform="scale(-1 1)">${half(G1, G2, G2)}</g><path d="M0 -66L16 -34L0 24L-16 -34Z" fill="#a3231a"/></g>
+      <circle cy="122" r="21" fill="none" stroke="${INK}" stroke-width="13"/><circle cy="122" r="21" fill="none" stroke="#d9d6cf" stroke-width="7"/>`;
+  }
+  function blade(){
+    return `<g stroke="${INK}" stroke-width="3" stroke-linejoin="round">
+      <path d="M0 -40H-17V124L0 166Z" fill="#f1eee6"/><path d="M0 -40H17V124L0 166Z" fill="#8d9099"/>
+      <path d="M0 -62L-96 -62L-80 -34L-22 -26L0 -12Z" fill="${G1}"/><path d="M0 -62L96 -62L80 -34L22 -26L0 -12Z" fill="${G2}"/>
+      <path d="M0 -74H-78L-94 -140L-48 -104L0 -172Z" fill="${G1}"/><path d="M0 -74H78L94 -140L48 -104L0 -172Z" fill="${G2}"/>
+      <path d="M0 -136L15 -110L0 -84L-15 -110Z" fill="#a3231a"/></g>
+      <g fill="none" stroke="${INK}" stroke-width="15"><path d="M-112 34L-42 34M112 34L42 34M-92 72L-42 72M92 72L42 72M-72 110L-42 110M72 110L42 110" /></g><g fill="none" stroke="${G2}" stroke-width="8"><path d="M-110 34L-44 34M110 34L44 34M-90 72L-44 72M90 72L44 72M-70 110L-44 110M70 110L44 110"/></g>`;
+  }
+  function bull(){
+    const G = 'stroke="#d7ab5a" stroke-width="3" stroke-linejoin="round"';
+    const link = (t) => { const x = 14 + 104 * t, y = 128 + 34 * Math.sin(Math.PI * t * .9) - 62 * t * t, a = Math.atan2(34 * Math.PI * .9 * Math.cos(Math.PI * t * .9) - 124 * t, 104) * 57.3; return [x, y, a]; };
+    const chain = Array.from({length: 9}, (_,i) => { const [x,y,a] = link(i / 8); return i % 2 ? `<path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})" d="M-10 0H10" stroke="#1d0d08" stroke-width="9" stroke-linecap="round"/><path transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})" d="M-10 0H10" stroke="#d7ab5a" stroke-width="5" stroke-linecap="round"/>` : `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})" fill="none"><ellipse rx="11" ry="7" stroke="#1d0d08" stroke-width="8"/><ellipse rx="11" ry="7" stroke="#d7ab5a" stroke-width="4"/></g>`; }).join("");
+    const half = `${chain}
+      <path d="M46 -40L92 -50L120 -30L96 -10L52 -10Z" fill="#17100f" ${G}/><path d="M60 -30L92 -38L106 -29L90 -19L60 -20Z" fill="#4a1512"/>
+      <path d="M12 -58L14 -92C36 -100 62 -98 82 -112C104 -128 108 -150 96 -182C126 -160 136 -126 122 -100C106 -72 72 -62 38 -54Z" fill="url(#fsilv)" stroke="#1d0d08" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M26 -94L32 -60M42 -98L52 -62M60 -100L74 -70" stroke="#5e6570" stroke-width="3"/><path d="M96 -182C126 -160 136 -126 122 -100L104 -122C110 -142 106 -160 96 -182Z" fill="url(#fgold)" stroke="#1d0d08" stroke-width="3"/>`;
+    const face = `<path d="M0 -70L30 -68L52 -46L56 -14L44 16L34 54L42 80L32 106L14 120H0Z" fill="#17100f"/>
+      <path d="M0 -70L30 -68L52 -46L56 -14L44 16L34 54L42 80L32 106L14 120H0" fill="none" ${G}/>
+      <path d="M0 -44L16 -30L22 6L14 52L0 62Z" fill="#33211d"/><path d="M0 -44L16 -30L22 6L14 52L0 62" fill="none" stroke="#8a6126" stroke-width="2"/>
+      <path d="M8 -36L22 -46L54 -28L52 -14L24 -20Z" fill="#241816" stroke="#d7ab5a" stroke-width="2.4" stroke-linejoin="round"/><path d="M23 -13L49 -8L38 3L26 0Z" fill="#ffb347" stroke="#e0502a" stroke-width="2.5"/>
+      <path d="M36 20L28 52M46 -2L38 26" stroke="#8a6126" stroke-width="2"/><path d="M11 84Q14 70 28 74Q34 84 25 94Q16 96 11 84Z" fill="#060303" stroke="#d7ab5a" stroke-width="2.4"/><path d="M0 66L14 60L34 58" fill="none" stroke="#8a6126" stroke-width="2"/>`;
+    return `<g>${half}</g><g transform="scale(-1 1)">${half}</g><g>${face}</g><g transform="scale(-1 1)">${face}</g><path d="M0 -62L9 -50L0 -30L-9 -50Z" fill="#a3231a" stroke="#d7ab5a" stroke-width="2.4"/>
+      <circle cy="116" r="19" fill="none" stroke="#1d0d08" stroke-width="12"/><circle cy="116" r="19" fill="none" stroke="url(#fgold)" stroke-width="7"/><g transform="translate(0 -96) scale(.56)">${CROWN}</g>`;
+  }
+  function aurochs(){
+    const O = 'stroke="#1a0d09" stroke-width="3" stroke-linejoin="round"';
+    // ланцюг від рогу до леза
+    const chain = Array.from({length:15}, (_,i) => { const t = (i + .5) / 15, u = 1 - t, X = [122,128,70,0], Y = [-46,60,128,118], B = A => u*u*u*A[0] + 3*u*u*t*A[1] + 3*u*t*t*A[2] + t*t*t*A[3], D = A => 3*u*u*(A[1]-A[0]) + 6*u*t*(A[2]-A[1]) + 3*t*t*(A[3]-A[2]);
+      return `<g transform="translate(${B(X).toFixed(1)} ${B(Y).toFixed(1)}) rotate(${(Math.atan2(D(Y), D(X)) * 57.3).toFixed(1)})">${i % 2 ? `<path d="M-9 0H9" stroke="#1a0d09" stroke-width="9" stroke-linecap="round"/><path d="M-9 0H9" stroke="#c99b4a" stroke-width="4.5" stroke-linecap="round"/>` : `<ellipse rx="10.5" ry="6.5" fill="none" stroke="#1a0d09" stroke-width="8"/><ellipse rx="10.5" ry="6.5" fill="none" stroke="#c99b4a" stroke-width="4"/>`}</g>`; }).join("");
+    const half = `<path d="M36 -58C74 -58 108 -64 118 -104C123 -128 114 -150 96 -170C142 -146 160 -98 138 -58C120 -28 82 -18 48 -26Z" fill="url(#fgold)" ${O}/>
+      <path d="M62 -59Q70 -42 64 -25M82 -62Q94 -46 88 -29M100 -72Q116 -58 112 -42M113 -88Q130 -80 132 -64M119 -108Q136 -106 142 -92M117 -128Q130 -130 138 -120" fill="none" stroke="#5a3513" stroke-width="3"/>
+      <path d="M42 -34L78 -30L92 -14L70 -12L50 -14Z" fill="url(#fbone)" ${O}/>`;
+    const sk = "C22 -68 42 -62 52 -44L66 -26C62 -10 52 -2 46 8C44 34 34 54 32 80C36 92 30 110 16 116L9 108L0 118";
+    const face = `<path d="M0 -62${sk}Z" fill="url(#fbone)" ${O}/>
+      <path d="M22 -26L56 -30C56 -14 46 0 30 0C22 -4 18 -14 22 -26Z" fill="#120706" stroke="#1a0d09" stroke-width="2"/><circle cx="37" cy="-15" r="5" fill="#e8622c"/><circle cx="37" cy="-15" r="2" fill="#ffe2a8"/>
+      <path d="M6 82C10 70 20 70 22 80C22 92 14 100 7 98Z" fill="#120706"/>
+      <path d="M12 -46L46 -36M40 14C32 30 26 44 25 62M10 4L16 40" fill="none" stroke="#7c6747" stroke-width="2.6"/>`;
+    const both = h => h + `<g transform="scale(-1 1)">${h}</g>`;
+    return `<g transform="translate(0 -14) scale(1.24)">${SWORD}</g>${both(half)}${both(chain)}${both(face)}<path d="M0 -40L-4 -18L3 0L-3 22L2 44" fill="none" stroke="#5a4830" stroke-width="2.6"/><path d="M0 48V112" stroke="#7c6747" stroke-width="2.2"/><g transform="translate(0 -88) scale(.62)">${CROWN}</g>`;
+  }
+  function flagArt(kind){
+    const red = kind !== "est", body = kind === "valC" ? `<path d="M30 26H370V600H30Z" fill="url(#fhalo)"/><path d="M30 26H92V600H30ZM308 26H370V600H308Z" fill="#120908" opacity=".7"/><g transform="translate(200 272) scale(.86)">${aurochs()}</g>` : kind === "valC" ? `<g transform="translate(200 252)">${bull()}</g>` : kind === "valA"
+      ? `<path d="M200 26H370V600H200Z" fill="#160b0a" opacity=".62"/><g transform="translate(200 248)">${thorns(112)}<g transform="translate(0 14) scale(1.12)">${SWORD}</g><g transform="translate(0 10) scale(.8)">${CROWN}</g></g>`
+      : kind === "valB" ? `<path d="M30 26H370L200 248Z" fill="#160b0a" opacity=".55"/><path d="M30 600V26L200 248L370 26V600Z" fill="none"/><g transform="translate(200 252)">${Array.from({length:8}, (_,i) => `<g transform="rotate(${i*45}) translate(0 -84) scale(.6 .4) rotate(180)">${SWORD}</g>`).join("")}<circle r="50" fill="#3a0c0a" stroke="#2a1508" stroke-width="11"/><circle r="50" fill="none" stroke="url(#fgold)" stroke-width="6"/><g transform="translate(0 4) scale(.43)">${CROWN}</g></g>`
+      : kind === "valC" ? `<g transform="translate(200 256)">${Array.from({length:8}, (_,i) => `<path transform="rotate(${i*45+22.5})" d="M0 0L-166 -400H166Z" fill="${i%2 ? "#8e1a14" : "#130b0a"}"/>`).join("")}</g><g transform="translate(200 270)"><g transform="translate(0 6) scale(1.08)">${HELM}</g><g transform="translate(0 -118) scale(.86)">${CROWN}</g></g>`
+      : kind === "valE" ? `<path d="M0 0H400V600H0Z" fill="#120c0b"/><path d="M200 52L356 262L200 472L44 262Z" fill="url(#fred)"/><path d="M200 52L356 262L200 472L44 262Z" fill="none" stroke="${G2}" stroke-width="4"/><g transform="translate(200 268)">${blade()}</g>`
+      : kind === "valD" ? `<path d="M0 0H400V600H0Z" fill="#120c0b"/><path d="M0 0H400L0 520Z" fill="url(#fred)"/><path d="M400 0L0 520" stroke="${G2}" stroke-width="5"/><g transform="translate(200 262) scale(.94)">${bull()}</g>`
+      : `<g transform="translate(200 246)">${Array.from({length:12}, (_,i) => star(126 * Math.sin(i * Math.PI / 6), -126 * Math.cos(i * Math.PI / 6), 18)).join("")}<g transform="translate(0 6) scale(.57)">${eagle()}</g></g>`;
+    return `<path d="M8 20H392" stroke="#1a110b" stroke-width="17" stroke-linecap="round"/><path d="M8 18H392" stroke="#b98d47" stroke-width="9" stroke-linecap="round"/><path d="M8 15.5H392" stroke="#f0d79c" stroke-width="2"/><g fill="url(#fgold)" stroke="#1a110b" stroke-width="2"><path d="M8 4L-12 18L8 32L18 18ZM392 4L412 18L392 32L382 18Z"/></g>
+      <g clip-path="url(#fcloth)"><path d="M0 0H400V600H0Z" fill="url(#${red ? "fred" : "fblue"})"/>${body}
+      <path d="M46 40V440M354 40V440M46 40H354" stroke="url(#fgold)" stroke-width="5" fill="none"/><path d="M56 50V440M344 50V440M56 50H344" stroke="#c99b4a" stroke-opacity=".5" stroke-width="1.5" fill="none"/>
+      <path d="M0 0H400V600H0Z" fill="url(#ffold)"/><path d="M0 0H400V600H0Z" fill="url(#fgrime)"/></g><path d="${CLOTH}" fill="none" stroke="#120a08" stroke-width="2"/>`;
+  }
+  /* Вальтерія: імперія і віра. viewBox 0 0 400 600 */
+  const VCLOTH = "M30 26H370V520L358 512 350 536 338 518 326 552 314 530 302 541 290 500 278 482 262 478V540L254 532 246 560 236 548 226 582 212 562 200 596 188 566 176 578 166 548 154 556 146 530 138 536V478L122 482 110 500 98 543 86 528 74 550 62 520 50 534 42 510 30 518Z";
+  const VDEFS = `<clipPath id="vcloth"><path d="${VCLOTH}"/></clipPath><radialGradient id="vglow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+    <linearGradient id="vblk" x2="0" y2="1"><stop offset="0" stop-color="#2a1d1b"/><stop offset="1" stop-color="#0d0808"/></linearGradient><path id="vmot" d="M106 407Q200 437 294 407"/>`;
+  const OUT = 'stroke="#1c0d08" stroke-linejoin="round"', G = 'fill="url(#fgold)"';
+  // лапчастий хрест
+  const pattee = (x, y, k, f = G) => `<path transform="translate(${x} ${y}) scale(${k})" d="M-3 -3Q-5 -12 -10 -18H10Q5 -12 3 -3Q12 -5 18 -10V10Q12 5 3 3Q5 12 10 18H-10Q-5 12 -3 3Q-12 5 -18 10V-10Q-12 -5 -3 -3Z" ${f} ${OUT} stroke-width="${2 / k}"/>`;
+  // трилистий (церковний) хрест
+  const trefoil = (x, y, k) => { const arm = `<path d="M-3.2 0V-12H3.2V0Z"/><circle cx="-5" cy="-14" r="4.6"/><circle cx="5" cy="-14" r="4.6"/><circle cy="-19" r="4.9"/>`, all = [0,90,180,270].map(a => `<g transform="rotate(${a})">${arm}</g>`).join("");
+    return `<g transform="translate(${x} ${y}) scale(${k})"><g fill="#1c0d08" stroke="#1c0d08" stroke-width="4" stroke-linejoin="round">${all}</g><g fill="#d2a552">${all}</g><circle r="3.4" fill="#a3231a" stroke="#1c0d08"/></g>`; };
+  function sunRays(R, r, n){
+    let o = "";
+    for(let i = 0; i < n; i++) o += `<path transform="rotate(${i * 360 / n})" d="${i % 2 ? `M-9 ${-r}C-15 ${-r - (R-r)*.35} 7 ${-r - (R-r)*.5} -2 ${-R * .96}C13 ${-r - (R-r)*.55} -3 ${-r - (R-r)*.35} 10 ${-r}Z` : `M-11 ${-r}L0 ${-R}L11 ${-r}Z`}" ${G} ${OUT} stroke-width="2"/>`;
+    return o;
+  }
+  // закрита імперська корона: дуги, держава і хрест
+  const IMP = `<path d="M-50 20C-66 -14 -46 -40 0 -42C46 -40 66 -14 50 20Z" fill="#6d1410" ${OUT} stroke-width="2.5"/>
+    <path d="M-52 20C-74 -20 -48 -46 0 -46C48 -46 74 -20 52 20L42 20C58 -12 40 -35 0 -35C-40 -35 -58 -12 -42 20Z" ${G} ${OUT} stroke-width="2.5"/><path d="M-6 -44H6V20H-6Z" ${G} ${OUT} stroke-width="2"/>
+    <g fill="#f6e2ac" stroke="#1c0d08" stroke-width="1"><circle cx="-54" cy="-10" r="3.5"/><circle cx="-43" cy="-28" r="3.5"/><circle cx="-24" cy="-38" r="3.5"/><circle cx="54" cy="-10" r="3.5"/><circle cx="43" cy="-28" r="3.5"/><circle cx="24" cy="-38" r="3.5"/><circle cy="-26" r="3"/><circle cy="-12" r="3"/></g>
+    ${pattee(-44, 8, .72)}${pattee(44, 8, .72)}${pattee(0, 6, .85)}${pattee(-23, 11, .5)}${pattee(23, 11, .5)}
+    <path d="M-56 20Q0 30 56 20L53 40Q0 50 -53 40Z" ${G} ${OUT} stroke-width="2.5"/><g ${OUT} stroke-width="1.3"><path d="M0 28L8 35L0 42L-8 35Z" fill="#a3231a"/><path d="M-28 27L-21 33L-28 39L-35 33ZM28 27L35 33L28 39L21 33Z" fill="#1f4a7c"/><circle cx="-44" cy="31" r="3.5" fill="#f4f2ea"/><circle cx="44" cy="31" r="3.5" fill="#f4f2ea"/><circle cx="-14" cy="35" r="3" fill="#f4f2ea"/><circle cx="14" cy="35" r="3" fill="#f4f2ea"/></g>
+    <circle cy="-54" r="9" ${G} ${OUT} stroke-width="2"/><path d="M-9 -54H9" stroke="#1c0d08" stroke-width="1.5"/>${pattee(0, -72, .55)}`;
+  // меч як хрест: вістрям униз
+  const HOLY = `<path d="M-10 6H10L8 146L0 172L-8 146Z" fill="url(#fsilv)" ${OUT} stroke-width="2.5"/><path d="M-3 12H3L2 128H-2Z" fill="#6b7280"/>
+    <path d="M-10 -10H10V-58H-10Z" fill="#33120f" ${OUT} stroke-width="2.5"/><path d="M-10 -18L10 -26M-10 -30L10 -38M-10 -42L10 -50" stroke="#d2a552" stroke-width="3"/>
+    <path d="M-14 -11H14L18 -8H58Q54 -16 60 -22Q66 -12 80 -18Q74 -6 80 6Q66 0 60 10Q54 4 58 -4H58L58 4H18L14 9H-14L-18 4H-58L-58 -4Q-54 4 -60 10Q-66 0 -80 6Q-74 -6 -80 -18Q-66 -12 -60 -22Q-54 -16 -58 -8H-18Z" ${G} ${OUT} stroke-width="2.5"/>
+    <circle cy="-70" r="15" ${G} ${OUT} stroke-width="2.5"/>${pattee(0, -70, .48, 'fill="#7a1512"')}<circle cy="-1" r="8" fill="#a3231a" ${OUT} stroke-width="2"/><path d="M-3 -4a4 4 0 0 1 4 -2" stroke="#ffd2c0" stroke-width="1.6" fill="none"/>`;
+  const FLAME = `<path d="M0 34C-24 32 -30 10 -18 -8C-16 2 -10 4 -8 2C-14 -18 -2 -34 6 -46C4 -28 22 -20 24 2C26 20 18 33 0 34Z" ${G} ${OUT} stroke-width="2.5"/><path d="M1 29C-10 27 -12 14 -4 4C-2 10 2 8 3 -4C13 6 14 26 1 29Z" fill="#a3231a"/>`;
+  const EYE = `<path d="M-40 0Q0 -36 40 0Q0 34 -40 0Z" fill="#f3e6c4" ${OUT} stroke-width="3"/><circle r="15" fill="#8e2018" ${OUT} stroke-width="2.5"/><circle r="6.5" fill="#120808"/><circle cx="-4" cy="-5" r="3" fill="#fff3d6"/><path d="M-44 -9Q0 -48 44 -9" fill="none" stroke="#1c0d08" stroke-width="7"/><path d="M-44 -9Q0 -48 44 -9" fill="none" stroke="#d2a552" stroke-width="3.5"/>`;
+  function valArt(kind){
+    let f;
+    if(kind === "A"){
+      f = `<path d="M0 0H400V600H0Z" fill="url(#fred)"/><g transform="translate(200 268)">${Array.from({length:12}, (_,i) => `<path transform="rotate(${i*30})" d="M0 0L-52 -390H52Z" fill="#170a09" opacity=".5"/>`).join("")}
+        <circle r="150" fill="url(#vglow)"/>${sunRays(134, 62, 24)}<circle r="66" fill="#5a0f0c" ${OUT} stroke-width="3"/><circle r="61" fill="none" stroke="#d2a552" stroke-width="5"/><circle r="50" fill="none" stroke="#d2a552" stroke-width="1.5" stroke-dasharray="2 5"/><g transform="translate(0 -6) scale(1.16)">${HOLY}</g></g>
+        <path d="M66 382L104 392 104 434 66 424 78 404ZM334 382L296 392 296 434 334 424 322 404Z" fill="#a98d5c" ${OUT} stroke-width="2"/><path d="M92 384Q200 416 308 384V420Q200 452 92 420Z" fill="#e6d3a4" ${OUT} stroke-width="2.5"/><text font-family="Forum" font-size="25" letter-spacing="2.5" fill="#3a0c0a" text-anchor="middle"><textPath href="#vmot" startOffset="50%">ORDO · FIDES</textPath></text>
+        <g transform="translate(200 262) scale(1.16)"><path d="M-8 152L0 172L8 152Z" fill="url(#fsilv)" ${OUT} stroke-width="2.5"/></g><path d="M0 0H400V128H0Z" fill="url(#vblk)"/><path d="M0 128H400" stroke="#1c0d08" stroke-width="10"/><path d="M0 128H400" stroke="#c99b4a" stroke-width="5"/><g transform="translate(200 97) scale(.62)">${IMP}</g>${trefoil(94, 86, 1.05)}${trefoil(306, 86, 1.05)}`;
+    }else{
+      f = `<path d="M0 0H200V262H0ZM200 262H400V600H200Z" fill="url(#fred)"/><path d="M200 0H400V262H200ZM0 262H200V600H0Z" fill="url(#vblk)"/>
+        <path d="M200 0V600M0 262H400" stroke="#1c0d08" stroke-width="42"/><path d="M200 0V600M0 262H400" stroke="#c99b4a" stroke-width="34"/><path d="M200 0V600M0 262H400" stroke="#7a1512" stroke-width="18"/>
+        <g transform="translate(112 142) scale(.78)">${IMP}</g><g transform="translate(288 380) scale(.78)">${IMP}</g><g transform="translate(288 138) scale(1.15)">${FLAME}</g><g transform="translate(112 380) scale(1.15)">${FLAME}</g>
+        ${trefoil(200, 496, 1.1)}<g transform="translate(200 262)"><circle r="120" fill="url(#vglow)"/>${sunRays(98, 48, 24)}<circle r="52" fill="#170a09" ${OUT} stroke-width="3"/><circle r="48" fill="none" stroke="#d2a552" stroke-width="4"/>${EYE}</g>`;
+    }
+    return `<path d="M8 20H392" stroke="#1a110b" stroke-width="17" stroke-linecap="round"/><path d="M8 18H392" stroke="#b98d47" stroke-width="9" stroke-linecap="round"/><path d="M8 15.5H392" stroke="#f0d79c" stroke-width="2"/>${trefoil(2, 18, .85)}${trefoil(398, 18, .85)}
+      <g clip-path="url(#vcloth)">${f}<path d="${VCLOTH}" fill="none" stroke="#1c0d08" stroke-width="28"/><path d="${VCLOTH}" fill="none" stroke="#c99b4a" stroke-width="22"/><path d="${VCLOTH}" fill="none" stroke="#3a0c0a" stroke-width="11"/>
+      <path d="M0 0H400V600H0Z" fill="url(#ffold)"/><path d="M0 0H400V600H0Z" fill="url(#fgrime)"/></g><path d="${VCLOTH}" fill="none" stroke="#120a08" stroke-width="2"/>`;
+  }
+  /* Естервальд: союз і торгівля. viewBox 0 0 400 600 */
+  const ECLOTH = "M30 26H370V500Q366 546 318 548Q282 546 272 512Q262 584 200 588Q138 584 128 512Q118 546 82 548Q34 546 30 500Z";
+  const EDEFS = `<clipPath id="ecloth"><path d="${ECLOTH}"/></clipPath><path id="emot" d="M100 468Q200 500 300 468"/>
+    <radialGradient id="esky"><stop offset="0" stop-color="#3f74cf"/><stop offset=".7" stop-color="#1d428f"/><stop offset="1" stop-color="#12306f"/></radialGradient><linearGradient id="enavy" x2="0" y2="1"><stop offset="0" stop-color="#14264f"/><stop offset="1" stop-color="#0a1530"/></linearGradient>
+    <pattern id="edam" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H34M0 0V34" stroke="#8fb4f0" stroke-opacity=".2" stroke-width="1.2"/><path d="M17 9Q19 15 25 17Q19 19 17 25Q15 19 9 17Q15 15 17 9Z" fill="#a9c6f5" fill-opacity=".2"/></pattern>`;
+  // герцогська корона: листя суниці, оксамит, горностай
+  const DUKE = `<path d="M-48 8C-60 -30 -30 -40 0 -40C30 -40 60 -30 48 8Z" fill="#23509f" ${OUT} stroke-width="2.5"/><path d="M-22 6C-26 -20 -14 -34 0 -40C14 -34 26 -20 22 6" fill="none" stroke="#0d2458" stroke-width="3"/><circle cy="-46" r="7.5" ${G} ${OUT} stroke-width="2"/>
+    ${[-44,-22,0,22,44].map((x,i) => `<g transform="translate(${x} ${i % 2 ? 8 : 4}) scale(${i % 2 ? .62 : .95})"><path d="M0 8C-4 0 -4 -4 -6 -6C-14 -2 -18 -10 -11 -14C-16 -22 -5 -27 0 -19C5 -27 16 -22 11 -14C18 -10 14 -2 6 -6C4 -4 4 0 0 8Z" ${G} ${OUT} stroke-width="2.4"/></g>`).join("")}
+    <path d="M-55 8Q0 20 55 8L52 26Q0 37 -52 26Z" ${G} ${OUT} stroke-width="2.5"/><path d="M-54 26Q0 38 54 26V39Q0 52 -54 39Z" fill="#efeae0" ${OUT} stroke-width="2.5"/><g fill="#1c1a22">${[-40,-20,0,20,40].map(x => `<path d="M${x} ${41 - x*x*.004}l-2.6 -7h5.2z"/>`).join("")}</g>
+    <g ${OUT} stroke-width="1.3"><circle cy="22.500" r="4.500" fill="#f4f2ea"/><path d="M-24 14L-18 19.500L-24 25L-30 19.500ZM24 14L30 19.500L24 25L18 19.500Z" fill="#a3231a"/><circle cx="-42" cy="17" r="3.200" fill="#f4f2ea"/><circle cx="42" cy="17" r="3.200" fill="#f4f2ea"/></g>`.replace(/(\.\d)00/g, "$1");
+  const SCALES = `<g ${OUT} stroke-width="2"><path d="M-2.5 -24H2.5V22H-2.5Z" ${G}/><path d="M-14 22H14L10 28H-10Z" ${G}/><path d="M-30 -20Q0 -26 30 -20V-15Q0 -21 -30 -15Z" ${G}/><circle cy="-27" r="5" ${G}/></g><path d="M-27 -16L-37 8M-27 -16L-17 8M27 -16L17 8M27 -16L37 8" stroke="#d2a552" stroke-width="1.8"/><g ${OUT} stroke-width="2"><path d="M-40 8H-14Q-17 20 -27 20Q-37 20 -40 8ZM40 8H14Q17 20 27 20Q37 20 40 8Z" ${G}/></g>`;
+  const COG = `<g ${OUT} stroke-width="2"><path d="M-2 -32H2V10H-2Z" ${G}/><path d="M-22 -24H22Q30 -10 22 4H-22Q-14 -10 -22 -24Z" fill="#efe6cf"/><path d="M-36 0L-32 10H26L30 -4H40L34 22Q30 28 22 28H-20Q-32 26 -36 0Z" ${G}/><path d="M2 -34L18 -30L2 -26Z" fill="#a3231a"/></g><path d="M-30 17H33" stroke="#5e3f14" stroke-width="1.8"/><path d="M-42 30q7 -6 14 0t14 0t14 0t14 0t14 0t14 0" fill="none" stroke="#a9c6f5" stroke-width="2.4"/>`;
+  const leaf = (x, y, a, k = 1) => `<path transform="translate(${x} ${y}) rotate(${a}) scale(${k})" d="M0 0Q-7 -10 0 -23Q7 -10 0 0Z" fill="#93ab63" stroke="#18220f" stroke-width="1.6"/>`;
+  const OLIVE = `<path d="M0 26Q8 0 -4 -34" fill="none" stroke="#18220f" stroke-width="5"/><path d="M0 26Q8 0 -4 -34" fill="none" stroke="#7d8f4e" stroke-width="2.6"/>${leaf(3,14,60)}${leaf(3,12,-60)}${leaf(4,0,52)}${leaf(3,-2,-62)}${leaf(1,-14,45,.9)}${leaf(1,-16,-60,.9)}${leaf(-4,-30,-8,.95)}<g fill="#c99b4a" stroke="#18220f" stroke-width="1.4"><circle cx="11" cy="8" r="3.6"/><circle cx="-6" cy="5" r="3.6"/><circle cx="9" cy="-9" r="3.2"/></g>`;
+  const KEY = `<g ${OUT} stroke-width="2.4"><path d="M-3.5 -16H3.5V34H-3.5Z" ${G}/><path d="M3 -16H18V-10H13V-6H18V0H3Z" ${G}/><path fill-rule="evenodd" d="M0 26a14 14 0 1 1 0 28a14 14 0 1 1 0 -28M0 33a7 7 0 1 0 0 14a7 7 0 1 0 0 -14" ${G}/></g>`;
+  function estArt(){
+    const R = 133, stars = Array.from({length:12}, (_,i) => star(R * Math.sin(i * Math.PI / 6), -R * Math.cos(i * Math.PI / 6), 17)).join("");
+    const beads = Array.from({length:12}, (_,i) => { const a = (i + .5) * Math.PI / 6; return `<circle cx="${(R * Math.sin(a)).toFixed(1)}" cy="${(-R * Math.cos(a)).toFixed(1)}" r="3.6" ${G} ${OUT} stroke-width="1.4"/>`; }).join("");
+    const rays = Array.from({length:24}, (_,i) => `<path transform="rotate(${i*15})" d="M0 0L-7 -108H7Z" fill="#bcd4fa" opacity=".13"/>`).join("");
+    const f = `<path d="M0 0H400V600H0Z" fill="url(#fblue)"/><path d="M0 0H400V600H0Z" fill="url(#edam)"/>
+      <g transform="translate(200 280)"><circle r="155" fill="#0d1d42" ${OUT} stroke-width="3"/><circle r="151" fill="none" stroke="#c99b4a" stroke-width="4"/><circle r="112" fill="url(#esky)" ${OUT} stroke-width="8"/><circle r="112" fill="none" stroke="#d2a552" stroke-width="4"/>${rays}<circle r="103" fill="none" stroke="#d2a552" stroke-width="1.4" stroke-dasharray="1.5 5" stroke-linecap="round"/>${beads}${stars}
+      <g transform="translate(-30 66) rotate(-40) scale(1.02)">${OLIVE}</g><g transform="translate(26 58) rotate(-42) scale(.72)">${KEY}</g>
+      <g transform="translate(0 0) scale(.6)">${eagle()}<path d="M-19 -22H19V2Q18 24 0 34Q-18 24 -19 2Z" fill="#17366f" ${OUT} stroke-width="5"/><path d="M-19 -22H19V2Q18 24 0 34Q-18 24 -19 2Z" fill="none" stroke="#d2a552" stroke-width="2.6"/>${star(0, 3, 13)}</g></g>
+      <g transform="translate(0 60)"><path d="M58 380L100 392V436L58 424L70 402ZM342 380L300 392V436L342 424L330 402Z" fill="#8d9aae" ${OUT} stroke-width="2"/><path d="M86 383Q200 419 314 383V420Q200 456 86 420Z" fill="#e9e6da" ${OUT} stroke-width="2.5"/></g><text font-family="Forum" font-size="24" letter-spacing="1.6" fill="#12306f" text-anchor="middle"><textPath href="#emot" startOffset="50%">UNITAS · COPIA</textPath></text>
+      ${star(200, 541, 17)}${star(82, 520, 11)}${star(318, 520, 11)}
+      <path d="M0 0H400V118H0Z" fill="url(#enavy)"/><path d="M0 118H400" stroke="#0a1020" stroke-width="11"/><path d="M0 118H400" stroke="#c99b4a" stroke-width="5.5"/><g transform="translate(200 83) scale(.69)">${DUKE}</g><g transform="translate(98 82) scale(.92)">${SCALES}</g><g transform="translate(302 82) scale(.86)">${COG}</g>`;
+    // золота бахрома по нижньому краю
+    let fr = "";
+    const q = (x0,y0,x1,y1,x2,y2) => { for(let i = 0; i <= 13; i++){ const t = i / 13, u = 1 - t; fr += `<path d="M${(u*u*x0+2*u*t*x1+t*t*x2).toFixed(1)} ${(u*u*y0+2*u*t*y1+t*t*y2-3).toFixed(1)}v${i % 2 ? 13 : 16}"/>`; } };
+    q(370,500,366,546,318,548); q(318,548,282,546,272,512); q(272,512,262,584,200,588); q(200,588,138,584,128,512); q(128,512,118,546,82,548); q(82,548,34,546,30,500);
+    return `<path d="M8 20H392" stroke="#1a110b" stroke-width="17" stroke-linecap="round"/><path d="M8 18H392" stroke="#b98d47" stroke-width="9" stroke-linecap="round"/><path d="M8 15.5H392" stroke="#f0d79c" stroke-width="2"/><circle cx="2" cy="18" r="15" fill="#17366f" ${OUT} stroke-width="3"/><circle cx="398" cy="18" r="15" fill="#17366f" ${OUT} stroke-width="3"/>${star(2, 18, 14)}${star(398, 18, 14)}
+      <g stroke="#1a110b" stroke-width="7" stroke-linecap="round">${fr}</g><g stroke="#b98d47" stroke-width="3.6" stroke-linecap="round">${fr}</g>
+      <g clip-path="url(#ecloth)">${f}<path d="${ECLOTH}" fill="none" stroke="#0a1020" stroke-width="28"/><path d="${ECLOTH}" fill="none" stroke="#c99b4a" stroke-width="22"/><path d="${ECLOTH}" fill="none" stroke="#12306f" stroke-width="11"/><path d="M0 0H400V600H0Z" fill="url(#ffold)" opacity=".85"/><path d="M0 0H400V600H0Z" fill="url(#fgrime)" opacity=".6"/></g><path d="${ECLOTH}" fill="none" stroke="#0a0c14" stroke-width="2"/>`;
+  }
+
+  const FLAGS = {valteria: valArt("B"), esterwald: estArt()};
   const ROUTES = {
     valteria:  {d:"M556 478 C480 512 390 505 320 440 S215 335 160 262", seal:[150,176], side:1},
     free:      {d:"M578 440 C612 384 540 340 575 282 S590 226 585 214", seal:[585,132], side:1},
@@ -913,13 +1115,13 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
   }
   function renderMap(){
     const now = campaignNow();
-    let svg = sceneArt() + castle(150, 306, .72, true) + castle(898, 306, .72, true) + `<text class="it" x="372" y="300" text-anchor="middle">Мечові гори</text>
+    let svg = `<defs>${FLAGDEFS + VDEFS + EDEFS}</defs>` + sceneArt() + castle(150, 306, .72, true) + castle(898, 306, .72, true) + `<text class="it" x="372" y="300" text-anchor="middle">Мечові гори</text>
       <text class="it" x="112" y="556" text-anchor="middle">Невервінтерський ліс</text><text class="it" x="888" y="556" text-anchor="middle">Трибоарська стежка</text>`;
     META.forEach(p => {
       const r = ROUTES[p.id], col = HEX[p.color], open = canOpen(p.id), [x,y] = r.seal, tag = open ? "a" : "g";
       svg += `<g class="way ${open ? "" : "sealed"}"><path d="${r.d}" class="road-base" data-way="${p.id}"/><g class="ms"></g>
         <${tag} ${open ? `href="#${p.id}"` : ""} aria-label="${esc(p.name)}${open ? "" : ": під замком"}">
-          <svg x="${x-60}" y="${y-80}" width="120" height="176" viewBox="0 0 120 176" class="wax" style="color:${col}"><use href="#flag"/><use href="#g-${p.color}" x="23" y="28" width="74" height="74" style="color:#e2c582"/></svg>
+          ${FLAGS[p.id] ? `<svg x="${x-68}" y="${y-84}" width="136" height="188" viewBox="-20 0 440 608" class="wax">${FLAGS[p.id]}</svg>` : `<svg x="${x-60}" y="${y-80}" width="120" height="176" viewBox="0 0 120 176" class="wax" style="color:${col}"><use href="#flag"/><use href="#g-${p.color}" x="23" y="28" width="74" height="74" style="color:#e2c582"/></svg>`}
           <text class="lab" x="${x}" y="${y-90}" text-anchor="middle" style="fill:${LIT[p.color]}">${esc(p.short)}</text>
         </${tag}></g>${open ? "" : `<use href="#lock" class="maplock" x="${x-13}" y="${y+20}" width="26" height="26"/>`}`;
     });
@@ -1088,12 +1290,22 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
   /* ---------- персонаж ---------- */
   function eff(b){
     const c = (party[b.id] && party[b.id].card) || {};
-    const m = Object.assign({}, b, c);
+    const m = Object.assign({}, b, c), pd = party[b.id] || {};
+    m.pos = pd.ppos || (pd.portrait ? "50% 20%" : b.pos);
     if(c.scores) m.stats = b.stats.map((s,i) => [s[0], c.scores[i], modOf(c.scores[i])]);
     return m;
   }
   const portraitOf = b => (party[b.id] && party[b.id].portrait) || PORT[b.id] || "";
-  function inv(b){
+  // вага з довідника для речей, у яких її не вказано
+  const EXTRA_W = {"барабан": 3, "гральні карти": 0, "набір для драконячих шахів": .5};
+  let WT = null;
+  function bookWeight(n){
+    if(!WT){ WT = new Map(); ["magic","gear","armor","weapons"].forEach(c => (KB()[c] || []).forEach(x => WT.set(x.n.toLowerCase().replace(/[’']/g, "'"), x.w == null ? (c === "gear" ? 0 : null) : x.w))); Object.entries(EXTRA_W).forEach(([k,v]) => WT.set(k, v)); }
+    const w = WT.get(String(n).trim().toLowerCase().replace(/[’']/g, "'"));
+    return w == null ? null : w;
+  }
+  function inv(b){ const v = rawInv(b); return {...v, items: v.items.map(x => x.w == null ? {...x, w: bookWeight(x.n)} : x)}; }
+  function rawInv(b){
     const d = party[b.id] || {};
     return {gold: d.gold != null ? d.gold : b.gold, items: d.items ? d.items : b.items.map(([n,q,w]) => ({n, q, w: w==null ? null : w}))};
   }
@@ -1101,7 +1313,7 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
     const d = Object.assign({}, party[b.id] || {}, patch);
     if(!d.items){ const iv = inv(b); d.items = iv.items; d.gold = d.gold != null ? d.gold : iv.gold; }
     party[b.id] = d;
-    try{ await store.saveHero(b.id, d); }catch(e){ toast("Не вдалося зберегти: " + (e.code || e.message)); }
+    try{ await store.saveHero(b.id, d); return true; }catch(e){ toast("Не вдалося зберегти: " + (e.code || e.message)); return false; }
   }
 
   /* ---------- довідник D&D 2024 (SRD 5.2) ---------- */
@@ -1287,7 +1499,7 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
     const cell = (v, l) => `<div><b>${esc(v)}</b><span>${l}</span></div>`;
     const sp = String(m.speed), fly = sp.match(/політ\s+(\d+)/i), walk = (sp.match(/\d+/) || [sp])[0], same = fly && fly[1] === walk;
     return `<aside class="hs">
-      <div class="hs-top"><div class="hs-pic">${thumb(b)}<div><h1>${esc(shortName(m))}</h1><span>${esc(m.race)}, ${esc(lc(m.cls))} рівня</span></div>
+      <div class="hs-top"><div class="hs-pic">${thumb(b)}<button type="button" class="hs-cam" data-photo aria-label="Змінити фото"><svg width="20" height="20" aria-hidden="true"><use href="#cam"/></svg><span>Змінити фото</span></button><div><h1>${esc(shortName(m))}</h1><span>${esc(m.race)}, ${esc(lc(m.cls))} рівня</span></div>
         <div class="hs-ac" title="Клас броні"><svg width="46" height="52" aria-hidden="true"><use href="#sh"/></svg><b>${esc(m.ac)}</b></div></div>
       <div class="hs-hp"><button type="button" data-hp="-1" data-s="−" aria-label="Мінус 1 хіт">−</button>
         <label><input id="hpIn" value="${curHp(b,m)}" autocomplete="off" aria-label="Поточні хіти"><span>/ ${esc(m.hp)} хітів</span></label>
@@ -1359,7 +1571,7 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
   }
   function bagList(b){
     const q = bagQ.trim().toLowerCase(), l = inv(b).items.map((x,k) => ({x,k})).filter(({x}) => (bagCat === "all" || bagCatOf(x) === bagCat) && (!q || x.n.toLowerCase().includes(q)));
-    return l.map(({x,k}) => `<li><div><b>${esc(x.n)}</b><span>${esc(x.q)} шт${x.w == null ? "" : ", " + num(x.q * x.w) + " фнт"}</span></div>
+    return l.map(({x,k}) => `<li><div><b>${esc(x.n)}</b><span>${esc(x.q)} шт${x.w == null ? `, вага за шт <input class="iwt" data-iw="${k}" inputmode="decimal" placeholder="фнт" aria-label="Вага за штуку: ${esc(x.n)}">` : ", " + num(x.q * x.w) + " фнт"}</span></div>
       <button type="button" class="b" data-inv="dec" data-i="${k}" aria-label="Менше: ${esc(x.n)}">−</button><button type="button" class="b" data-inv="inc" data-i="${k}" aria-label="Більше: ${esc(x.n)}">+</button>
       <button type="button" class="idel" data-inv="del" data-i="${k}" aria-label="Прибрати: ${esc(x.n)}">×</button></li>`).join("") || `<li class="kb-empty">${q ? "Такого немає. Натисніть «Додати», щоб покласти в сумку." : "Тут порожньо."}</li>`;
   }
@@ -1441,12 +1653,36 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
   }
   async function shrinkImage(file){
     const img = await new Promise((ok, bad) => { const i = new Image(); i.onload = () => ok(i); i.onerror = bad; i.src = URL.createObjectURL(file); });
-    const s = Math.min(1, 520 / Math.max(img.width, img.height));
-    const c = document.createElement("canvas"); c.width = Math.round(img.width*s); c.height = Math.round(img.height*s);
-    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-    let url = c.toDataURL("image/webp", .82);
-    if(!url.startsWith("data:image/webp")) url = c.toDataURL("image/jpeg", .82);
+    if(!img.width) throw new Error("empty");
+    let url = "";
+    // зменшуємо, доки фото не стане легким: воно зберігається разом із карткою
+    for(const [size, q] of [[720,.84],[600,.78],[480,.7]]){
+      const s = Math.min(1, size / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.max(1, Math.round(img.width*s)); c.height = Math.max(1, Math.round(img.height*s));
+      const g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(img, 0, 0, c.width, c.height);
+      url = c.toDataURL("image/webp", q);
+      if(!url.startsWith("data:image/webp")){ g.globalCompositeOperation = "destination-over"; g.fillStyle = "#1a1612"; g.fillRect(0, 0, c.width, c.height); url = c.toDataURL("image/jpeg", q); }
+      if(url.length < 260000) break;
+    }
+    URL.revokeObjectURL(img.src);
     return url;
+  }
+
+  /* ---------- фото персонажа ---------- */
+  let photo = null;   // {b, url, pos, fresh}
+  function openPhoto(b){ photo = {b, url: portraitOf(b), pos: eff(b).pos || "50% 20%", fresh: false}; drawPhoto(); $("#photoModal").classList.remove("hidden"); $("#phPick").focus(); }
+  function closePhoto(){ photo = null; $("#photoModal").classList.add("hidden"); if(hero && !editing) renderHero(); }
+  function drawPhoto(){
+    const {b, url, pos} = photo, [x, y] = pos.split(" "), im = c => `<span class="${c}"><img src="${url}" alt="" style="object-position:${pos}"></span>`;
+    $("#photoH").textContent = "Фото: " + eff(b).name;
+    $("#phStage").innerHTML = url ? `<img src="${url}" alt="Фото персонажа"><i style="left:${x};top:${y}"></i>` : "";
+    $("#phPrev").innerHTML = url ? im("a") + im("b") + im("c") : "";
+    $("#phBack").classList.toggle("hidden", !(party[b.id] && (party[b.id].portrait || party[b.id].ppos)));
+  }
+  async function pickPhoto(file){
+    if(!file) return;
+    try{ const url = await shrinkImage(file); if(!photo) return; photo.url = url; photo.pos = "50% 20%"; photo.fresh = true; drawPhoto(); }
+    catch(e){ toast("Не вдалося відкрити це фото. Спробуйте JPG або PNG."); }
   }
 
   /* ---------- майстер: вхід, сюжет, панель ---------- */
@@ -1466,6 +1702,13 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
   document.addEventListener("click", async ev => {
     const t = ev.target; let z;
     if(!t.closest("#music")) $("#music").classList.remove("open");
+    if(t.closest("[data-photo]") && hero){ openPhoto(hero); return; }
+    if(photo){
+      if(t.id === "photoModal" || t.closest("[data-phclose]")){ closePhoto(); return; }
+      if(t.closest("#phStage img")){ const r = t.getBoundingClientRect(); photo.pos = [(ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height].map(v => Math.round(Math.max(0, Math.min(1, v)) * 100) + "%").join(" "); drawPhoto(); return; }
+      if(t.closest("#phSave")){ const {b, url, pos, fresh} = photo; const ok = await saveHero(b, fresh ? {portrait: url, ppos: pos} : {ppos: pos}); closePhoto(); if(ok) toast("Фото збережено. Його вже бачать усі."); return; }
+      if(t.closest("#phBack")){ const b = photo.b, d = Object.assign({}, party[b.id]); delete d.portrait; delete d.ppos; party[b.id] = d; const ok = await saveHero(b, {}); closePhoto(); if(ok) toast("Повернуто початкове фото."); return; }
+    }
     if(t.closest("[data-rollclose]")){ $("#roll").classList.remove("on"); return; }
     if(t.closest("[data-maplock]")){ toast("Карта ще в розробці. Майстер відкриє її пізніше."); return; }
     if(view === "#deskview" && isDM() && t.closest("#deskview") && await deskClick(t)) return;
@@ -1577,7 +1820,7 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
       const a = ed.dataset.edit;
       if(a === "open"){ editing = true; renderHero(); window.scrollTo(0, 0); }
       if(a === "cancel"){ editing = false; renderHero(); }
-      if(a === "unportrait"){ const d = Object.assign({}, party[hero.id]); delete d.portrait; party[hero.id] = d; await store.saveHero(hero.id, d); renderHero(); }
+      if(a === "unportrait"){ const d = Object.assign({}, party[hero.id]); delete d.portrait; delete d.ppos; party[hero.id] = d; await store.saveHero(hero.id, d); renderHero(); }
       if(a === "reset"){ const d = Object.assign({}, party[hero.id]); delete d.card; party[hero.id] = d; await store.saveHero(hero.id, d); editing = false; renderHero(); toast("Картку повернуто до даних з таблиці."); }
       return;
     }
@@ -1644,9 +1887,11 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
       saveDesk(true); if(k === "n") renderDesk(); return;
     }
     if(t.dataset.prep && hero){ const list = spellsOf(hero).map(x => x.id === t.dataset.prep ? {...x, p: t.checked ? 1 : 0} : x); await saveHero(hero, {spells: list}); return; }
+    if(t.dataset.iw && hero){ const v = parseFloat(t.value.replace(",", ".")), iv = inv(hero), items = clone(iv.items); if(v >= 0 && items[+t.dataset.iw]){ items[+t.dataset.iw].w = v; await saveHero(hero, {items, gold: iv.gold}); renderHero(); } return; }
     if(t.id === "gold" && hero){ const iv = inv(hero); await saveHero(hero, {gold: t.value, items: iv.items}); }
+    if(t.id === "phFile"){ await pickPhoto(t.files[0]); t.value = ""; return; }
     if(t.id === "ceFile" && hero && t.files[0]){
-      try{ const url = await shrinkImage(t.files[0]); await saveHero(hero, {portrait: url}); const pic = $(".ce-pic"); if(pic) pic.innerHTML = `<img src="${url}" alt="Новий портрет">`; toast("Портрет оновлено."); }
+      try{ const url = await shrinkImage(t.files[0]); await saveHero(hero, {portrait: url, ppos: ""}); const pic = $(".ce-pic"); if(pic) pic.innerHTML = `<img src="${url}" alt="Новий портрет">`; toast("Портрет оновлено."); }
       catch(e){ toast("Не вдалося прочитати картинку."); }
     }
     if(t.id === "campFile" && t.files[0]){
@@ -1669,7 +1914,7 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
     else if(ev.target.closest("#kbview")){ kbState[f] = ev.target.value; $("#kbList").innerHTML = kbListHTML(kbState.tab, kbState, false); }
   });
   addEventListener("hashchange", () => route());
-  document.addEventListener("keydown", e => { if(e.key === "Escape"){ closeModal("#loginModal"); if(pickState){ closePicker(); if(pending){ pending = false; renderHero(); } } } });
+  document.addEventListener("keydown", e => { if(e.key === "Escape"){ if(photo) closePhoto(); closeModal("#loginModal"); if(pickState){ closePicker(); if(pending){ pending = false; renderHero(); } } } });
 
   /* ---------- стіл майстра ---------- */
   let desk = {path: "", notes: {}, ini: {list: [], turn: "", round: 0}}, deskT = 0, endArm = false;
