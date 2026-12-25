@@ -527,6 +527,7 @@ body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 .ph-act{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:18px}.ph-act label{margin:0;padding:0;position:relative}.ph-act label>span{padding:9px 16px;font-size:17px}.ce-file:focus-within{outline:2px solid var(--gold-hi);outline-offset:2px}
 @media (max-width:900px){.hs-cam{left:0;top:0;right:auto;width:50px;height:50px;min-height:0;padding:0;background:none;border:0;justify-content:flex-end;align-items:flex-end}.hs-cam span{display:none}.hs-cam svg{width:22px;height:22px;padding:3px;background:#0b0908;border:1px solid var(--gold);margin:0 -7px -5px 0}.hs-cam:hover{background:none}
   .ph-in{grid-template-columns:1fr}#phPrev{grid-template-columns:1fr 74px 74px}#phPrev .a{height:84px;grid-row:auto}#phPrev .c{height:84px}#phStage img{max-height:38vh}}
+.skb{display:flex;gap:16px}.pd{display:inline-block;width:11px;height:11px;margin:0 12px 1px 4px;transform:rotate(45deg);border:1px solid var(--gold);vertical-align:middle}.pd.p1{background:var(--gold)}.pd.p2{background:#ffe2a0;box-shadow:0 0 0 3px #12100d,0 0 0 4px var(--gold-hi),0 0 12px #f0a050}.condx .pd{margin:0 5px 2px 4px}
 
 </style>
 </head>
@@ -844,7 +845,7 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
       viewing = k >= 1 && k <= p.total && (isDM() || k <= done(p.id)) ? k - 1 : null;
       current = p; show("#pathview"); $("#pathview").dataset.c = p.color; renderPath();
     }else if(m){
-      if(hs !== m){ editing = false; tune = false; bagQ = ""; }
+      if(hs !== m){ editing = false; tune = false; markSk = false; bagQ = ""; }
       hero = m; show("#charview"); renderHero();
     }else if(h === "dovidnyk"){ show("#kbview"); renderKB(); }
     else if(h === "zagin"){ show("#partyview"); renderParty(); }
@@ -1484,7 +1485,7 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
 
   /* ---------- лист персонажа ---------- */
   const HTABS = [["fight","Бій","sw","Бій"],["magic","Заклинання","st","Магія"],["bag","Сумка","bg","Сумка"],["bio","Про героя","gr","Герой"]];
-  let heroTab = "fight", tune = false, allSkills = false, bagQ = "", bagCat = "all", spTab = "ready";
+  let heroTab = "fight", tune = false, allSkills = false, markSk = false, bagQ = "", bagCat = "all", spTab = "ready";
   const shortName = m => String(m.name).split(" ")[0];
   const maxHp = m => toNum(m.hp) || 0;
   const curHp = (b, m) => Math.max(0, Math.min(maxHp(m), toNum(hpNow(b, m)) || 0));
@@ -1522,7 +1523,7 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
 
   function tabFight(b, m){
     const sp = mySpells(b).filter(x => x.d.l === 0 || x.p), d = party[b.id] || {}, conds = d.conds || [], conc = d.conc && kbFind("spells", d.conc);
-    const known = SK.filter(s => (m.sk || {})[s[0]] || (m.skx || {})[s[0]]), list = allSkills || !known.length ? SK : known;
+    const known = SK.filter(s => (m.sk || {})[s[0]] || (m.skx || {})[s[0]]), list = markSk || allSkills || !known.length ? SK : known, dot = l => `<i class="pd p${l}" aria-hidden="true"></i>`;
     return `<div class="two"><section>
       <div class="sec"><h2>Атаки</h2><div class="seg" role="group" aria-label="Кидок к20">${[[-1,"Недолік"],[0,"Звичайно"],[1,"Перевага"]].map(([v,l]) => `<button type="button" data-adv="${v}" aria-pressed="${adv===v}">${l}</button>`).join("")}</div></div>
       ${m.attacks.map((a,i) => { const w = KB().weapons.find(x => x.n === a[0]), n = toNum(a[1]), dmg = /\d*[кkdд]\d/i.test(a[2]);
@@ -1537,9 +1538,10 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
         ${conds.map(c => kbFind("conditions", c)).filter(Boolean).map(c => `<button type="button" class="on bad" data-uncond="${c.id}" aria-label="Зняти стан: ${esc(c.n)}">${esc(c.n)} ×</button>`).join("")}
         <select id="condAdd" aria-label="Додати стан"><option value="">+ стан</option>${KB().conditions.filter(c => !conds.includes(c.id)).map(c => `<option value="${c.id}">${esc(c.n)}</option>`).join("")}</select></div>
       ${conds.map(c => kbFind("conditions", c)).filter(Boolean).map(c => `<p class="condx"><b>${esc(c.n)}.</b> ${esc(c.x)}</p>`).join("")}
-      <div class="sec"><h2>Навички</h2>${known.length ? `<button type="button" class="link" data-allsk>${allSkills ? "Лише володіння" : "Показати всі"}</button>` : ""}</div>
-      <ul class="sk">${list.map(s => `<li><button type="button" data-check="sk-${s[0]}"><span>${s[1]}${(m.sk||{})[s[0]] === 2 ? " <small>експертиза</small>" : allSkills && known.includes(s) ? " <small>володіння</small>" : ""}</span><b>${signed(skill(m, s))}</b></button></li>`).join("")}</ul>
-      <h2>Рятівні кидки</h2><ul class="sk two-c">${m.stats.map(([k],i) => `<li><button type="button" data-check="sv${i}" class="${svProf(m).includes(i) ? "pf" : ""}"><span>${k}</span><b>${signed(save(m,i))}</b></button></li>`).join("")}</ul>
+      <div class="sec"><h2>Навички</h2><span class="skb">${known.length && !markSk ? `<button type="button" class="link" data-allsk>${allSkills ? "Лише володіння" : "Показати всі"}</button>` : ""}<button type="button" class="link" data-marksk>${markSk ? "Готово" : "Позначити"}</button></span></div>
+      ${markSk ? `<p class="condx">Натискайте на навичку: ${dot(1)} володіння, ${dot(2)} експертиза, ${dot(0)} немає. Нижче так само позначте рятівні кидки.</p>` : known.length ? "" : `<p class="condx">Показано всі, бо володіння ще не вказано. Натисніть «Позначити» й виберіть навички героя.</p>`}
+      <ul class="sk">${list.map(s => `<li><button type="button" ${markSk ? "data-setsk" : "data-check"}="${markSk ? "" : "sk-"}${s[0]}"><span>${markSk ? dot((m.sk||{})[s[0]] || 0) : ""}${s[1]}${(m.sk||{})[s[0]] === 2 ? " <small>експертиза</small>" : allSkills && known.includes(s) ? " <small>володіння</small>" : ""}</span><b>${signed(skill(m, s))}</b></button></li>`).join("")}</ul>
+      <h2>Рятівні кидки</h2><ul class="sk two-c">${m.stats.map(([k],i) => `<li><button type="button" ${markSk ? "data-setsv" : "data-check"}="${markSk ? "" : "sv"}${i}" class="${svProf(m).includes(i) ? "pf" : ""}"><span>${k}</span><b>${signed(save(m,i))}</b></button></li>`).join("")}</ul>
     </section></div>`;
   }
   function tabMagic(b, m){
@@ -1717,6 +1719,9 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
     if(hero && !editing && t.closest("#charview")){
       const m = eff(hero);
       if(t.closest("[data-tune]")){ tune = !tune; renderHero(); return; }
+      if(t.closest("[data-marksk]")){ markSk = !markSk; renderHero(); return; }
+      if(z = t.closest("[data-setsk]")){ const sk = {...(m.sk || {})}, k = z.dataset.setsk, v = ((sk[k] || 0) + 1) % 3; if(v) sk[k] = v; else delete sk[k]; await setCard(hero, {sk}); renderHero(); return; }
+      if(z = t.closest("[data-setsv]")){ const i = +z.dataset.setsv, l = svProf(m); await setCard(hero, {sv: l.includes(i) ? l.filter(x => x !== i) : l.concat(i)}); renderHero(); return; }
       if(t.closest("[data-allsk]")){ allSkills = !allSkills; renderHero(); return; }
       if(z = t.closest("[data-adv]")){ adv = +z.dataset.adv; renderHero(); return; }
       if(z = t.closest("[data-sptab]")){ spTab = z.dataset.sptab; renderHero(); return; }
