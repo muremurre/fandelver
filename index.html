@@ -1781,7 +1781,6 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
 
   /* ---------- музика ---------- */
   const VID = "2nvsGz70ZT0";
-  const MKEY = "fandelver-music";
   let yt = null, playing = false, loading = false, mutedStart = false, lastUnlock = 0;
   let vol = +(localStorage.getItem("fandelver-vol") || 35);
   const mStatus = t => $("#mStatus").textContent = t;
@@ -1836,10 +1835,10 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
   }
   $("#mPlay").addEventListener("click", () => {
     if(Date.now() - lastUnlock < 800) return;
-    if(!yt){ localStorage.setItem(MKEY, "on"); loadYT(); return; }
+    if(!yt){ loadYT(); return; }
     if(mutedStart){ unlockSound(); return; }
-    if(playing){ yt.pauseVideo(); localStorage.setItem(MKEY, "off"); }
-    else { yt.playVideo(); localStorage.setItem(MKEY, "on"); }
+    if(playing)yt.pauseVideo();
+    else yt.playVideo();
   });
   $("#mVol").addEventListener("input", e => {
     vol = +e.target.value; localStorage.setItem("fandelver-vol", vol);
@@ -1850,7 +1849,8 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
     const open = $("#music").classList.toggle("open");
     $("#mFold").setAttribute("aria-expanded", String(open));
   });
-  if(localStorage.getItem(MKEY) !== "off") loadYT();
+  // пауза діє лише до закриття сторінки: при кожному заході музика вмикається сама
+  loadYT();
 
 
 
