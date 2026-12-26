@@ -835,6 +835,56 @@ input,select,textarea,button,output{font-variant-numeric:lining-nums!important}
 .kb-row .sb .kb-dl,.kb-row .sb .kb-en{margin-left:0}
 .u .sbl{margin:0;padding:0;text-align:left;white-space:nowrap}
 @media (max-width:520px){.u{grid-template-columns:44px minmax(0,1fr)}.u>.n{grid-row:1/3}.u>.z{grid-column:2}}
+/* ігровий стіл */
+#tableview{flex:1;min-height:0}
+.on-table .colophon{display:none}
+.gtb{position:relative;height:calc(100dvh - var(--gtt,var(--top)));overflow:hidden;background:#050404}
+.gtb canvas#gtC{display:block;padding:0;border:0;margin:0;box-shadow:none;max-width:none;background:none;outline:0!important;width:100%;height:100%;touch-action:none;outline:0;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.gtb canvas#gtC:active{cursor:grabbing}
+.gtb button,.gtb input,.gtb select{font:inherit}
+.gt-top{position:absolute;top:0;left:0;right:0;display:flex;gap:18px;justify-content:space-between;padding:10px 16px 24px;pointer-events:none;background:linear-gradient(#050404cc,transparent);color:var(--lt);font-size:16px;text-shadow:0 1px 3px #000}
+#gtS{font:21px var(--title)}#gtS em{font:italic 16px var(--body);color:#f0c46a}#gtW{color:var(--ink-2);text-align:right}
+.gt-tools{position:absolute;left:14px;top:58px;display:flex;flex-direction:column;background:#0c0908f2;border:1px solid var(--b2,#5b4327)}
+.gt-tools button{display:grid;justify-items:center;gap:2px;width:78px;padding:9px 2px 8px;border:0;background:none;color:var(--ink-2);font-size:14.5px;line-height:1.1}
+.gt-tools button+button{border-top:1px solid #2a1f16}.gt-tools button:hover{color:var(--lt)}
+.gt-tools [aria-pressed=true]{background:#3a1710;color:#f7e6c4}
+.gt-zoom{position:absolute;right:14px;bottom:16px;display:flex;flex-direction:column;background:#0c0908f2;border:1px solid var(--b2,#5b4327)}
+.gt-zoom button{width:46px;height:46px;display:grid;place-items:center;border:0;background:none;color:var(--ink)}.gt-zoom button+button{border-top:1px solid #2a1f16}
+.gtb button:focus-visible,.gtb input:focus-visible,.gtb select:focus-visible,.gtb a:focus-visible,.gtb label:focus-within{outline:2px solid #f0c46a;outline-offset:1px}
+.gt-panel,.gt-sel{position:absolute;background:#100c0af7;border:1px solid var(--b2,#5b4327);color:var(--ink);padding:14px 16px 16px;font-size:16.5px;line-height:1.35;box-shadow:0 10px 30px #000a}
+.gt-panel{left:104px;top:58px;width:330px;max-height:calc(100% - 78px);overflow:auto;overscroll-behavior:contain}
+.gt-sel{right:74px;bottom:16px;width:330px}
+.gt-panel h2,.gt-sel h2{margin:0 26px 8px 0;font:22px/1.15 var(--title);color:var(--lt)}.gt-panel h2:not(:first-of-type){margin-top:20px}
+.gt-panel p{margin:0 0 10px}.gtb .mut{color:var(--ink-2);font-size:15.5px;margin:10px 0 0}
+.gtb .x{position:absolute;right:6px;top:6px;width:36px;height:36px;border:0;background:none;color:var(--ink-2);font-size:25px;line-height:1}
+.gtb .rw{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
+.gtb .lk{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0;border:0;background:none;color:#e2b45c;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#8a683c}.gtb .lk.red{color:#e07a63}
+.gtb label.lk{text-decoration:none;color:var(--ink)}
+.gtb .sg{display:flex;margin:0 0 10px}.gtb .sg button{flex:1;min-height:42px;padding:4px 2px;border:1px solid #4d3a22;background:#0b0807;color:var(--ink)}.gtb .sg button+button{border-left:0}.gtb .sg [aria-pressed=true]{background:#5a1b12;color:#fbeccb}
+.gtb .ck{display:flex;gap:10px;align-items:center;min-height:40px}.gtb .ck input{width:20px;height:20px;accent-color:#a33420;flex:none}
+.gtb input:not([type=checkbox]):not([type=file]),.gtb select{min-height:42px;padding:6px 10px;border:1px solid #4d3a22;background:#080605;color:var(--lt);border-radius:0;width:100%;box-sizing:border-box}.gtb select{width:auto}
+.gtb .hs2{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.gtb .hs2 button{border:0;background:none;padding:0;color:var(--ink);font-size:14.5px;line-height:1.2}.gtb .hs2 img,.gtb .hs2 .noimg{display:block;width:100%;aspect-ratio:1;object-fit:cover;border:1px solid #8a683c;margin-bottom:4px;box-sizing:border-box}.gtb .hs2 :disabled{opacity:.35}
+.gtb ul{list-style:none;margin:0;padding:0}.gtb .fl{margin-top:4px;border-top:1px solid #2a1f16}.gtb .fl li{padding:4px 0 8px;border-bottom:1px solid #2a1f16}
+.gtb .fl li>button{display:flex;justify-content:space-between;gap:10px;align-items:baseline;width:100%;min-height:40px;border:0;background:none;color:var(--lt);text-align:left;padding:4px 0}.gtb .fl b{font-weight:600}.gtb .fl small{color:var(--ink-2);font-size:14.5px;white-space:nowrap}
+.gtb .fl div{display:flex;flex-wrap:wrap;gap:6px}.gtb .fl div button{width:44px;height:44px;padding:0;border:1px solid #5b4327;border-radius:50%;overflow:hidden;background:#211913}.gtb .fl img{width:100%;height:100%;object-fit:cover;display:block}
+.gtb .sl li{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #2a1f16;min-height:44px}.gtb .sl li>button:first-child{flex:1;text-align:left;border:0;background:none;color:var(--ink);min-height:44px;padding:0}.gtb .sl .on>button:first-child{color:var(--lt);font-weight:600}.gtb .sl small,.gtb .ml small{color:#a9c08a;font-size:14.5px}
+.gtb .ml li{padding:8px 0;border-bottom:1px solid #2a1f16}.gtb .ml b{color:var(--lt);font-weight:600;margin-right:10px;overflow-wrap:anywhere}.gtb .ml small{color:var(--ink-2)}
+.gtb .fb{position:relative;overflow:hidden}.gtb .fb input{position:absolute;inset:0;opacity:0;font-size:60px;cursor:pointer}.gtb .btn.fb{margin:14px 14px 0 0}
+.gtb #gtN{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gtb #gtN input[name=n]{grid-column:1/-1}.gtb #gtN .fb,.gtb form .b{display:grid;place-items:center;min-height:42px;border:1px solid #6b5230;background:#1b1410;color:var(--lt);padding:4px 14px}
+.gtb #gtScN{display:flex;gap:8px;width:100%}.gtb #gtPrep{display:grid;gap:10px}.gtb #gtPv{width:100%;padding:0;box-sizing:border-box;border:1px solid #4d3a22}.gtb #gtPrep .mut{margin:0}.gtb .wh{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.gtb .up{margin-top:14px}.gtb progress{width:100%;height:12px;accent-color:#a33420;display:block;margin-bottom:6px}
+.gtb .hpq{display:flex;align-items:center;gap:8px;margin:0 0 8px}.gtb .hpq button{width:42px;height:42px;border:1px solid #6b5230;background:#1b1410;color:var(--lt);font-size:22px}.gtb .hpq label{display:flex;align-items:center;gap:8px}.gtb .hpq input{width:70px!important;text-align:center}.gtb .hpq span{margin-left:auto;color:var(--ink-2)}
+.gt-msg{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;padding:12px 22px;max-width:min(420px,80%);background:#100c0af2;border:1px solid var(--b2,#5b4327);color:var(--lt);font-size:18px;text-align:center;pointer-events:none}
+.gt-empty{max-width:620px;margin:0 auto;padding:70px 22px;font-size:19px;color:var(--ink)}.gt-empty h1{font:40px var(--title);color:var(--lt);margin:0 0 14px}.gt-empty form{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}.gt-empty input{flex:1 1 280px;min-height:48px;padding:8px 14px;font:inherit;border:1px solid #6b5230;background:#080605;color:var(--lt)}.gt-empty .btn{margin-top:0}
+@media (max-width:900px){
+  .gtb{height:calc(100dvh - var(--gtt,var(--top)) - 70px - env(safe-area-inset-bottom))}.on-table{overflow:hidden}
+  .gt-tools{left:0;right:0;bottom:0;top:auto;flex-direction:row;border-width:1px 0 0}.gt-tools button{flex:1;width:auto;min-width:0;padding:8px 1px 7px;font-size:13.5px}.gt-tools button+button{border-top:0;border-left:1px solid #2a1f16}
+  .gt-zoom{right:8px;bottom:72px}.gt-zoom button{width:44px;height:44px}.gt-zoom [data-gz=in],.gt-zoom [data-gz=out]{display:none}
+  .gt-panel,.gt-sel{left:0;right:0;width:auto;bottom:62px;top:auto;max-height:52%;overflow:auto;border-width:1px 0 0;box-shadow:0 -12px 30px #000a;z-index:2}.gt-sel{z-index:1}
+  .gt-top{padding:8px 12px 20px;font-size:14.5px}#gtS{font-size:18px}
+}
+@media (max-width:360px){.gtb .hs2{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:760px){.bnav:has(>:nth-child(6))>*{font-size:13.5px;min-width:0;padding-left:1px;padding-right:1px;letter-spacing:-.01em}}
 
 </style>
 </head>
@@ -899,6 +949,7 @@ input,select,textarea,button,output{font-variant-numeric:lining-nums!important}
 <symbol id="sw" viewBox="0 0 24 24"><path d="M20 3l-9.5 9.500M20 3l-1 4-8 8M20 3l-4 1-8 8M6 12l6 6M8.5 15.5 4 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="st" viewBox="0 0 24 24"><path d="M12 2l2.2 7.800L22 12l-7.8 2.200L12 22l-2.2-7.800L2 12l7.8-2.200z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
 <symbol id="bg" viewBox="0 0 24 24"><path d="M8 8V6a4 4 0 0 1 8 0v2M5 8h14l1 13H4zM8 13h8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+<symbol id="g-tab" viewBox="0 0 24 24"><path d="M12 2.500 20.500 7.300v9.400L12 21.500 3.500 16.700V7.300zM3.500 12h17M12 2.500v19M3.500 7.300l17 9.400M20.500 7.300l-17 9.400" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linejoin="round"/></symbol>
 <symbol id="scroll" viewBox="0 0 24 24"><path d="M7 4h11a2.5 2.5 0 0 1 2.5 2.500V8H17M7 4a2.5 2.5 0 0 0-2.5 2.500V17M7 4a2.5 2.5 0 0 1 2.5 2.500M17 6.500V17.500a2.5 2.5 0 0 1-2.5 2.500H5a2.5 2.5 0 0 1-2.5-2.500V17H12v.500a2.5 2.5 0 0 0 2.5 2.500M9 8.500h5M9 12h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
 </defs>
 </svg>
@@ -917,6 +968,7 @@ input,select,textarea,button,output{font-variant-numeric:lining-nums!important}
 <div id="mapview" class="view hidden"></div>
 <div id="partyview" class="view hidden"><div class="wrap"><h1 class="party-h" id="partyName">Загін</h1><p class="party-lead" id="partyLead"></p><div class="heroes" id="heroes"></div></div></div>
 <div id="deskview" class="view deskv hidden"></div>
+<div id="tableview" class="view hidden"></div>
 <div id="pathview" class="view book hidden">
   <header class="bookhead">
     <a class="back" href="#">До історії</a>
@@ -1139,6 +1191,7 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
       async listBackups(){ const q = await fs.getDocs(fs.query(fs.collection(db, "backup"), fs.orderBy("at", "desc"))), o = []; q.forEach(d => { const v = d.data(); o.push({...v, id: d.id, at: v.at.toMillis()}); }); return o; },
       async loadBackup(id){ const q = await fs.getDocs(fs.collection(db, "backup", id, "parts")), o = {}; q.forEach(d => o[d.id] = unpack(d.data())); return o; },
       async pruneBackups(n){ for(const b of (await this.listBackups()).slice(n)){ const q = await fs.getDocs(fs.collection(db, "backup", b.id, "parts")), w = fs.writeBatch(db); q.forEach(d => w.delete(d.ref)); w.delete(fs.doc(db, "backup", b.id)); await w.commit(); } },
+      token: () => auth.currentUser.getIdToken(), saveTable: u => fs.setDoc(fs.doc(db, "public", "table"), {url: u}), watchTable: cb => fs.onSnapshot(fs.doc(db, "public", "table"), s => cb(s.exists() ? s.data().url || "" : ""), () => {}),
       login: (e, p) => au.signInWithEmailAndPassword(auth, e, p),
       logout: () => au.signOut(auth),
       async loadCampaign(){ const s = await fs.getDoc(fs.doc(db, "dm", "campaign")); return s.exists() ? unpack(s.data()) : null; },
@@ -1153,7 +1206,7 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
     // режим без Firebase: усе лежить лише в цьому браузері (для перевірки сайту)
     const get = k => { try{ return JSON.parse(localStorage.getItem("fdv-" + k)); }catch(e){ return null; } };
     const put = (k, v) => { try{ localStorage.setItem("fdv-" + k, JSON.stringify(v)); }catch(e){} };
-    let bCb = () => {}, authCb = () => {}, sCb = () => {}, pCb = () => {};
+    let tCb = () => {}, bCb = () => {}, authCb = () => {}, sCb = () => {}, pCb = () => {};
     const emit = () => { sCb(get("state") || {}); pCb(get("party") || {}); };
     addEventListener("storage", emit);
     return {
@@ -1179,13 +1232,14 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
       async saveCampaign(c){ put("campaign", c); },
       async loadDesk(){ return get("desk"); },
       async saveDesk(d){ put("desk", d); },
+      async token(){ return get("tok"); }, async saveTable(u){ put("table", u); tCb(u); }, watchTable(cb){ tCb = cb; cb(get("table") || ""); },
       async loadFoes(){ return get("foes"); },
       async saveFoes(d){ put("foes", d); }
     };
   }
 
   /* ---------- перемикання екранів ---------- */
-  const VIEWS = ["#home","#mapview","#partyview","#pathview","#charview","#kbview","#deskview","#forgeview"];
+  const VIEWS = ["#home","#mapview","#partyview","#pathview","#charview","#kbview","#deskview","#forgeview","#tableview"];
   let view = "#home";
   function show(v){ view = v; VIEWS.forEach(x => $(x).classList.toggle("hidden", x !== v)); document.body.classList.toggle("on-hero", v === "#charview"); }
   // «мій герой»: вибирає лише майстер або гравець із ключем на всіх героїв, гість тільки дивиться
@@ -1211,20 +1265,22 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
     else if(h === "zagin"){ show("#partyview"); renderParty(); }
     else if(h === "mapa"){ show("#mapview"); renderMapTab(); }
     else if(h === "stil"){ show("#deskview"); renderDesk(); }
+    else if(h === "gra"){ show("#tableview"); renderTable(); }
     else { show("#home"); renderHome(); }
+    if(view !== "#tableview") leaveTable();
     if(!hero) editing = false;
     if(scroll) window.scrollTo(0, 0);
     renderNav();
   }
-  const rerender = () => { ({"#pathview": () => renderPath(), "#charview": renderHero, "#home": renderHome, "#partyview": renderParty, "#deskview": renderDesk, "#mapview": renderMapTab, "#forgeview": () => { if(!forge) renderForge(); }, "#kbview": () => {}}[view] || (() => {}))(); renderNav(); };
+  const rerender = () => { ({"#pathview": () => renderPath(), "#charview": renderHero, "#home": renderHome, "#partyview": renderParty, "#deskview": renderDesk, "#mapview": renderMapTab, "#tableview": renderTable, "#forgeview": () => { if(!forge) renderForge(); }, "#kbview": () => {}}[view] || (() => {}))(); renderNav(); };
 
   /* ---------- навігація ---------- */
   function renderNav(){
     const mine = myHero(), dm = user && !preview, ic = i => use(i, 22);
-    const cur = {"#home":"","#pathview":"","#mapview":"mapa","#partyview":"zagin","#charview":"zagin","#kbview":"dovidnyk","#forgeview":"dovidnyk","#deskview":"stil"}[view];
+    const cur = {"#home":"","#pathview":"","#mapview":"mapa","#partyview":"zagin","#charview":"zagin","#kbview":"dovidnyk","#forgeview":"dovidnyk","#deskview":"stil","#tableview":"gra"}[view];
     const link = (h, i, l) => `<a href="#${h}" ${cur === h ? 'aria-current="page"' : ""}>${ic(i)}<span>${l}</span></a>`;
     const mapTab = dm ? `<a href="#mapa" ${cur === "mapa" ? 'aria-current="page"' : ""}>${ic("mp")}<span>Карта</span></a>` : `<button type="button" class="locked" data-maplock aria-label="Карта: під замком, в розробці">${ic("lock")}<span>Карта<small>в розробці</small></span></button>`;
-    const main = (dm ? link("stil","d20","Стіл майстра") : "") + link("","scroll","Історія") + mapTab + link("zagin","gr","Загін") + link("dovidnyk","bk","Довідник");
+    const main = (dm ? link("stil","d20","Стіл майстра") : "") + (canTable() || (user && !preview) ? link("gra","g-tab","Гра") : "") + link("","scroll","Історія") + mapTab + link("zagin","gr","Загін") + link("dovidnyk","bk","Довідник");
     $("#tnav").innerHTML = main;
     $("#mine").innerHTML = dm ? `<button type="button" data-dm="preview"><span class="lg">Подивитися </span>як гравець</button>` : player ? `<a href="#hero-${mine || P.members[0].id}">Мій герой: <b>${esc(shortName(eff(heroOf(mine) || P.members[0])))}</b></a><button type="button" data-dm="logout" title="Ви увійшли як ${esc(player.name)}">Вийти</button>` : user ? "" : `<button type="button" data-login class="kbtn">Увійти<span class="lgk"> за ключем</span></button>`;
     $("#bnav").innerHTML = view === "#charview"
@@ -3589,6 +3645,357 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     return false;
   }
 
+  /* ---------- ігровий стіл: карта, токени, туман. Сервер окремо (Cloudflare), вхід той самий ---------- */
+  let tableUrl = "";
+  const canTable = () => !!(tableUrl && (user || player));
+  const {renderTable, leaveTable} = (() => {
+  let G = null;
+  const FT = 5, TPX = 512;
+  const TOOLS = [["move","move","Рух"],["ruler","ruler","Лінійка"],["ping","pinb","Показати"],["fog","fogi","Туман",1],["toks","tokp","Токени",1],["maps","mapp","Карти",1]];
+  const cells = n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? "клітинка" : n % 10 > 1 && n % 10 < 5 && (n % 100 < 10 || n % 100 > 20) ? "клітинки" : "клітинок"}`;
+  const TI = {move:"M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3", ruler:"M3 16 16 3l5 5L8 21zM7 12l2 2M10 9l3 3M13 6l2 2", pinb:"M12 21s-7-6.500-7-11.500a7 7 0 0 1 14 0C19 14.500 12 21 12 21zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z", fogi:"M4 9h13a3 3 0 1 0-3-3M3 13h17M6 17h11a2.500 2.500 0 1 1-2.500 2.500", tokp:"M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4.500 3.500-7 8-7s8 2.500 8 7", mapp:"M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14", plus:"M12 5v14M5 12h14", minus:"M5 12h14", me:"M12 3v3M12 18v3M3 12h3M18 12h3M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10z", fit:"M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"};
+  const ti = (k, z = 24) => `<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${TI[k]}"/></svg>`;
+
+  function leaveTable(){ if(!G) return; G.off = true; cancelAnimationFrame(G.raf); clearTimeout(G.rt); if(G.ws) try{ G.ws.close(); }catch(e){} G.imgs.forEach(i => i.close && i.close()); G.tiles.forEach(t => t.b && t.b.close && t.b.close()); G = null; document.body.classList.remove("on-table"); }
+  function renderTable(){
+    const root = $("#tableview"), mode = preview ? "p" : user ? "dm" : player ? "u" : "";
+    if(!mode || !tableUrl){
+      leaveTable();
+      root.innerHTML = `<div class="gt-empty">${user && !preview ? tableSetup() : `<h1>Ігровий стіл</h1><p>${tableUrl ? "Щоб сісти за стіл, увійдіть за своїм ключем." : "Майстер ще готує стіл."}</p>${tableUrl ? `<button type="button" class="btn" data-login>Увійти за ключем</button>` : ""}`}</div>`; return;
+    }
+    if(G && G.mode === mode && G.url === tableUrl){ refreshHeroes(); return; }
+    leaveTable(); document.body.classList.add("on-table");
+    const dm = mode === "dm";
+    root.innerHTML = `<div class="gtb"><canvas id="gtC" aria-label="Карта. Стрілки рухають вибраний токен"  tabindex="0"></canvas>
+      <div class="gt-top"><span id="gtS"></span><span id="gtW"></span></div>
+      <div class="gt-tools" role="toolbar" aria-label="Інструменти">${TOOLS.filter(t => dm || !t[3]).map(([k, i, l]) => `<button type="button" data-gtool="${k}" aria-pressed="${k === "move"}">${ti(i)}<span>${l}</span></button>`).join("")}</div>
+      <div class="gt-zoom"><button type="button" data-gz="me" aria-label="До героїв" title="До героїв">${ti("me")}</button><button type="button" data-gz="fit" aria-label="Уся карта" title="Уся карта">${ti("fit")}</button><button type="button" data-gz="in" aria-label="Ближче">${ti("plus")}</button><button type="button" data-gz="out" aria-label="Далі">${ti("minus")}</button></div>
+      <section class="gt-panel hidden" id="gtP" aria-label="Панель"></section><section class="gt-sel hidden" id="gtT" aria-label="Токен"></section>
+      <p class="gt-msg" id="gtM" role="status">З'єднуюся зі столом…</p></div>`;
+    const c = $("#gtC");
+    G = {mode, dm, url: tableUrl, c, x: c.getContext("2d"), cam: null, maps: new Map(), toks: new Map(), tiles: new Map(), imgs: new Map(), busy: 0, queue: [], tool: "move", panel: "", sel: "", ptr: new Map(), pings: [], fogv: 1, brush: 3, foeQ: "", go: true, dirty: true, w: 0, h: 0, d: 1, max: matchMedia("(max-width:900px)").matches ? 150 : 420};
+    root.style.setProperty("--gtt", Math.round(root.getBoundingClientRect().top + scrollY) + "px"); G.ro = new ResizeObserver(size); G.ro.observe(c); size(); bindCanvas(c); connect(); frame();
+  }
+  function tableSetup(){
+    return `<h1>Ігровий стіл</h1><p>Столу потрібен свій безкоштовний сервер на Cloudflare. Коли він запрацює, вставте його адресу сюди. Адреса схожа на <b>https://fandelver-stil.ваше-ім'я.workers.dev</b></p><form id="gtUrl"><input name="u" type="url" required placeholder="https://….workers.dev" aria-label="Адреса сервера стола" value="${esc(tableUrl)}"><button class="btn">Підключити</button></form><p class="err" id="gtUrlE" role="alert"></p>`;
+  }
+  const gmsg = t => { const e = $("#gtM"); if(e){ e.textContent = t || ""; e.classList.toggle("hidden", !t); } };
+  const size = () => { if(!G) return; const r = G.c.getBoundingClientRect(); G.d = Math.min(2, devicePixelRatio || 1); G.w = r.width; G.h = r.height; G.c.width = Math.round(r.width * G.d); G.c.height = Math.round(r.height * G.d); G.dirty = true; };
+
+  /* зв'язок */
+  async function connect(){
+    const g = G; if(!g || g.off) return;
+    try{
+      if(!g.s){
+        const r = await fetch(g.url + "/login", {method: "POST", body: JSON.stringify({token: await store.token()})}), j = await r.json();
+        if(g.off) return; if(!r.ok){ gmsg(r.status === 403 ? "Сервер стола не впізнав ваш вхід. Попросіть майстра перевірити ключ." : "Стіл не відповідає: " + (j.error || r.status)); if(r.status !== 403) retry(g); return; }
+        g.s = j.s;
+      }
+      const ws = new WebSocket(g.url.replace(/^http/, "ws") + "/ws?s=" + encodeURIComponent(g.s) + (g.mode === "p" ? "&as=p" : "")); g.ws = ws; let up = false;
+      ws.onopen = () => { up = true; g.wait = 0; gmsg(""); };
+      ws.onmessage = e => { if(G === g) onMsg(JSON.parse(e.data)); };
+      ws.onclose = () => { if(g.off || g.ws !== ws) return; if(!up) g.s = ""; gmsg("Зв'язок зі столом перервався, під'єднуюся знову…"); retry(g); };
+    }catch(e){ gmsg("Немає зв'язку зі столом, пробую ще раз…"); retry(g); }
+  }
+  function retry(g){ if(g.off) return; clearTimeout(g.rt); g.wait = Math.min(15000, (g.wait || 700) * 1.7); g.rt = setTimeout(() => { if(G === g) connect(); }, g.wait); }
+  const send = o => { if(G && G.ws && G.ws.readyState === 1){ G.ws.send(JSON.stringify(o)); return true; } return false; };
+  const bin = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  function onMsg(d){
+    if(d.t === "hello"){
+      const chg = !G.scene || G.scene.id !== d.scene.id, had = G.maps.size; G.scene = d.scene; G.active = d.active; G.scenes = d.scenes; G.size = d.size; G.me = d.me;
+      G.maps = new Map(d.maps.map(m => { m.fog = bin(m.fog); fogBuild(m); return [m.id, m]; }));
+      const drag = G.drag && G.drag.id; G.toks = new Map(d.toks.map(t => [t.id, Object.assign(t, {vx: t.x, vy: t.y})])); if(drag && !G.toks.has(drag)) G.drag = null; if(!G.toks.has(G.sel)) G.sel = "";
+      if(chg || (!had && G.maps.size) || !G.cam) home();
+      $("#gtS").innerHTML = G.dm ? `${esc(d.scene.name)}${d.scene.id === d.active ? "" : ` <em>бачите лише ви</em>`}` : esc(d.scene.name);
+      G.queue = []; panel(); selBox(); if(!G.maps.size) gmsg(G.dm ? "Карт ще немає. Відкрийте «Карти» і додайте першу." : "Майстер ще не поклав карту на стіл."); else blind();
+    }else if(d.t === "tok"){
+      const o = G.toks.get(d.o.id); if(G.drag && G.drag.id === d.o.id && d.l) return;
+      if(o){ const ks = ["name","hp","max","ac","hid","nv","img","dead","ref"]; ks.forEach(k => { if(!(k in d.o)) delete o[k]; }); Object.assign(o, d.o); }else G.toks.set(d.o.id, Object.assign(d.o, {vx: d.o.x, vy: d.o.y}));
+      if(G.want === d.o.k + d.o.ref){ G.want = ""; } if(G.sel === d.o.id && !d.l) selBox(); if(G.panel === "toks" && !d.l && !o) panel();
+    }else if(d.t === "rm"){ G.toks.delete(d.id); if(G.sel === d.id){ G.sel = ""; selBox(); } if(G.drag && G.drag.id === d.id) G.drag = null; if(G.panel === "toks") panel();
+    }else if(d.t === "fog"){
+      const m = G.maps.get(d.id); if(m){ const was = G.dark; d.r.forEach(r => fogRect(m, d.v, r)); fogBuild(m); blind(); if(was && !G.dark) home(); }
+      if(d.toks){ const n = new Map(d.toks.map(t => { const o = G.toks.get(t.id); return [t.id, o ? Object.assign(o, t) : Object.assign(t, {vx: t.x, vy: t.y})]; })); G.toks = n; if(!n.has(G.sel)){ G.sel = ""; selBox(); } }
+    }else if(d.t === "ping"){ G.pings.push({x: d.x, y: d.y, n: d.n, t: performance.now()}); if(d.go) fly(d.x, d.y);
+    }else if(d.t === "who") $("#gtW").textContent = "За столом: " + d.l.join(", ");
+    else if(d.t === "err") toast(d.e);
+    G.dirty = true;
+  }
+
+  const blind = () => { G.dark = !G.dm && !bounds(); gmsg(G.dark ? "Туман ще закриває все. Майстер відкриє перші місця, коли почне гру." : ""); };
+
+  /* туман: біт 1 = відкрито; сума по прямокутнику дає швидку перевірку шматків */
+  const fogAt = (m, x, y) => !m.fg || (x >= 0 && y >= 0 && x < m.w && y < m.h && !!(m.fog[(y * m.w + x) >> 3] & 1 << ((y * m.w + x) & 7)));
+  function fogRect(m, v, [x0, y0, w, h]){ for(let y = Math.max(0, y0); y < Math.min(m.h, y0 + h); y++) for(let x = Math.max(0, x0); x < Math.min(m.w, x0 + w); x++){ const i = y * m.w + x; if(v) m.fog[i >> 3] |= 1 << (i & 7); else m.fog[i >> 3] &= ~(1 << (i & 7)); } }
+  function fogBuild(m){
+    const w = m.w, h = m.h, S = m.sum = new Uint32Array((w + 1) * (h + 1)); m.fc = m.fc || Object.assign(document.createElement("canvas"), {width: w, height: h});
+    const q = m.fc.getContext("2d"), im = q.createImageData(w, h), a = G.dm ? 150 : 255;
+    for(let y = 0; y < h; y++){ let r = 0; for(let x = 0; x < w; x++){ const o = fogAt(m, x, y) ? 1 : 0; r += o; S[(y + 1) * (w + 1) + x + 1] = S[y * (w + 1) + x + 1] + r; const k = (y * w + x) * 4; im.data[k] = 9; im.data[k + 1] = 7; im.data[k + 2] = 7; im.data[k + 3] = o ? 0 : a; } }
+    q.putImageData(im, 0, 0);
+  }
+  // 0: закрито, 1: можна цей шматок, 2: лише дрібніші
+  function mayTile(m, z, x, y){
+    if(G.dm || !m.fg) return 1;
+    const c = TPX * 2 ** z * m.w / m.W, e = 1e-6, x0 = Math.floor(x * c + e), y0 = Math.floor(y * c + e), x1 = Math.min(m.w, Math.ceil((x + 1) * c - e)), y1 = Math.min(m.h, Math.ceil((y + 1) * c - e)), W = m.w + 1, n = m.sum[y1 * W + x1] - m.sum[y0 * W + x1] - m.sum[y1 * W + x0] + m.sum[y0 * W + x0];
+    return !n ? 0 : z === 0 || n === (x1 - x0) * (y1 - y0) ? 1 : 2;
+  }
+
+  /* шматки карти */
+  function tile(m, z, x, y, pr){
+    const k = `${m.id}/${z}/${x}/${y}`; let t = G.tiles.get(k);
+    if(t){ G.tiles.delete(k); G.tiles.set(k, t); if(t.b) return t.b; if(t.st === "err" && performance.now() > t.at) t.st = ""; else return null; }
+    if(!t) G.tiles.set(k, t = {st: ""}); if(!t.st){ t.st = "q"; G.queue.push({k, t, pr}); pump(); } return null;
+  }
+  function pump(){
+    const g = G; while(g.busy < 8 && g.queue.length){
+      g.queue.sort((a, b) => a.pr - b.pr); const q = g.queue.pop(); if(g.tiles.get(q.k) !== q.t) continue; g.busy++; q.t.st = "load";
+      fetch(g.url + "/tile/" + q.k, {headers: {authorization: "Bearer " + g.s}}).then(r => { if(!r.ok) throw r.status; return r.blob(); }).then(b => createImageBitmap(b)).then(b => { if(g.off || g.tiles.get(q.k) !== q.t){ b.close(); return; } q.t.b = b; q.t.st = "ok"; g.dirty = true; })
+        .catch(() => { q.t.st = "err"; q.t.at = performance.now() + 4000; }).finally(() => { g.busy--; if(!g.off) pump(); });
+    }
+    if(g.tiles.size > g.max) for(const [k, t] of g.tiles){ if(g.tiles.size <= g.max * .85) break; if(t.b && t.f !== g.fr){ t.b.close(); g.tiles.delete(k); } }
+  }
+  const sx = x => (x - G.cam.x) * G.cam.z + G.w / 2, sy = y => (y - G.cam.y) * G.cam.z + G.h / 2, wx = X => (X - G.w / 2) / G.cam.z + G.cam.x, wy = Y => (Y - G.h / 2) / G.cam.z + G.cam.y;
+  function drawMap(m){
+    const q = G.x, D = G.d, k = G.cam.z * m.w / m.W, L = sx(m.x), T = sy(m.y), best = Math.max(0, Math.min(m.Z, Math.floor(Math.log2(1 / (k * D)) + .35)));
+    q.fillStyle = "#0d0b0a"; q.fillRect(L, T, m.w * G.cam.z, m.h * G.cam.z);
+    const px = v => Math.round(v * D) / D;
+    const go = (z, x, y) => {
+      const s = TPX * 2 ** z, a = x * s, b = y * s; if(a >= m.W || b >= m.H) return;
+      const X0 = px(L + a * k), Y0 = px(T + b * k), X1 = px(L + Math.min(m.W, a + s) * k), Y1 = px(T + Math.min(m.H, b + s) * k); if(X1 < 0 || Y1 < 0 || X0 > G.w || Y0 > G.h) return;
+      const f = mayTile(m, z, x, y); if(!f) return;
+      if(f === 1){
+        const key = `${m.id}/${z}/${x}/${y}`, c = G.tiles.get(key);
+        // потрібний рівень або найгрубіший про запас; решту малюємо, лише якщо вже є
+        const b = z <= best || (z === m.Z && z - best > 1) ? tile(m, z, x, y, z * 10 - Math.hypot((X0 + X1) / 2 - G.w / 2, (Y0 + Y1) / 2 - G.h / 2) / 200) : c && c.b;
+        if(b){ q.drawImage(b, X0, Y0, X1 - X0, Y1 - Y0); (c || G.tiles.get(key)).f = G.fr; }
+      }
+      if(z > best || (f === 2 && z > 0)) for(let j = 0; j < 2; j++) for(let i = 0; i < 2; i++) go(z - 1, x * 2 + i, y * 2 + j);
+    };
+    go(m.Z, 0, 0);
+    if(G.cam.z >= 13){ q.strokeStyle = "rgba(0,0,0,.3)"; q.lineWidth = 1; q.beginPath(); const x0 = Math.max(0, Math.floor(wx(0) - m.x)), x1 = Math.min(m.w, Math.ceil(wx(G.w) - m.x)), y0 = Math.max(0, Math.floor(wy(0) - m.y)), y1 = Math.min(m.h, Math.ceil(wy(G.h) - m.y)); for(let x = x0; x <= x1; x++){ const v = px(sx(m.x + x)); q.moveTo(v, sy(m.y + y0)); q.lineTo(v, sy(m.y + y1)); } for(let y = y0; y <= y1; y++){ const v = px(sy(m.y + y)); q.moveTo(sx(m.x + x0), v); q.lineTo(sx(m.x + x1), v); } q.stroke(); }
+    if(m.fg){ q.imageSmoothingEnabled = true; q.drawImage(m.fc, L, T, m.w * G.cam.z, m.h * G.cam.z); }
+  }
+
+  /* токени */
+  const isMine = t => G.dm || (t.k === "h" && G.mode === "u" && player && (player.heroes.includes("*") || player.heroes.includes(t.ref)));
+  function picOf(t){
+    const b = t.k === "h" && heroOf(t.ref), src = b ? portraitOf(b) : t.img; if(!src) return null; const key = b ? "h:" + t.ref + src.length : src; let i = G.imgs.get(key);
+    if(i === undefined){ G.imgs.set(key, null); const g = G, ok = v => { if(g.off) return; g.imgs.set(key, v); g.dirty = true; };
+      if(b){ const im = new Image(); im.onload = () => { const f = (party[b.id] || {}).portrait ? ["170%", eff(b).pos || "50% 20%"] : FACE[b.id] || ["200%","50% 12%"], n = Math.min(im.width / (parseFloat(f[0]) / 100), im.height), [a, c] = f[1].split(" ").map(v => parseFloat(v) / 100), z = document.createElement("canvas"); z.width = z.height = 256; z.getContext("2d").drawImage(im, (im.width - n) * a, (im.height - n) * c, n, n, 0, 0, 256, 256); ok(z); }; im.src = src; }
+      else fetch(g.url + "/img/" + src, {headers: {authorization: "Bearer " + g.s}}).then(r => { if(!r.ok) throw 0; return r.blob(); }).then(createImageBitmap).then(ok).catch(() => setTimeout(() => g.imgs.delete(key), 5000));
+    }
+    return i || null;
+  }
+  const life = t => { const b = t.k === "h" && heroOf(t.ref); if(b){ const m = eff(b); return [curHp(b, m), maxHp(m)]; } return t.max ? [t.hp, t.max] : null; };
+  const nameOf = t => { const b = t.k === "h" && heroOf(t.ref); return b ? shortName(eff(b)) : t.name || ""; };
+  function drawTok(t){
+    const q = G.x, z = G.cam.z, r = t.s * z / 2, X = sx(t.vx + t.s / 2), Y = sy(t.vy + t.s / 2); if(X + r < -40 || Y + r < -40 || X - r > G.w + 40 || Y - r > G.h + 40) return;
+    const R = Math.max(r * .92, 5), hp = life(t), dead = t.dead || (hp && hp[0] <= 0), ring = t.k === "h" ? "#e2b45c" : t.k === "f" ? "#c0392b" : "#9aa3ad", im = picOf(t), lw = Math.max(1.5, R * .09);
+    q.save(); if(t.hid) q.globalAlpha = .55;
+    q.beginPath(); q.arc(X, Y + R * .06, R + lw * .6, 0, 7); q.fillStyle = "rgba(0,0,0,.55)"; q.fill();
+    q.save(); q.beginPath(); q.arc(X, Y, R, 0, 7); q.fillStyle = "#211913"; q.fill(); q.clip();
+    if(im){ if(dead) q.filter = "grayscale(1) brightness(.55)"; const s = Math.min(im.width, im.height); q.drawImage(im, (im.width - s) / 2, 0, s, s, X - R, Y - R, R * 2, R * 2); q.filter = "none"; }
+    else if(R > 9){ q.fillStyle = "#e9e0cf"; q.font = `${Math.round(R * .9)}px Oranienbaum, serif`; q.textAlign = "center"; q.textBaseline = "middle"; q.fillText((nameOf(t) || "?").split(/\s+/).map(w => w[0]).slice(0, 2).join("").toUpperCase(), X, Y + R * .05); }
+    q.restore();
+    q.beginPath(); q.arc(X, Y, R, 0, 7); q.strokeStyle = ring; q.lineWidth = lw; if(t.hid) q.setLineDash([R * .3, R * .2]); q.stroke(); q.setLineDash([]);
+    if(dead){ q.strokeStyle = "#d2553f"; q.lineWidth = lw * 1.5; q.beginPath(); q.moveTo(X - R * .6, Y - R * .6); q.lineTo(X + R * .6, Y + R * .6); q.moveTo(X + R * .6, Y - R * .6); q.lineTo(X - R * .6, Y + R * .6); q.stroke(); }
+    if(G.sel === t.id){ q.strokeStyle = "#fff3d6"; q.lineWidth = 2; q.beginPath(); q.arc(X, Y, R + lw + 2, 0, 7); q.stroke(); }
+    q.restore();
+  }
+  function tags(t){
+    const q = G.x, z = G.cam.z, r = t.s * z / 2, X = sx(t.vx + t.s / 2), Y = sy(t.vy + t.s / 2); if(X + r < -40 || Y + r < -40 || X - r > G.w + 40 || Y - r > G.h + 40) return; const R = Math.max(r * .92, 5), hp = life(t), dead = t.dead || (hp && hp[0] <= 0);
+    if(hp && hp[1] && R > 11 && !dead){ const w = R * 1.7, h = Math.max(4, R * .15), y = Y - R - h - 3, f = Math.max(0, Math.min(1, hp[0] / hp[1])); q.fillStyle = "#0b0807"; q.fillRect(X - w / 2 - 1, y - 1, w + 2, h + 2); q.fillStyle = f > .5 ? "#5d9b57" : f > .25 ? "#d58a35" : "#c0392b"; q.fillRect(X - w / 2, y, w * f, h); }
+    let n = nameOf(t); if(n && R > 15){ const fs = Math.max(12, Math.min(17, R * .38)); q.font = `600 ${fs}px Vollkorn, serif`; q.textAlign = "center"; q.textBaseline = "top"; q.lineWidth = 3.5; q.strokeStyle = "rgba(8,6,6,.9)"; q.lineJoin = "round"; const lim = Math.max(64, t.s * z * 1.12); if(G.sel !== t.id && q.measureText(n).width > lim){ const d = (n.match(/ \d+$/) || [""])[0]; let k = n.length - d.length; while(k > 3 && q.measureText(n.slice(0, k) + "…" + d).width > lim) k--; n = n.slice(0, k) + "…" + d; } q.strokeText(n, X, Y + R + 3); q.fillStyle = "#f3e9d6"; q.fillText(n, X, Y + R + 3); }
+  }
+  function line(a, b, txt){ const q = G.x, X = sx(b.x), Y = sy(b.y); for(const [c, w] of [["rgba(8,6,6,.85)", 6], ["#f0c46a", 2.5]]){ q.strokeStyle = c; q.lineWidth = w; q.lineCap = "round"; q.beginPath(); q.moveTo(sx(a.x), sy(a.y)); q.lineTo(X, Y); q.stroke(); }
+    q.font = "600 16px Vollkorn, serif"; const w = q.measureText(txt).width + 18, x = Math.max(4, Math.min(G.w - w - 4, X - w / 2)), y = Math.max(50, Y - 52); q.fillStyle = "rgba(12,9,8,.93)"; q.fillRect(x, y, w, 28); q.strokeStyle = "#8a683c"; q.lineWidth = 1; q.strokeRect(x + .5, y + .5, w - 1, 27); q.fillStyle = "#f3e9d6"; q.textAlign = "left"; q.textBaseline = "middle"; q.fillText(txt, x + 9, y + 15); }
+  const dist = (dx, dy) => { const n = Math.max(Math.abs(Math.round(dx)), Math.abs(Math.round(dy))); return `${cells(n)}, ${n * FT} фт`; };
+  function frame(){
+    if(!G || G.off) return; G.raf = requestAnimationFrame(frame); const now = performance.now();
+    if(G.fly){ const f = G.fly, k = Math.min(1, (now - f.t) / 450), e = 1 - (1 - k) ** 3; G.cam.x = f.x0 + (f.x - f.x0) * e; G.cam.y = f.y0 + (f.y - f.y0) * e; if(f.z) G.cam.z = f.z0 * (f.z / f.z0) ** e; if(k === 1) G.fly = null; G.dirty = true; }
+    G.toks.forEach(t => { if(t.vx === t.x && t.vy === t.y) return; G.dirty = true; if(G.drag && G.drag.id === t.id){ t.vx = t.x; t.vy = t.y; return; } t.vx += (t.x - t.vx) * .3; t.vy += (t.y - t.vy) * .3; if(Math.abs(t.x - t.vx) + Math.abs(t.y - t.vy) < .02){ t.vx = t.x; t.vy = t.y; } });
+    if(G.pings.length){ G.pings = G.pings.filter(p => now - p.t < 3200); G.dirty = true; }
+    if(!G.dirty || !G.cam || !G.w) return; G.dirty = false; G.fr = (G.fr || 0) + 1;
+    const q = G.x; q.setTransform(G.d, 0, 0, G.d, 0, 0); q.fillStyle = "#050404"; q.fillRect(0, 0, G.w, G.h);
+    G.maps.forEach(drawMap);
+    [...G.toks.values()].sort((a, b) => b.s - a.s || (a.id === G.sel) - (b.id === G.sel) || (G.drag ? (a.id === G.drag.id) - (b.id === G.drag.id) : 0)).forEach((t, i, l) => { drawTok(t); if(i === l.length - 1) l.forEach(tags); });
+    if(G.drag && G.drag.o){ const t = G.toks.get(G.drag.id); if(t && (Math.round(t.x - G.drag.o.x) || Math.round(t.y - G.drag.o.y))) line({x: G.drag.o.x + t.s / 2, y: G.drag.o.y + t.s / 2}, {x: t.x + t.s / 2, y: t.y + t.s / 2}, dist(t.x - G.drag.o.x, t.y - G.drag.o.y)); }
+    if(G.rul) line(G.rul.a, G.rul.b, dist(G.rul.b.x - G.rul.a.x, G.rul.b.y - G.rul.a.y));
+    if(G.box){ const b = G.box, x = Math.min(b.x0, b.x1), y = Math.min(b.y0, b.y1), w = Math.abs(b.x1 - b.x0) + 1, h = Math.abs(b.y1 - b.y0) + 1; q.fillStyle = G.fogv ? "rgba(240,196,106,.25)" : "rgba(60,80,120,.4)"; q.fillRect(sx(x), sy(y), w * G.cam.z, h * G.cam.z); q.strokeStyle = "#f0c46a"; q.lineWidth = 2; q.strokeRect(sx(x), sy(y), w * G.cam.z, h * G.cam.z); }
+    if(G.hov && G.tool === "fog" && G.brush){ const n = G.brush, k = (n - 1) / 2; q.strokeStyle = "#f0c46a"; q.lineWidth = 2; q.strokeRect(sx(G.hov.x - k), sy(G.hov.y - k), n * G.cam.z, n * G.cam.z); }
+    if(G.tool === "mapmove") G.maps.forEach(m => { q.strokeStyle = "#f0c46a"; q.lineWidth = 2; q.setLineDash([8, 6]); q.strokeRect(sx(m.x), sy(m.y), m.w * G.cam.z, m.h * G.cam.z); q.setLineDash([]); });
+    G.pings.forEach(p => { const a = (now - p.t) / 1000, X = sx(p.x), Y = sy(p.y); for(let i = 0; i < 3; i++){ const k = (a * .9 + i / 3) % 1; q.globalAlpha = (1 - k) * Math.min(1, 3.2 - a); q.strokeStyle = "#f0c46a"; q.lineWidth = 4; q.beginPath(); q.arc(X, Y, 8 + k * 46, 0, 7); q.stroke(); } q.globalAlpha = Math.min(1, 3.2 - a); q.font = "600 15px Vollkorn, serif"; q.textAlign = "center"; q.textBaseline = "top"; q.lineWidth = 4; q.strokeStyle = "#080606"; q.strokeText(p.n, X, Y + 16); q.fillStyle = "#f3e9d6"; q.fillText(p.n, X, Y + 16); q.globalAlpha = 1; });
+  }
+
+  /* камера */
+  const zlim = z => Math.max(1.2, Math.min(170, z));
+  function zoomAt(k, X = G.w / 2, Y = G.h / 2){ if(!G.cam) return; G.fly = null; const a = wx(X), b = wy(Y); G.cam.z = zlim(G.cam.z * k); G.cam.x = a - (X - G.w / 2) / G.cam.z; G.cam.y = b - (Y - G.h / 2) / G.cam.z; G.dirty = true; }
+  function fly(x, y, z){ G.fly = {x0: G.cam.x, y0: G.cam.y, z0: G.cam.z, x, y, z, t: performance.now()}; }
+  function bounds(){ let r = null; G.maps.forEach(m => { let b = [m.x, m.y, m.x + m.w, m.y + m.h]; if(!G.dm && m.fg){ let a = 1e9, c = 1e9, d = -1, e = -1; for(let y = 0; y < m.h; y++) for(let x = 0; x < m.w; x++) if(fogAt(m, x, y)){ a = Math.min(a, x); c = Math.min(c, y); d = Math.max(d, x); e = Math.max(e, y); } if(d < 0) return; b = [m.x + a, m.y + c, m.x + d + 1, m.y + e + 1]; } r = r ? [Math.min(r[0], b[0]), Math.min(r[1], b[1]), Math.max(r[2], b[2]), Math.max(r[3], b[3])] : b; }); return r; }
+  function fit(now){ const b = bounds() || [0, 0, 20, 14], z = zlim(Math.min(G.w / (b[2] - b[0] + 1), G.h / (b[3] - b[1] + 1)) || 20), x = (b[0] + b[2]) / 2, y = (b[1] + b[3]) / 2; if(now || !G.cam) G.cam = {x, y, z}; else fly(x, y, z); G.dirty = true; }
+  function home(anim){ const l = [...G.toks.values()].filter(t => t.k === "h"), own = !G.dm && player ? l.filter(isMine) : [], s = own.length ? own : l; if(!s.length){ fit(!anim); if(anim) toast("Героїв на карті ще немає."); return; } const x = s.reduce((a, t) => a + t.x + t.s / 2, 0) / s.length, y = s.reduce((a, t) => a + t.y + t.s / 2, 0) / s.length, z = G.w < 700 ? 44 : 60; if(anim) fly(x, y, z); else G.cam = {x, y, z}; G.dirty = true; }
+
+  /* миша й пальці */
+  const hit = (X, Y) => { const x = wx(X), y = wy(Y), pad = 8 / G.cam.z; return [...G.toks.values()].filter(t => Math.hypot(x - t.x - t.s / 2, y - t.y - t.s / 2) <= t.s / 2 + pad).sort((a, b) => a.s - b.s || (b.id === G.sel) - (a.id === G.sel))[0]; };
+  const snap = (v, s) => s < 1 ? Math.round(v * 2) / 2 : Math.round(v);
+  function bindCanvas(c){
+    const pos = e => { const r = c.getBoundingClientRect(); return {X: e.clientX - r.left, Y: e.clientY - r.top}; };
+    c.addEventListener("contextmenu", e => e.preventDefault());
+    c.addEventListener("wheel", e => { e.preventDefault(); const p = pos(e); if(G) zoomAt(Math.exp(-e.deltaY * (e.deltaMode ? .05 : e.ctrlKey ? .01 : .0016)), p.X, p.Y); }, {passive: false});
+    c.addEventListener("pointerdown", e => {
+      if(!G || !G.cam) return; c.setPointerCapture(e.pointerId); const p = pos(e); G.ptr.set(e.pointerId, p); G.fly = null; if(document.activeElement && document.activeElement !== c) document.activeElement.blur(); c.focus({preventScroll: true});
+      if(G.ptr.size === 2){ cancelOp(); const [a, b] = [...G.ptr.values()]; G.op = {k: "pinch", d: Math.hypot(a.X - b.X, a.Y - b.Y), X: (a.X + b.X) / 2, Y: (a.Y + b.Y) / 2}; return; } if(G.ptr.size > 2) return;
+      const x = wx(p.X), y = wy(p.Y), pan = e.button > 0; G.op = {k: "pan", X: p.X, Y: p.Y, sX: p.X, sY: p.Y, tap: !pan}; if(pan) return;
+      if(G.tool === "ruler"){ const s = {x: Math.floor(x) + .5, y: Math.floor(y) + .5}; G.rul = {a: s, b: s}; G.op.k = "ruler"; }
+      else if(G.tool === "fog"){ if(G.brush){ G.op.k = "brush"; G.op.done = new Set(); brush(x, y); }else{ G.op.k = "box"; G.box = {x0: Math.floor(x), y0: Math.floor(y), x1: Math.floor(x), y1: Math.floor(y)}; } }
+      else if(G.tool === "mapmove"){ const m = [...G.maps.values()].reverse().find(m => x >= m.x && y >= m.y && x < m.x + m.w && y < m.y + m.h); if(m){ G.op.k = "map"; G.op.m = m; G.op.dx = x - m.x; G.op.dy = y - m.y; } }
+      else if(G.tool !== "ping"){ const t = hit(p.X, p.Y); G.op.hit = t && t.id; if(t && isMine(t)){ G.op.k = "tok"; G.op.dx = x - t.x; G.op.dy = y - t.y; } }
+      G.dirty = true;
+    });
+    c.addEventListener("pointermove", e => {
+      if(!G || !G.cam) return; const p = pos(e); if(G.tool === "fog"){ G.hov = {x: Math.floor(wx(p.X)), y: Math.floor(wy(p.Y))}; G.dirty = true; }
+      if(!G.ptr.has(e.pointerId)) return; G.ptr.set(e.pointerId, p); const o = G.op; if(!o) return;
+      if(o.k === "pinch"){ if(G.ptr.size < 2) return; const [a, b] = [...G.ptr.values()], d = Math.hypot(a.X - b.X, a.Y - b.Y), X = (a.X + b.X) / 2, Y = (a.Y + b.Y) / 2; G.cam.x -= (X - o.X) / G.cam.z; G.cam.y -= (Y - o.Y) / G.cam.z; zoomAt(d / o.d, X, Y); o.d = d; o.X = X; o.Y = Y; return; }
+      if(o.tap && Math.hypot(p.X - o.sX, p.Y - o.sY) > 6) o.tap = false;
+      const x = wx(p.X), y = wy(p.Y);
+      if(o.k === "pan"){ if(o.tap) return; G.cam.x -= (p.X - o.X) / G.cam.z; G.cam.y -= (p.Y - o.Y) / G.cam.z; o.X = p.X; o.Y = p.Y; }
+      else if(o.k === "tok"){ if(o.tap) return; const t = G.toks.get(o.hit); if(!t){ G.op = null; return; } if(!G.drag) G.drag = {id: t.id, o: {x: t.x, y: t.y}, at: 0}; t.x = x - o.dx; t.y = y - o.dy; const n = performance.now(); if(n - G.drag.at > 70){ G.drag.at = n; send({t: "move", id: t.id, x: +t.x.toFixed(2), y: +t.y.toFixed(2)}); } }
+      else if(o.k === "ruler") G.rul.b = {x: Math.floor(x) + .5, y: Math.floor(y) + .5};
+      else if(o.k === "brush") brush(x, y); else if(o.k === "box"){ G.box.x1 = Math.floor(x); G.box.y1 = Math.floor(y); }
+      else if(o.k === "map"){ o.m.x = Math.round(x - o.dx); o.m.y = Math.round(y - o.dy); }
+      G.dirty = true;
+    });
+    const up = e => {
+      if(!G || !G.ptr.has(e.pointerId)) return; const p = pos(e), o = G.op; G.ptr.delete(e.pointerId); if(!o) return;
+      if(o.k === "pinch"){ if(!G.ptr.size) G.op = null; return; } G.op = null; if(e.type === "pointercancel"){ G.op = o; cancelOp(); return; }
+      if(o.k === "tok" && G.drag){ const t = G.toks.get(G.drag.id), from = G.drag.o; G.drag = null; if(t){ t.x = snap(t.x, t.s); t.y = snap(t.y, t.s); if(!send({t: "move", id: t.id, x: t.x, y: t.y, done: 1})){ t.x = from.x; t.y = from.y; toast("Немає зв'язку зі столом, токен повернувся."); } } }
+      else if(o.k === "ruler"){ const g = G; clearTimeout(g.rulT); g.rulT = setTimeout(() => { if(!g.op){ g.rul = null; g.dirty = true; } }, 2500); }
+      else if(o.k === "box"){ const b = G.box; G.box = null; fogSend([[Math.min(b.x0, b.x1), Math.min(b.y0, b.y1), Math.abs(b.x1 - b.x0) + 1, Math.abs(b.y1 - b.y0) + 1]]); }
+      else if(o.k === "brush") flushBrush(); else if(o.k === "map") send({t: "mupd", id: o.m.id, o: {x: o.m.x, y: o.m.y}});
+      else if(o.tap){ if(G.tool === "ping") send({t: "ping", x: +wx(p.X).toFixed(2), y: +wy(p.Y).toFixed(2), go: G.dm && G.go ? 1 : 0}); else if(G.tool === "move" || G.tool === "toks"){ G.sel = o.hit || ""; selBox(); } }
+      G.dirty = true;
+    };
+    c.addEventListener("pointerup", up); c.addEventListener("pointercancel", up); c.addEventListener("pointerleave", () => { if(G){ G.hov = null; G.dirty = true; } });
+    c.addEventListener("keydown", e => {
+      const k = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[e.key], t = G.toks.get(G.sel);
+      if(k){ e.preventDefault(); if(t && isMine(t)){ t.x = snap(t.x + k[0], t.s); t.y = snap(t.y + k[1], t.s); send({t: "move", id: t.id, x: t.x, y: t.y, done: 1}); }else if(G.cam){ G.cam.x += k[0] * 60 / G.cam.z; G.cam.y += k[1] * 60 / G.cam.z; } G.dirty = true; }
+      else if(e.key === "Escape"){ G.sel = ""; G.rul = null; selBox(); G.dirty = true; } else if(e.key === "+" || e.key === "=") zoomAt(1.25); else if(e.key === "-") zoomAt(.8);
+      else if(e.key === "Delete" && t && G.dm) send({t: "del", id: t.id});
+    });
+  }
+  function cancelOp(){ if(G.drag){ const t = G.toks.get(G.drag.id); if(t){ t.x = G.drag.o.x; t.y = G.drag.o.y; send({t: "move", id: t.id, x: t.x, y: t.y, done: 1}); } G.drag = null; } if(G.op && G.op.k === "brush") flushBrush(); G.box = null; if(G.op && G.op.k === "ruler") G.rul = null; G.op = null; G.dirty = true; }
+  function brush(x, y){ const n = G.brush, k = (n - 1) / 2, a = Math.floor(x) - k, b = Math.floor(y) - k, key = a + "," + b; if(G.op.done.has(key)) return; G.op.done.add(key); (G.br = G.br || []).push([a, b, n, n]); if(!G.brT) G.brT = setTimeout(flushBrush, 90); }
+  function flushBrush(){ if(!G) return; clearTimeout(G.brT); G.brT = 0; const r = G.br; G.br = null; if(r) fogSend(r); }
+  function fogSend(r){ G.maps.forEach(m => { const l = r.map(([x, y, w, h]) => { const a = Math.max(0, x - m.x), b = Math.max(0, y - m.y); return [a, b, Math.min(m.w, x - m.x + w) - a, Math.min(m.h, y - m.y + h) - b]; }).filter(q => q[2] > 0 && q[3] > 0); if(l.length && m.fg) send({t: "fog", id: m.id, v: G.fogv, r: l}); }); }
+
+  /* панелі */
+  const freeCell = (n = 0) => { const cx = Math.floor(G.cam.x), cy = Math.floor(G.cam.y), full = new Set(); G.toks.forEach(t => { for(let i = 0; i < Math.ceil(t.s); i++) for(let j = 0; j < Math.ceil(t.s); j++) full.add(Math.floor(t.x + i) + "," + Math.floor(t.y + j)); }); (G.res = (G.res || []).filter(r => performance.now() - r[2] < 1500)).forEach(r => full.add(r[0] + "," + r[1])); for(let R = 0; R < 40; R++) for(let y = -R; y <= R; y++) for(let x = -R; x <= R; x++) if(Math.max(Math.abs(x), Math.abs(y)) === R && !full.has((cx + x) + "," + (cy + y))){ G.res.push([cx + x, cy + y, performance.now()]); return {x: cx + x, y: cy + y}; } return {x: cx, y: cy}; };
+  const sizeOf = f => /^Гігант/i.test(f.m) ? 4 : /^Величез/i.test(f.m) ? 3 : /^Велик/i.test(f.m) ? 2 : 1;
+  async function putImg(src){ G.up = G.up || {}; if(G.up[src]) return G.up[src]; const b = await (await fetch(src)).blob(), r = await fetch(G.url + "/img", {method: "POST", headers: {authorization: "Bearer " + G.s, "content-type": b.type}, body: b}), j = await r.json(); if(!r.ok) throw Error(j.error); return G.up[src] = j.id; }
+  async function addFoe(id, img){
+    const f = bestiary().find(x => x.id === id); if(!f) return; const p = freeCell(), n = f.s || f.n, c = [...G.toks.values()].filter(t => t.k === "f" && (t.name || "").replace(/ \d+$/, "") === n).length, hp = f.hpn || parseInt(f.hp) || 1;
+    try{ send({t: "add", o: {k: "f", ref: f.id, name: c ? `${n} ${c + 1}` : n, s: sizeOf(f), hp, max: hp, ac: parseInt(f.ac) || 10, hid: G.hidNew ? 1 : 0, img: img && FOES && FOES.img[img] ? await putImg(FOES.img[img]) : "", ...p}}); }catch(e){ toast("Не вдалося додати: " + e.message); }
+  }
+  function foeList(){ const q = G.foeQ.trim().toLowerCase(); const l = bestiary().filter(f => q ? f.n.toLowerCase().includes(q) : f.grp).slice(0, 40); return l.map(f => { const t = (f.tok || []).flatMap(([g, k]) => k.map(i => [g, i])); return `<li><button type="button" data-gfoe="${esc(f.id)}"${t[0] ? ` data-gi="${t[0][1]}"` : ""}><b>${esc(f.n)}</b><small>КБ ${esc(parseInt(f.ac))}, хіти ${esc(f.hpn || parseInt(f.hp))}</small></button>${t.length ? `<div>${t.map(([g, i]) => FOES && FOES.img[i] ? `<button type="button" data-gfoe="${esc(f.id)}" data-gi="${i}" title="${esc(g)}" aria-label="${esc(f.n)}, ${esc(g)}"><img src="${FOES.img[i]}" alt="" loading="lazy"></button>` : "").join("")}</div>` : ""}</li>`; }).join("") || `<li class="mut">Нікого не знайдено.</li>`; }
+  function panel(){
+    const p = $("#gtP"); if(!p || !G) return; p.classList.toggle("hidden", !G.panel || !G.scene); if(!G.panel || !G.scene) return; const x = `<button type="button" class="x" data-gclose aria-label="Закрити">×</button>`, sc = p.scrollTop, foc = document.activeElement && document.activeElement.id === "gtQ"; let h = "";
+    if(G.panel === "ping") h = `<h2>Показати</h2><p>Натисніть на карту, і всі побачать позначку.</p>${G.dm ? `<label class="ck"><input type="checkbox" data-gopt="go" ${G.go ? "checked" : ""}> Перевести туди екрани гравців</label>` : ""}`;
+    if(G.panel === "ruler") h = `<h2>Лінійка</h2><p>Проведіть від клітинки до клітинки.</p>`;
+    if(G.panel === "fog") h = `<h2>Туман</h2><div class="sg"><button type="button" data-gfv="1" aria-pressed="${!!G.fogv}">Відкривати</button><button type="button" data-gfv="0" aria-pressed="${!G.fogv}">Закривати</button></div><div class="sg">${[1,3,5,9].map(n => `<button type="button" data-gbr="${n}" aria-pressed="${G.brush === n}">${n}×${n}</button>`).join("")}<button type="button" data-gbr="0" aria-pressed="${!G.brush}">Рамка</button></div><div class="rw"><button type="button" class="lk" data-gfall="1">Відкрити все</button><button type="button" class="lk" data-gfall="0">Закрити все</button></div><p class="mut">Темне бачите лише ви, у гравців там чорно.</p>`;
+    if(G.panel === "toks"){ const on = new Set([...G.toks.values()].filter(t => t.k === "h").map(t => t.ref)), off = P.members.filter(m => !on.has(m.id));
+      h = `<h2>Герої</h2><div class="hs2">${P.members.map(b => `<button type="button" data-ghero="${b.id}" ${on.has(b.id) ? "disabled" : ""}>${thumb(b)}<span>${esc(shortName(eff(b)))}</span></button>`).join("")}</div>${off.length > 1 ? `<button type="button" class="lk" data-gheroes>Поставити всіх</button>` : ""}
+        <h2>Вороги й істоти</h2><input id="gtQ" type="search" placeholder="Пошук у бестіарії" aria-label="Пошук істоти" value="${esc(G.foeQ)}"><label class="ck"><input type="checkbox" data-gopt="hidNew" ${G.hidNew ? "checked" : ""}> Ставити прихованими</label><ul class="fl" id="gtF">${foeList()}</ul>
+        <h2>Свій токен</h2><form id="gtN"><input name="n" required maxlength="60" placeholder="Назва" aria-label="Назва токена"><label class="fb">Картинка<input type="file" name="f" accept="image/*"></label><button class="b">Додати</button></form>`; }
+    if(G.panel === "maps") h = G.prep ? prepHTML() : `<h2>Сцени</h2><ul class="sl">${(G.scenes || []).map(s => `<li class="${s.id === G.scene.id ? "on" : ""}"><button type="button" data-gsc="${s.id}">${esc(s.name)}</button>${s.id === G.active ? `<small>бачать гравці</small>` : `<button type="button" class="lk" data-gact="${s.id}">Показати гравцям</button>`}</li>`).join("")}</ul>
+        <div class="rw"><button type="button" class="lk" data-gnew>Нова сцена</button><button type="button" class="lk" data-gren>Перейменувати</button>${G.scenes.length > 1 ? `<button type="button" class="lk red" data-gsdel>${G.arm === "s" ? "Точно видалити сцену?" : "Видалити сцену"}</button>` : ""}</div>
+        <h2>Карти цієї сцени</h2><ul class="ml">${[...G.maps.values()].map(m => `<li><b>${esc(m.name || "Карта")}</b><small>${m.w}×${m.h}</small><div class="rw"><button type="button" class="lk" data-gmgo="${m.id}">Показати мені</button><button type="button" class="lk" data-gmfog="${m.id}">${m.fg ? "Прибрати туман" : "Увімкнути туман"}</button><button type="button" class="lk red" data-gmdel="${m.id}">${G.arm === m.id ? "Точно видалити?" : "Видалити"}</button></div></li>`).join("") || `<li class="mut">Поки порожньо.</li>`}</ul>
+        ${G.upl ? `<p class="up"><progress max="1" value="${G.upl.v}"></progress>${esc(G.upl.t)}</p>` : `<label class="btn fb">Додати карту<input type="file" id="gtFile" accept=".stil,image/*"></label>`}${G.maps.size > 1 ? `<button type="button" class="lk" data-gmove aria-pressed="${G.tool === "mapmove"}">${G.tool === "mapmove" ? "Готово, карти на місці" : "Пересувати карти"}</button>` : ""}
+        <p class="mut">Нова карта стає поруч із наявними, щоб світ ріс. Для підвалу чи печери зробіть окрему сцену. Зайнято ${(G.size / 1048576).toFixed(0)} МБ із 5 ГБ.</p>`;
+    p.innerHTML = x + h; p.scrollTop = sc; if(foc){ const i = $("#gtQ"); i.focus(); i.setSelectionRange(99, 99); } if(G.prep) prepDraw();
+  }
+  function selBox(){
+    const e = $("#gtT"); if(!e || !G) return; const t = G.toks.get(G.sel); e.classList.toggle("hidden", !t); if(!t) return; const hp = life(t), b = t.k === "h" && heroOf(t.ref);
+    e.innerHTML = `<button type="button" class="x" data-gun aria-label="Зняти вибір">×</button><h2>${esc(b ? eff(b).name : t.name || "Невідомий")}</h2>${hp ? `<p class="hpq">${G.dm && !b ? `<button type="button" data-ghp="-1" aria-label="Мінус 1 хіт">−</button><label><input id="gtHp" value="${hp[0]}" title="Число задає хіти, -5 чи +3 змінює їх" aria-label="Хіти" inputmode="text"> / ${hp[1]}</label><button type="button" data-ghp="1" aria-label="Плюс 1 хіт">+</button><span>КБ ${t.ac}</span>` : `Хіти ${hp[0]} з ${hp[1]}`}</p>` : ""}
+      <div class="rw">${b ? `<a class="lk" href="#hero-${b.id}">Лист героя</a>` : ""}${G.dm ? `<button type="button" class="lk" data-gtk="hid">${t.hid ? "Показати гравцям" : "Приховати"}</button>${b ? "" : `<button type="button" class="lk" data-gtk="nv">${t.nv ? "Сховати ім'я" : "Відкрити ім'я"}</button><button type="button" class="lk" data-gtk="dup">Ще один такий</button>`}<label class="lk">Розмір <select id="gtSz">${[[.5,"½"],[1,"1"],[2,"2"],[3,"3"],[4,"4"]].map(([v, l]) => `<option value="${v}" ${t.s == v ? "selected" : ""}>${l}</option>`).join("")}</select></label><button type="button" class="lk red" data-gtk="del">Прибрати</button>` : ""}</div>`;
+  }
+  const refreshHeroes = () => { if(G){ G.dirty = true; if(!typing()) selBox(); } };
+  function setTool(k){ if(!G) return; if(G.tool === k && G.panel){ G.panel = ""; } else G.panel = k === "move" ? "" : k; G.tool = k; G.rul = null; G.arm = ""; $("#tableview").querySelectorAll("[data-gtool]").forEach(b => b.setAttribute("aria-pressed", b.dataset.gtool === k)); G.c.style.cursor = k === "move" || k === "toks" || k === "maps" ? "" : "crosshair"; if(k === "maps" || k === "fog") G.prep = G.prep; panel(); G.dirty = true; }
+
+  /* додавання карт */
+  const guess = (n, W, H) => { const m = n.match(/(\d{1,3})\s*[xх×_]+\s*(\d{1,3})(?!\d)/i); if(m){ const a = +m[1], b = +m[2]; if(a > 3 && b > 3 && Math.abs(W / a / (H / b) - 1) < .06) return [a, b]; if(a > 3 && b > 3 && Math.abs(W / b / (H / a) - 1) < .06) return [b, a]; } for(const p of [100, 70, 140, 150, 50, 200]) if(W % p === 0 && H % p === 0) return [W / p, H / p]; const p = W > 3500 ? 100 : 70; return [Math.max(1, Math.round(W / p)), Math.max(1, Math.round(H / p))]; };
+  async function pickMap(f){
+    if(/\.stil$/i.test(f.name)) return sendPack(f);
+    let b; try{ b = await createImageBitmap(f); }catch(e){ toast("Цю картинку не вдалося відкрити: вона завелика або пошкоджена. Поріжте її на частини."); return; }
+    if(!G){ b.close(); return; } const [w, h] = guess(f.name, b.width, b.height); G.prep = {b, w, h, name: f.name.replace(/\.[^.]+$/, "").slice(0, 60)}; panel();
+  }
+  function prepHTML(){ const q = G.prep; return `<h2>Нова карта</h2><form id="gtPrep"><canvas id="gtPv" width="600" height="420" aria-label="Перевірка сітки"></canvas><p class="mut">Лінії мають збігтися з клітинками на малюнку.</p><label>Назва<input name="name" maxlength="60" value="${esc(q.name)}"></label><div class="wh"><label>Клітинок завширшки<input name="w" type="number" min="1" max="1000" value="${q.w}"></label><label>заввишки<input name="h" type="number" min="1" max="1000" value="${q.h}"></label></div><button class="btn">Покласти на стіл</button><button type="button" class="lk" data-gpx>Скасувати</button></form>`; }
+  function prepDraw(){ const c = $("#gtPv"), {b, w, h} = G.prep; if(!c) return; const q = c.getContext("2d"), k = Math.max(c.width / b.width, Math.min(c.height / b.height, c.width / (12 * b.width / w))), n = Math.max(b.width * k > c.width ? k : k, .0001); q.fillStyle = "#080606"; q.fillRect(0, 0, c.width, c.height); q.drawImage(b, 0, 0, b.width * n, b.height * n); q.strokeStyle = "#ff5a3c"; q.lineWidth = 1.5; q.beginPath(); for(let x = 0; x <= w && x * b.width / w * n < c.width; x++){ const v = x * b.width / w * n; q.moveTo(v, 0); q.lineTo(v, Math.min(c.height, b.height * n)); } for(let y = 0; y <= h && y * b.height / h * n < c.height; y++){ const v = y * b.height / h * n; q.moveTo(0, v); q.lineTo(Math.min(c.width, b.width * n), v); } q.stroke(); }
+  const where = () => { let x = null, y = 0; G.maps.forEach(m => { if(x === null || m.x + m.w > x){ x = m.x + m.w; } }); if(x !== null) y = Math.min(...[...G.maps.values()].map(m => m.y)); return {x: x || 0, y}; };
+  const prog = (g, v, t) => { g.upl = v === null ? null : {v, t}; if(G !== g) return; const p = $("#gtP progress"); if(p && v !== null){ p.value = v; p.nextSibling.textContent = t; }else panel(); };
+  async function postTiles(g, id, list, blob){ const h = new TextEncoder().encode(JSON.stringify(list)), n = new Uint8Array(4); new DataView(n.buffer).setUint32(0, h.length); for(let k = 0; ; k++){ try{ const r = await fetch(g.url + "/tiles/" + id, {method: "POST", headers: {authorization: "Bearer " + g.s}, body: new Blob([n, h, blob])}), j = await r.json(); if(r.ok) return; throw Object.assign(Error(j.error || r.status), {stop: r.status < 500}); }catch(e){ if(e.stop || k > 3 || g.off) throw e; await new Promise(s => setTimeout(s, 900 * (k + 1))); } } }
+  const newId = () => "m" + Array.from(crypto.getRandomValues(new Uint8Array(8)), b => b.toString(16).padStart(2, "0")).join("");
+  function putMap(g, id, o){ if(G !== g) return; g.upl = null; if(!send({t: "map", o: {...o, id, ...where()}})) toast("Немає зв'язку зі столом. Додайте карту ще раз."); else toast("Карта на столі. Вона вся в тумані, відкрийте гравцям потрібне."); }
+  async function sendPack(f){
+    const g = G, id = newId(); try{
+      const n = new DataView(await f.slice(0, 4).arrayBuffer()).getUint32(0), J = JSON.parse(await f.slice(4, 4 + n).text()); let o = 4 + n, i = 0; prog(g, 0, "Завантажую…");
+      while(i < J.tiles.length){ if(g.off) return; const l = [], s = o; while(i < J.tiles.length && o - s < 15e5){ l.push(J.tiles[i]); o += J.tiles[i][3]; i++; } await postTiles(g, id, l, f.slice(s, o)); prog(g, i / J.tiles.length, `Завантажую: ${Math.round(100 * i / J.tiles.length)}%`); }
+      putMap(g, id, {name: J.name, w: J.w, h: J.h, W: J.W, H: J.H, Z: J.Z});
+    }catch(e){ prog(g, null); toast("Карту не завантажено: " + (e.message || e)); }
+  }
+  async function sendImage(q){
+    const g = G, id = newId(), {b} = q, W = b.width, H = b.height; let Z = 0; while(Math.max(W, H) > TPX * 2 ** Z) Z++; let total = 0, done = 0; for(let z = 0; z <= Z; z++) total += Math.ceil(W / (TPX * 2 ** z)) * Math.ceil(H / (TPX * 2 ** z));
+    g.prep = null; prog(g, 0, "Ріжу й завантажую…"); const c = document.createElement("canvas"), x = c.getContext("2d"); let l = [], bl = [], sz = 0;
+    try{
+      for(let z = 0; z <= Z; z++){ const s = TPX * 2 ** z; for(let j = 0; j * s < H; j++) for(let i = 0; i * s < W; i++){
+        if(g.off) return; const w = Math.min(s, W - i * s), h = Math.min(s, H - j * s); c.width = Math.max(1, Math.round(w / 2 ** z)); c.height = Math.max(1, Math.round(h / 2 ** z)); x.imageSmoothingQuality = "high"; x.drawImage(b, i * s, j * s, w, h, 0, 0, c.width, c.height);
+        const t = await new Promise(r => c.toBlob(r, "image/webp", .82)); l.push([z, i, j, t.size]); bl.push(t); sz += t.size; done++;
+        if(sz > 15e5){ await postTiles(g, id, l, new Blob(bl)); l = []; bl = []; sz = 0; prog(g, done / total, `Завантажую: ${Math.round(100 * done / total)}%`); } } }
+      if(l.length) await postTiles(g, id, l, new Blob(bl)); putMap(g, id, {name: q.name, w: q.w, h: q.h, W, H, Z});
+    }catch(e){ prog(g, null); toast("Карту не завантажено: " + (e.message || e)); }finally{ b.close(); }
+  }
+
+  /* натискання */
+  $("#tableview").addEventListener("click", async e => {
+    const q = s => e.target.closest(s); let b;
+    if(!G) return; const d = o => send(o);
+    if(b = q("[data-gtool]")) return setTool(b.dataset.gtool);
+    if(b = q("[data-gz]")){ const k = b.dataset.gz; if(!G.cam) return; k === "me" ? home(true) : k === "fit" ? fit() : zoomAt(k === "in" ? 1.4 : 1 / 1.4); return; }
+    if(q("[data-gclose]")){ G.panel = ""; if(G.tool !== "fog" && G.tool !== "ruler" && G.tool !== "ping") setTool("move"); else panel(); return; }
+    if(q("[data-gun]")){ G.sel = ""; selBox(); G.dirty = true; return; }
+    if(b = q("[data-gfv]")){ G.fogv = +b.dataset.gfv; return panel(); } if(b = q("[data-gbr]")){ G.brush = +b.dataset.gbr; return panel(); }
+    if(b = q("[data-gfall]")){ G.maps.forEach(m => d({t: "fog", id: m.id, v: +b.dataset.gfall, r: [[0, 0, m.w, m.h]]})); return; }
+    if(b = q("[data-ghero]")){ const h = heroOf(b.dataset.ghero); b.disabled = true; d({t: "add", o: {k: "h", ref: h.id, name: shortName(eff(h)), ...freeCell()}}); return; }
+    if(q("[data-gheroes]")){ const on = new Set([...G.toks.values()].filter(t => t.k === "h").map(t => t.ref)); P.members.filter(m => !on.has(m.id)).forEach(h => d({t: "add", o: {k: "h", ref: h.id, name: shortName(eff(h)), ...freeCell()}})); return; }
+    if(b = q("[data-gfoe]")) return addFoe(b.dataset.gfoe, b.dataset.gi);
+    if(b = q("[data-gsc]")) return d({t: "view", id: b.dataset.gsc}); if(b = q("[data-gact]")) return d({t: "active", id: b.dataset.gact});
+    if(q("[data-gnew]") || q("[data-gren]")){ const nw = !!q("[data-gnew]"), l = b = q(".rw"); l.innerHTML = `<form id="gtScN" data-nw="${nw ? 1 : ""}"><input name="n" required maxlength="60" aria-label="Назва сцени" placeholder="Назва сцени" value="${nw ? "" : esc(G.scene.name)}"><button class="b">Зберегти</button></form>`; l.querySelector("input").focus(); return; }
+    if(q("[data-gsdel]")){ if(G.arm !== "s"){ G.arm = "s"; return panel(); } G.arm = ""; return d({t: "sdel", id: G.scene.id}); }
+    if(b = q("[data-gmgo]")){ const m = G.maps.get(b.dataset.gmgo); fly(m.x + m.w / 2, m.y + m.h / 2, zlim(Math.min(G.w / m.w, G.h / m.h) * .95)); return; }
+    if(b = q("[data-gmfog]")){ const m = G.maps.get(b.dataset.gmfog); return d({t: "mupd", id: m.id, o: {fg: m.fg ? 0 : 1}}); }
+    if(b = q("[data-gmdel]")){ if(G.arm !== b.dataset.gmdel){ G.arm = b.dataset.gmdel; return panel(); } G.arm = ""; return d({t: "mdel", id: b.dataset.gmdel}); }
+    if(q("[data-gmove]")){ G.tool = G.tool === "mapmove" ? "maps" : "mapmove"; G.dirty = true; return panel(); } if(q("[data-gpx]")){ G.prep.b.close(); G.prep = null; return panel(); }
+    const t = G.toks.get(G.sel); if(!t) return;
+    if(b = q("[data-ghp]")) return d({t: "upd", id: t.id, o: {hp: Math.max(0, Math.min(t.max, t.hp + +b.dataset.ghp))}});
+    if(b = q("[data-gtk]")){ const k = b.dataset.gtk; if(k === "del") d({t: "del", id: t.id}); else if(k === "dup"){ const n = t.name.replace(/ \d+$/, ""), c = [...G.toks.values()].filter(z => (z.name || "").replace(/ \d+$/, "") === n).length; d({t: "add", o: {...t, name: `${n} ${c + 1}`, hp: t.max, ...freeCell()}}); } else d({t: "upd", id: t.id, o: {[k]: t[k] ? 0 : 1}}); }
+  });
+  $("#tableview").addEventListener("input", e => { if(!G) return; if(e.target.id === "gtQ"){ G.foeQ = e.target.value; $("#gtF").innerHTML = foeList(); } const f = e.target.closest("#gtPrep"); if(f && /^[wh]$/.test(e.target.name)){ const v = Math.round(+e.target.value); if(v > 0 && v <= 1000){ const q = G.prep; q[e.target.name] = v; const o = e.target.name === "w" ? "h" : "w"; q[o] = Math.max(1, Math.round(o === "h" ? v * q.b.height / q.b.width : v * q.b.width / q.b.height)); f[o].value = q[o]; prepDraw(); } } if(f && e.target.name === "name") G.prep.name = e.target.value; });
+  $("#tableview").addEventListener("change", e => {
+    if(!G) return; const t = G.toks.get(G.sel), o = e.target.dataset.gopt; if(o) G[o] = e.target.checked;
+    if(e.target.id === "gtFile" && e.target.files[0]) pickMap(e.target.files[0]);
+    if(e.target.id === "gtSz" && t) send({t: "upd", id: t.id, o: {s: +e.target.value}});
+    if(e.target.id === "gtHp" && t){ const v = e.target.value.replace("−", "-").replace(/\s/g, ""), n = parseInt(v); if(Number.isFinite(n)) send({t: "upd", id: t.id, o: {hp: Math.max(0, Math.min(t.max, /^[+-]/.test(v) ? t.hp + n : n))}}); else selBox(); }
+  });
+  $("#tableview").addEventListener("submit", async e => {
+    e.preventDefault(); const f = e.target;
+    if(f.id === "gtUrl"){ const u = f.u.value.trim().replace(/\/+$/, ""), er = $("#gtUrlE"); er.textContent = ""; try{ const r = await (await fetch(u + "/")).json(); if(!r.ok) throw 0; await store.saveTable(u); toast("Стіл підключено."); }catch(x){ er.textContent = x && x.code ? "Не вдалося зберегти адресу: " + x.code : "За цією адресою немає сервера стола. Перевірте її."; } return; }
+    if(!G) return;
+    if(f.id === "gtScN"){ send({t: "scene", id: f.dataset.nw ? "" : G.scene.id, name: f.n.value.trim()}); return; }
+    if(f.id === "gtPrep"){ const q = G.prep; q.name = f.name.value || q.name; sendImage({...q, name: f.elements.name.value.trim() || "Карта"}); return; }
+    if(f.id === "gtN"){ let img = ""; const x = f.f.files[0]; try{ if(x){ const b = await createImageBitmap(x), c = document.createElement("canvas"), n = Math.min(b.width, b.height); c.width = c.height = 256; c.getContext("2d").drawImage(b, (b.width - n) / 2, (b.height - n) / 4, n, n, 0, 0, 256, 256); img = await putImg(c.toDataURL("image/webp", .86)); } send({t: "add", o: {k: "n", name: f.n.value.trim(), nv: 1, img, hid: G.hidNew ? 1 : 0, ...freeCell()}}); f.reset(); }catch(er){ toast("Не вдалося додати картинку."); } }
+  });
+  return {renderTable, leaveTable};
+  })();
+
   /* ---------- музика ---------- */
   const VID = "2nvsGz70ZT0";
   let yt = null, playing = false, loading = false, mutedStart = false, lastUnlock = 0;
@@ -3678,6 +4085,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     e => toast("Немає зв'язку з базою: " + (e.code || e.message))
   );
   store.watchBrew(o => { brew = Object.fromEntries(Object.entries(o).filter(([, e]) => { try{ return BT[e.type] && e.x.n && !!BAL[e.type](cook(e.type, clone(e.x))); }catch(x){ return false; } })); KBM = null; WT = null; WN = null; UN = null; if(!first) soft(); });
+  store.watchTable(u => { u = /^https?:\/\/[^\s"<>]+$/.test(u) ? u : ""; if(u === tableUrl) return; tableUrl = u; if(!first){ if(view === "#tableview") renderTable(); renderNav(); } });
   store.onAuth(async u => {
     if(keyOff){ keyOff(); keyOff = null; } player = null;
     if(u && /^k[0-9a-f]{24}@/.test(u.email || "")){ user = null; campaign = null; preview = false; playerLogin(u); return; }
