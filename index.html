@@ -829,6 +829,13 @@ input,select,textarea,button,output{font-variant-numeric:lining-nums!important}
 @media (max-width:900px){.acts .wn,.acts .row b{overflow-wrap:anywhere}}
 @media (max-width:480px){.acts .rs>.slot:not(:last-child){grid-column:2/-1;grid-row:3;justify-self:start}}
 
+/* вороги майстра: токени в блоці характеристик */
+.sb-tk{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.sb-tk figure{margin:0;border:1px solid #7a5a33;background:#0c0908;text-align:center}.sb-tk figure div{display:flex;justify-content:center;gap:2px;padding:4px 8px;background:radial-gradient(ellipse at 50% 45%,#8d8877,#5c5749 78%)}.sb-tk img{width:84px;height:84px;object-fit:contain;display:block}.sb-tk figcaption{font-size:14.5px;line-height:1.2;color:var(--ink-2);padding:4px 6px 5px}
+.foe-up{flex-basis:100%;margin:2px 0 0}
+.kb-row .sb .kb-dl,.kb-row .sb .kb-en{margin-left:0}
+.u .sbl{margin:0;padding:0;text-align:left;white-space:nowrap}
+@media (max-width:520px){.u{grid-template-columns:44px minmax(0,1fr)}.u>.n{grid-row:1/3}.u>.z{grid-column:2}}
+
 </style>
 </head>
 <body>
@@ -1137,7 +1144,9 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
       async loadCampaign(){ const s = await fs.getDoc(fs.doc(db, "dm", "campaign")); return s.exists() ? unpack(s.data()) : null; },
       saveCampaign: c => fs.setDoc(fs.doc(db, "dm", "campaign"), pack(c)),
       async loadDesk(){ const s = await fs.getDoc(fs.doc(db, "dm", "desk")); return s.exists() ? unpack(s.data()) : null; },
-      saveDesk: d => fs.setDoc(fs.doc(db, "dm", "desk"), pack(d))
+      saveDesk: d => fs.setDoc(fs.doc(db, "dm", "desk"), pack(d)),
+      async loadFoes(){ const s = await fs.getDoc(fs.doc(db, "dm", "foes")); return s.exists() ? unpack(s.data()) : null; },
+      saveFoes: d => fs.setDoc(fs.doc(db, "dm", "foes"), pack(d))
     };
   }
   function localStore(){
@@ -1169,7 +1178,9 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
       async loadCampaign(){ return get("campaign"); },
       async saveCampaign(c){ put("campaign", c); },
       async loadDesk(){ return get("desk"); },
-      async saveDesk(d){ put("desk", d); }
+      async saveDesk(d){ put("desk", d); },
+      async loadFoes(){ return get("foes"); },
+      async saveFoes(d){ put("foes", d); }
     };
   }
 
@@ -1718,18 +1729,21 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
   const money = g => g == null ? "" : g < .1 ? num(g*100) + " мм" : g < 1 ? num(g*10) + " ср" : num(g) + " зм";
   const KBT = {spells:"Заклинання", weapons:"Зброя", armor:"Обладунки", use:"Витратне", gear:"Спорядження", tools:"Інструменти й ігри", magic:"Магічні предмети", feats:"Таланти", conditions:"Стани", best:"Бестіарій"};
   const kbTabs = () => Object.entries(KBT).filter(([k]) => k !== "best" || (user && !preview));
-  let BEST = null;
-  const bestiary = () => BEST || (BEST = JSON.parse($("#bestdata").textContent));
+  let BEST = null, FOES = null;   // FOES: власні вороги майстра з захищеної частини бази {foes, img}
+  const setFoes = d => { FOES = d && Array.isArray(d.foes) ? d : null; };
+  const ownFoes = () => FOES && user && !preview ? FOES.foes : [];
+  const bestiary = () => { if(!BEST) BEST = JSON.parse($("#bestdata").textContent); const f = ownFoes(); return f.length ? f.concat(BEST) : BEST; };
+  const foeTok = x => !x.tok ? "" : `<div class="sb-tk">${x.tok.map(([n, k]) => `<figure><div>${k.map(i => FOES.img[i] ? `<img src="${esc(FOES.img[i])}" alt="" loading="lazy">` : "").join("")}</div><figcaption>${esc(n)}</figcaption></figure>`).join("")}</div>`;
   const TYPES_UK = {aberration:"Аберації", beast:"Звірі", celestial:"Небожителі", construct:"Конструкти", dragon:"Дракони", elemental:"Стихійники", fey:"Феї", fiend:"Погань", giant:"Велети", humanoid:"Гуманоїди", monstrosity:"Чудовиська", ooze:"Твані", plant:"Рослини", undead:"Невмерлі"};
   const CRB = [["0–1/2", 0, .5], ["1–4", 1, 4], ["5–10", 5, 10], ["11–16", 11, 16], ["17–30", 17, 30]];
   function statblock(x){
     const ab = ["Сил","Спр","Ста","Інт","Муд","Хар"], sgn = n => (n < 0 ? "−" : "+") + Math.abs(n), row = (k, v) => v ? `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>` : "";
     const part = (t, l, intro) => l && l.length ? `<h4>${t}</h4>${intro ? `<p class="sb-i">${esc(intro)}</p>` : ""}${l.map(([n, d]) => fmtX(`***${n}.*** ${d}`)).join("")}` : "";
-    return `<div class="sb"><p class="sb-m">${esc(x.m)}</p>
+    return `<div class="sb"><p class="sb-m">${esc(x.m)}</p>${foeTok(x)}
       <div class="sb-top"><span>КБ <b>${x.ac}</b></span><span>Ініціатива <b>${esc(x.ini)}</b></span><span>Хіти <b>${esc(x.hp)}</b></span><span>Швидкість <b>${esc(x.sp)}</b></span></div>
       <div class="sb-ab">${x.ab.map(([v, m, s], i) => `<div><span>${ab[i]}</span><b>${v}</b><small>мод. ${sgn(m)}<br>ряткидок ${sgn(s)}</small></div>`).join("")}</div>
-      <dl class="kb-dl">${row("Навички", x.sk)}${row("Вразливості", x.vul)}${row("Опори", x.res)}${row("Імунітети", x.imm)}${row("Відчуття", x.sen)}${row("Мови", x.lang)}${row("Рівень небезпеки", `${x.cr} (ДО ${x.xp.toLocaleString("uk")}${x.xpl ? `, або ${x.xpl.toLocaleString("uk")} у лігві` : ""}; БВ +${x.pb})`)}</dl>
-      <div class="kb-en" lang="uk">${part("Риси", x.tr)}${part("Дії", x.a)}${part("Бонусні дії", x.ba)}${part("Реакції", x.re)}${part("Легендарні дії", x.la, x.lai)}</div>
+      <dl class="kb-dl">${row("Захист", x.arm)}${row("Навички", x.sk)}${row("Вразливості", x.vul)}${row("Опори", x.res)}${row("Імунітети", x.imm)}${row("Відчуття", x.sen)}${row("Мови", x.lang)}${row("Рівень небезпеки", `${x.cr} (ДО ${x.xp.toLocaleString("uk")}${x.xpl ? `, або ${x.xpl.toLocaleString("uk")} у лігві` : ""}; БВ +${x.pb})`)}</dl>
+      <div class="kb-en" lang="uk">${part("Риси", x.tr)}${part("Дії", x.a)}${part("Бонусні дії", x.ba)}${part("Реакції", x.re)}${part("Легендарні дії", x.la, x.lai)}${part("Для майстра", x.dm)}</div>
       ${isDM() ? `<button type="button" class="kbadd" data-foe="${esc(x.n)}">Додати в ініціативу</button>` : ""}</div>`;
   }
   function kbMeta(type, x){
@@ -1766,7 +1780,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
       h += `<select data-kbf="l" aria-label="Коло"><option value="">Усі кола</option>${[0,1,2,3,4,5,6,7,8,9].map(l => `<option value="${l}" ${String(st.l)===String(l)?"selected":""}>${lvlName(l)}</option>`).join("")}</select>`;
     }
     if(type === "best"){
-      h += `<select data-kbf="ty" aria-label="Тип істоти"><option value="">Усі типи</option>${Object.entries(TYPES_UK).sort((a,b) => a[1].localeCompare(b[1], "uk")).map(([k,v]) => `<option value="${k}" ${st.ty===k?"selected":""}>${v}</option>`).join("")}</select>`;
+      h += `<select data-kbf="ty" aria-label="Тип істоти"><option value="">Усі типи</option>${[...new Set(ownFoes().map(x => x.grp))].map(g => `<option value="g:${esc(g)}" ${st.ty === "g:" + g ? "selected" : ""}>${esc(g)}</option>`).join("")}${Object.entries(TYPES_UK).sort((a,b) => a[1].localeCompare(b[1], "uk")).map(([k,v]) => `<option value="${k}" ${st.ty===k?"selected":""}>${v}</option>`).join("")}</select>`;
       h += `<select data-kbf="cr" aria-label="Рівень небезпеки"><option value="">Будь-яка небезпека</option>${CRB.map(([l],i) => `<option value="${i}" ${String(st.cr)===String(i)?"selected":""}>РН ${l}</option>`).join("")}</select>`;
     }
     if(type === "use") h += `<select data-kbf="sub" aria-label="Вид"><option value="">Усе витратне</option>${SUBS.map(c => `<option ${st.sub === c ? "selected" : ""}>${c}</option>`).join("")}</select>`;
@@ -1775,8 +1789,8 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
   function kbItems(type, st){
     const q = (st.q || "").trim().toLowerCase();
     if(type === "best"){ const b = st.cr === "" || st.cr == null ? null : CRB[+st.cr];
-      return bestiary().filter(x => (!q || x.n.toLowerCase().includes(q) || x.en.toLowerCase().includes(q)) && (!st.ty || x.ty === st.ty) && (!b || (x.crn >= b[1] && x.crn <= b[2])))
-        .sort((a,b) => (st.ty || st.cr !== "" && st.cr != null ? a.crn - b.crn : 0) || a.n.localeCompare(b.n, "uk")); }
+      return bestiary().filter(x => (!q || x.n.toLowerCase().includes(q) || x.en.toLowerCase().includes(q)) && (!st.ty || (/^g:/.test(st.ty) ? "g:" + x.grp === st.ty : x.ty === st.ty)) && (!b || (x.crn >= b[1] && x.crn <= b[2])))
+        .sort((a,b) => (b.n.toLowerCase() === q) - (a.n.toLowerCase() === q) || (st.ty && !/^g:/.test(st.ty) || st.cr !== "" && st.cr != null ? a.crn - b.crn : 0) || a.n.localeCompare(b.n, "uk")); }
     return KB()[type].filter(x => (!q || x.n.toLowerCase().includes(q) || x.en.toLowerCase().includes(q) || (x.al && x.al.toLowerCase().includes(q)))
       && (type !== "use" || !st.sub || x.sub === st.sub)
       && (type !== "spells" || ((!st.cl || x.cl.includes(st.cl)) && (st.l === "" || st.l == null || x.l === +st.l))))
@@ -1786,7 +1800,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     const list = kbItems(type, st);
     if(!list.length) return `<p class="kb-empty">Нічого не знайдено. Спробуйте іншу назву або приберіть фільтри.</p>`;
     return `<p class="kb-count">Знайдено: ${list.length}</p><div class="kb-list">${list.slice(0, 400).map(x => `
-      <details class="kb-row" ${list.length === 1 ? "open" : ""}><summary>${tileOf(type, x)}<span class="kb-n">${esc(x.n)}${ownTag(x)}</span><span class="kb-en-n" lang="en">${esc(x.en)}</span><span class="kb-m">${esc(kbMeta(type, x))}</span>
+      <details class="kb-row" ${list.length === 1 || type === "best" && x.n.toLowerCase() === (st.q || "").trim().toLowerCase() ? "open" : ""}><summary>${tileOf(type, x)}<span class="kb-n">${esc(x.n)}${ownTag(x)}</span><span class="kb-en-n" lang="en">${esc(x.en)}</span><span class="kb-m">${esc(kbMeta(type, x))}</span>
         ${pick ? `<button type="button" class="kb-pick" data-pick="${type}:${x.id}">Додати</button>` : ""}</summary>
         ${kbBody(type, x)}</details>`).join("")}</div>`;
   }
@@ -1795,7 +1809,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     const st = kbState;
     if(st.tab === "best" && !(user && !preview)) st.tab = "spells";
     $("#kbTabs").innerHTML = kbTabs().map(([k,v]) => `<button type="button" data-kbtab="${k}" aria-pressed="${st.tab===k}">${v}</button>`).join("");
-    $("#kbFilters").innerHTML = kbFilterUI(st.tab, st);
+    $("#kbFilters").innerHTML = kbFilterUI(st.tab, st) + (st.tab === "best" && campaign ? `<p class="mut foe-up">${FOES ? `Ваших ворогів: ${FOES.foes.length}. Їх бачите лише ви.` : "Своїх ворогів ще немає. Файл із ними бачитимете лише ви."} <button type="button" class="link" data-foeup>${FOES ? "Оновити файл" : "Завантажити файл ворогів"}</button></p>` : "");
     $("#kbList").innerHTML = kbListHTML(st.tab, st, false);
   }
   let pickState = null; // {mode, tab, q, cl, l}
@@ -3034,6 +3048,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
   async function afterLogin(){
     try{ campaign = await store.loadCampaign(); desk = normDesk(await store.loadDesk()); }
     catch(e){ campaign = null; toast(e.code === "permission-denied" ? "Цей акаунт не має прав майстра." : "Не вдалося завантажити сюжет: " + (e.code || e.message)); }
+    try{ setFoes(campaign ? await store.loadFoes() : null); }catch(e){ setFoes(null); }
     route(false);
   }
   function toast(t){
@@ -3109,6 +3124,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
       if(ib.dataset.inv === "del") items.splice(k,1);
       if(ib.dataset.inv === "inc") await saveHero(hero, {items, gold: iv.gold}); else await setItems(hero, items, iv.gold); renderHero(); return;
     }
+    if(t.closest("[data-foeup]")){ $("#campFile").click(); return; }
     const fo = t.closest("[data-foe]");
     if(fo && isDM()){ addFoes(fo.dataset.foe); toast(`${fo.dataset.foe}: додано в ініціативу на столі майстра`); return; }
     const bs = t.closest("[data-bst]");
@@ -3187,7 +3203,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     const dmb = t.closest("[data-dm]");
     if(dmb){
       const a = dmb.dataset.dm;
-      if(a === "logout"){ await store.logout(); preview = false; campaign = null; keys = logs = baks = null; deskTab = "play"; location.hash = ""; route(false); }
+      if(a === "logout"){ await store.logout(); preview = false; campaign = null; setFoes(null); keys = logs = baks = null; deskTab = "play"; location.hash = ""; route(false); }
       if(a === "preview"){ preview = !preview; route(false); }
       if(a === "upload"){ $("#campFile").click(); }
       return;
@@ -3261,7 +3277,12 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     if(t.id === "campFile" && t.files[0]){
       let c = null;
       try{ c = JSON.parse(await t.files[0].text()); }catch(e){}
-      if(!c || !c.paths || !c.paths.length || !c.paths[0].steps){ toast("Це не файл сюжету кампанії."); t.value = ""; return; }
+      if(c && Array.isArray(c.foes) && c.foes.length && c.img){
+        try{ await store.saveFoes({foes: c.foes, img: c.img}); setFoes(c); toast(`Ворогів завантажено: ${c.foes.length}. Гравці їх не бачать.`); route(false); }
+        catch(e){ toast(e.code === "permission-denied" ? "Цей акаунт не має прав майстра: перевірте пошту в правилах Firestore." : "Не вдалося зберегти ворогів: " + (e.code || e.message)); }
+        t.value = ""; return;
+      }
+      if(!c || !c.paths || !c.paths.length || !c.paths[0].steps){ toast("Це не файл сюжету й не файл ворогів."); t.value = ""; return; }
       try{
         await store.saveCampaign({paths: c.paths}); campaign = {paths: c.paths}; toast("Сюжет завантажено. Тепер ви керуєте шляхами.");
         route(false);
@@ -3299,17 +3320,17 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     // «4 гобліни» → 4 рядки; «Загін: лицар, маг» → окремо кожен
     const s = text.replace(/\([^)]*\)/g, "").replace(/^[^:]+:\s*/, "").trim();
     return s.split(/,\s*|\s+і\s+/).filter(Boolean).flatMap(t => {
-      const c = Math.min(12, parseInt(t) || 1), nm = t.replace(/^\d+\s*/, "").trim(), mon = (window.MON || []).find(r => new RegExp(r[0], "i").test(nm));
-      const own = nm.split(/\s+/).slice(1).some(w => /^[«А-ЯІЇЄҐ]/.test(w)) || !mon;   // власне ім'я лишаємо як є
+      const c = Math.min(12, parseInt(t) || 1), nm = t.replace(/^\d+\s*/, "").trim(), my = ownFoes().find(x => new RegExp(x.rx, "i").test(nm)), mon = my ? ["", my.s, my.ac, my.hpn, my.inin, my.id, my.sfx] : (window.MON || []).find(r => new RegExp(r[0], "i").test(nm));
+      const own = !my && nm.split(/\s+/).slice(1).some(w => /^[«А-ЯІЇЄҐ]/.test(w)) || !mon;   // власне ім'я лишаємо як є
       return Array.from({length: c}, () => ({name: own ? nm.replace(/^./, x => x.toUpperCase()) : mon[1], mon, own}));
     });
   }
   function addFoes(text){
     foesOf(text).forEach(({name, mon, own}) => {
-      const same = desk.ini.list.filter(x => x.k === "f" && (x.base || x.name) === name);
-      if(same.length === 1 && !own && same[0].name === name) same[0].name = name + " 1";
+      const sfx = mon && !own && mon[6] || "", base = name + sfx, same = desk.ini.list.filter(x => x.k === "f" && (x.base || x.name) === base);
+      if(same.length === 1 && !own && same[0].name === base) same[0].name = name + " 1" + sfx;
       const max = mon ? mon[3] : 10;
-      desk.ini.list.push({u: uid(), k: "f", b: mon && !own ? mon[5] || "" : "", base: name, name: own && !same.length ? name : same.length ? `${name} ${same.length + 1}` : name, ac: mon ? mon[2] : 10, hp: max, max, n: die(20) + (mon ? mon[4] : 0), c: ""});
+      desk.ini.list.push({u: uid(), k: "f", b: mon && !own ? mon[5] || "" : "", base, name: same.length ? `${name} ${same.length + 1}${sfx}` : base, ac: mon ? mon[2] : 10, hp: max, max, n: die(20) + (mon ? mon[4] : 0), c: ""});
     });
     startIni(); saveDesk(true); renderDesk();
   }
@@ -3327,7 +3348,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     return `<li class="u ${on ? "on" : ""} ${hp <= 0 ? "x" : ""}" ${on ? 'aria-current="true"' : ""}>
       <input class="n" data-ini="n" data-u="${x.u}" value="${esc(x.n)}" inputmode="numeric" aria-label="Ініціатива: ${esc(b ? m.name : x.name)}">
       <div>${b ? `<a href="#hero-${b.id}">${esc(shortName(m))}</a><span>КБ ${esc(m.ac)}${st ? ", " + esc(st) : ""}</span>`
-        : `<input class="nm" data-ini="name" data-u="${x.u}" value="${esc(x.name)}" aria-label="Ім'я">${x.b ? `<button type="button" class="link sbl" data-bst="${esc(x.b)}">блок характеристик</button>` : ""}<span class="fo"><label>КБ <input data-ini="ac" data-u="${x.u}" value="${esc(x.ac)}" inputmode="numeric"></label><input class="c" data-ini="c" data-u="${x.u}" value="${esc(x.c)}" placeholder="стан" aria-label="Стан: ${esc(x.name)}"></span>`}</div>
+        : `<input class="nm" data-ini="name" data-u="${x.u}" value="${esc(x.name)}" title="${esc(x.name)}" aria-label="Ім'я">${x.b ? `<button type="button" class="link sbl" data-bst="${esc(x.b)}">блок характеристик</button>` : ""}<span class="fo"><label>КБ <input data-ini="ac" data-u="${x.u}" value="${esc(x.ac)}" inputmode="numeric"></label><input class="c" data-ini="c" data-u="${x.u}" value="${esc(x.c)}" placeholder="стан" aria-label="Стан: ${esc(x.name)}"></span>`}</div>
       <div class="z"><button type="button" data-inihp="-1" data-u="${x.u}" aria-label="Мінус 1 хіт">−</button><label><input data-ini="hp" data-u="${x.u}" value="${esc(hp)}" title="Число задає хіти, -5 чи +3 змінює їх" aria-label="Хіти: ${esc(b ? m.name : x.name)}"><small>/${esc(max)}</small></label><button type="button" data-inihp="1" data-u="${x.u}" aria-label="Плюс 1 хіт">+</button>
         <button type="button" class="rm" data-inirm="${x.u}" aria-label="Прибрати: ${esc(b ? m.name : x.name)}">×</button></div></li>`;
   }
