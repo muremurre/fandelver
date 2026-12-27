@@ -993,6 +993,8 @@ input,select,textarea,button,output{font-variant-numeric:lining-nums!important}
 .gt-rfx{position:absolute;inset:0;z-index:17;display:grid;place-content:center;justify-items:center;text-align:center;background:radial-gradient(#0a0b16d9,#030308f5);animation:fin2 .8s;transition:opacity .9s}.gt-rfx.s{background:radial-gradient(#2a1206d9,#060302f5)}.gt-rfx.out{opacity:0}.gt-rfx svg{width:min(560px,90vw)}.gt-rfx b{font:clamp(34px,5vw,60px) var(--title);font-weight:400;color:#f6e7c0}.gt-rfx span{font-size:19px;color:#cdbb95}.gt-rfx .stars{fill:#fff3cf}.gt-rfx .stars circle{animation:tw1 2.1s infinite alternate}.gt-rfx .fl{transform-origin:0 0;animation:fl1 .5s infinite alternate}@keyframes tw1{to{opacity:.2}}@keyframes fl1{to{transform:scale(1.05,1.1) skewX(3deg)}}@media(prefers-reduced-motion:reduce){.gt-rfx *{animation:none!important}}
 .gtb .g2 .b{flex-direction:column;line-height:1.2;padding:7px 6px}.gtb .g2 .b small{margin:0}.gtb .cp label input{flex:none}
 .gtb .fl [data-gi]{background:radial-gradient(ellipse at 50% 45%,#8d8877,#5c5749 78%);overflow:hidden}.sb-tk[data-btk] img{width:104px;height:104px}.sb-tk[data-btk]:empty{display:none}
+.gt-bar .sls{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:6px 12px;border-bottom:1px solid #2a1f16;color:var(--ink-2)}.gt-bar .sls span{display:inline-flex;align-items:center;gap:5px}.gt-bar .sls b{font-weight:600;color:var(--lt);margin-right:2px}.gt-bar .sls i{width:11px;height:11px;border-radius:50%;border:1px solid #6a7fb8;background:none}.gt-bar .sls i.on{background:#8fb0ff;box-shadow:0 0 6px #7d9dff}.gt-bar .sls em{font-style:normal;color:#b9ccff;margin-left:3px}.gt-bar .sls .x0 b,.gt-bar .sls .x0 em{color:var(--ink-2);opacity:.75}.gt-bar .ab .lf{color:#b9ccff}.gt-bar .ab.none{opacity:.5}.gt-bar .glv em{display:block;font-style:normal;font-size:14px;color:#b9ccff}
+@media(max-width:900px){.gt-bar .sls.nm{display:none}}
 
 </style>
 </head>
@@ -8183,13 +8185,15 @@ function atkMode(A, T, melee) {
     const e = $("#gtB"); if(!e) return; const t = G.toks.get(G.sel); if(!t || !isMine(t) || t.k === "c" || G.mode === "p"){ e.classList.add("hidden"); if(G.aim) aimOff(); return; }
     let A; try{ A = actsOf(t); }catch(x){ A = []; console.warn(x); } G.acts = A; const gs = GR.filter(([k]) => k === "do" || A.some(a => a.g === k)); if(!gs.some(([k]) => k === G.ag)) G.ag = gs[0][0];
     const f = G.fight && G.fight.l.find(x => x.id === t.id), my = G.fight && G.fight.cur === t.id, hs = t.k === "h" ? G.hs[t.ref] : null, left = f ? Math.max(0, Math.floor(((hs ? hs.spd : t.spd) ?? 30) / 5) * (1 + (f.d || 0)) - f.mv) : 0, off = !can("act") || (f && !my && !G.dm), rogue = t.k === "h" && resOf(heroOf(t.ref), eff(heroOf(t.ref))).find(x => x.id === "sneak");
+    const SL = t.k === "h" ? slotsOf(heroOf(t.ref)) : {}, sk = Object.keys(SL).map(Number).filter(l => SL[l].m > 0).sort((a, b) => a - b), free = l => sk.filter(q => q >= l).reduce((n, q) => n + Math.max(0, SL[q].m - SL[q].u), 0);
     const lv = G.lvS && A.find(a => a.id === G.lvS), sl = lv && t.k === "h" ? slotsOf(heroOf(t.ref)) : {}, L = Object.keys(sl).map(Number).filter(l => lv && l >= lv.sp.l && sl[l].u < sl[l].m);
-    const list = lv ? `<div class="glv"><b>${esc(lv.n)}: яке коло?</b>${L.map(l => `<button type="button" data-glv="${l}">${l} коло${lv.sp.up ? `<small>${esc(spellFx(eff(heroOf(t.ref)), lv.sp, l).show)}</small>` : ""}</button>`).join("")}<button type="button" class="lk" data-glv="">Назад</button></div>` : (G.ag === "do" ? COMMON.map(([w, n]) => `<button type="button" class="ab" data-gdo="${w}" ${off ? "disabled" : ""}><b>${n}</b><small>дія</small></button>`).join("") : "") + A.filter(a => a.g === G.ag).map(a => `<button type="button" class="ab" data-gact="${esc(a.id)}" ${off || a.off ? "disabled" : ""} ${a.tip ? `title="${esc(a.tip)}"` : ""} aria-pressed="${!!(G.aim && G.aim.id === a.id)}">${a.ic}<b>${esc(a.n)}</b><small>${esc(a.lamp ? t.lt ? "погасити" : a.s : a.s)}</small></button>`).join("");
+    const list = lv ? `<div class="glv"><b>${esc(lv.n)}: яке коло?</b>${L.map(l => `<button type="button" data-glv="${l}">${l} коло<em>лишилось ${sl[l].m - sl[l].u} з ${sl[l].m}</em>${lv.sp.up ? `<small>${esc(spellFx(eff(heroOf(t.ref)), lv.sp, l).show)}</small>` : ""}</button>`).join("")}<button type="button" class="lk" data-glv="">Назад</button></div>` : (G.ag === "do" ? COMMON.map(([w, n]) => `<button type="button" class="ab" data-gdo="${w}" ${off ? "disabled" : ""}><b>${n}</b><small>дія</small></button>`).join("") : "") + A.filter(a => a.g === G.ag).map(a => `<button type="button" class="ab ${a.sp && a.sp.l && t.k === "h" && !free(a.sp.l) ? "none" : ""}" data-gact="${esc(a.id)}" ${off || a.off ? "disabled" : ""} ${a.tip ? `title="${esc(a.tip)}"` : ""} aria-pressed="${!!(G.aim && G.aim.id === a.id)}">${a.ic}<b>${esc(a.n)}</b><small>${esc(a.lamp ? t.lt ? "погасити" : a.s : a.s)}</small>${a.sp && t.k === "h" ? `<small class="lf">${a.sp.l ? free(a.sp.l) ? `ще ${free(a.sp.l)}` : "комірок немає" : "без обмежень"}</small>` : ""}</button>`).join("");
     e.innerHTML = `<div class="hd">${gs.map(([k, n]) => `<button type="button" data-gag="${k}" aria-pressed="${G.ag === k}">${n}</button>`).join("")}<span class="sp"></span>
       <span class="sg3" role="group" aria-label="Кидок к20">${[[-1,"Перешкода"],[0,"Звичайно"],[1,"Перевага"]].map(([v, l]) => `<button type="button" data-gadv="${v}" aria-pressed="${(G.adv || 0) === v}">${l}</button>`).join("")}</span>
       ${rogue ? `<label class="ck"><input type="checkbox" data-gopt="sneak" ${G.sneak ? "checked" : ""}> Прихована ${rogue.d}</label>` : ""}<label class="xd">Ще шкода<input id="gtXd" value="${esc(G.xd || "")}" placeholder="1к6" aria-label="Додаткова шкода"></label>
       ${G.dm ? `<label class="ck"><input type="checkbox" data-gopt="hidR" ${G.hidR ? "checked" : ""}> Приховано</label>` : ""}</div>
       ${f ? `<div class="res"><span class="${f.a && !f.k ? "x" : ""}">Дія${f.k ? ` (ще атак: ${f.k})` : ""}</span><span class="${f.b ? "x" : ""}">Бонусна</span><span class="${f.x ? "x" : ""}">Реакція</span><span class="${left ? "" : "x"}">Рух ${left * FT} фт</span>${my || G.dm && my ? `<button type="button" class="b" data-gend>Завершити хід</button>` : `<label class="ck"><input type="checkbox" data-gopt="asR" ${G.asR ? "checked" : ""}> Як реакцію</label>`}</div>` : ""}
+      ${sk.length ? `<div class="sls ${G.ag === "mag" ? "" : "nm"}"><span>Комірки заклять</span>${sk.map(l => { const n = Math.max(0, SL[l].m - SL[l].u); return `<span class="${n ? "" : "x0"}" aria-label="${l} коло: лишилось ${n} з ${SL[l].m}"><b>${l} коло</b>${Array.from({length: SL[l].m}, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}<em>${n} з ${SL[l].m}</em></span>`; }).join("")}</div>` : ""}
       <div class="ls">${list || `<p class="mut">Тут поки порожньо.</p>`}</div>`; e.classList.remove("hidden");
     if(f && !my && !G.dm && G.asR) e.querySelectorAll(".ab[data-gact]").forEach(b => b.disabled = !can("act"));
   }
@@ -8597,7 +8601,7 @@ function atkMode(A, T, melee) {
     if(G.panel === "toks") h = toksPanel();
     if(G.panel === "fight") h = fightPanel();
     if(G.panel === "perm") h = permPanel();
-    if(G.panel === "maps") h = G.prep ? prepHTML() : `<h2>Сцени</h2><ul class="sl">${(G.scenes || []).map(s => `<li class="${s.id === G.scene.id ? "on" : ""}"><button type="button" data-gsc="${s.id}">${esc(s.name)}</button>${s.id === G.active ? `<small>бачать гравці</small>` : `<button type="button" class="lk" data-gact="${s.id}">Показати гравцям</button>`}</li>`).join("")}</ul>
+    if(G.panel === "maps") h = G.prep ? prepHTML() : `<h2>Сцени</h2><ul class="sl">${(G.scenes || []).map(s => `<li class="${s.id === G.scene.id ? "on" : ""}"><button type="button" data-gsc="${s.id}">${esc(s.name)}</button>${s.id === G.active ? `<small>бачать гравці</small>` : `<button type="button" class="lk" data-gscv="${s.id}">Показати гравцям</button>`}</li>`).join("")}</ul>
         <div class="rw"><button type="button" class="lk" data-gnew>Нова сцена</button><button type="button" class="lk" data-gren>Перейменувати</button>${G.scenes.length > 1 ? `<button type="button" class="lk red" data-gsdel>${G.arm === "s" ? "Точно видалити сцену?" : "Видалити сцену"}</button>` : ""}</div>
         <h2>Карти цієї сцени</h2><ul class="ml">${[...G.maps.values()].map(m => `<li><b>${esc(m.name || "Карта")}</b><small>${m.w}×${m.h}</small><div class="rw"><button type="button" class="lk" data-gmgo="${m.id}">Показати мені</button><button type="button" class="lk" data-gmfog="${m.id}">${m.fg ? "Прибрати туман" : "Увімкнути туман"}</button><button type="button" class="lk red" data-gmdel="${m.id}">${G.arm === m.id ? "Точно видалити?" : "Видалити"}</button></div></li>`).join("") || `<li class="mut">Поки порожньо.</li>`}</ul>
         ${G.upl ? `<p class="up"><progress max="1" value="${G.upl.v}"></progress>${esc(G.upl.t)}</p>` : `<label class="btn fb">Додати карту<input type="file" id="gtFile" accept=".stil,image/*"></label>`}${G.maps.size > 1 ? `<button type="button" class="lk" data-gmove aria-pressed="${G.tool === "mapmove"}">${G.tool === "mapmove" ? "Готово, карти на місці" : "Пересувати карти"}</button>` : ""}
@@ -8784,8 +8788,23 @@ function atkMode(A, T, melee) {
     const g = G, id = newId(); try{
       const n = new DataView(await f.slice(0, 4).arrayBuffer()).getUint32(0), J = JSON.parse(await f.slice(4, 4 + n).text()); let o = 4 + n, i = 0; if(J.kind === "tokens") return sendLib(f, J, o); if(!J.tiles) throw Error("невідомий файл"); prog(g, 0, "Завантажую…");
       while(i < J.tiles.length){ if(g.off) return; const l = [], s = o; while(i < J.tiles.length && o - s < 15e5){ l.push(J.tiles[i]); o += J.tiles[i][3]; i++; } await postTiles(g, id, l, f.slice(s, o)); prog(g, i / J.tiles.length, `Завантажую: ${Math.round(100 * i / J.tiles.length)}%`); }
+      if(J.setup) return await ready(g, id, J);
       putMap(g, id, {name: J.name, w: J.w, h: J.h, W: J.W, H: J.H, Z: J.Z});
     }catch(e){ prog(g, null); toast("Карту не завантажено: " + (e.message || e)); }
+  }
+  // готова сцена: карта разом зі стінами, світлом, фігурками й паперами
+  async function ready(g, id, J){
+    const till = async f => { for(let i = 0; i < 80; i++){ if(G !== g || g.off) throw Error("стіл закрито"); if(f()) return; await new Promise(r => setTimeout(r, 150)); } throw Error("сервер не відповідає"); }, U = J.setup, old = new Set((G.scenes || []).map(s => s.id));
+    prog(g, 1, "Розставляю стіни й фігурки…"); send({t: "scene", name: U.scene}); await till(() => G.scene && !old.has(G.scene.id));
+    send({t: "map", o: {name: J.name, w: J.w, h: J.h, W: J.W, H: J.H, Z: J.Z, id, x: 0, y: 0}}); await till(() => G.maps.has(id)); if(!G.lib && G.lib0) await loadLib();
+    for(let i = 0; i < U.obs.length; i += 200) send({t: "ob", l: U.obs.slice(i, i + 200)});
+    const fig = q => (G.lib || []).find(e => e.e === q);
+    for(const t of U.toks){
+      const {f, e, plain, shop, ...o} = t, im = e && fig(e); if(im){ o.img = im.i; o.ik = im.k; }
+      if(o.k === "f" && f) await addFoe(f, "", o); else send({t: "add", o: {...(o.k === "n" ? statOf(bestiary().find(x => x.id === "commoner")) : plain ? PLAIN(1) : {}), nv: 1, s: 1, ...o, ...(shop ? {shop: {ty: shop, by: 50, d: 0, it: stockOf(shop)}} : {})}});
+    }
+    P.members.forEach((b, i) => { const c = U.start[i % U.start.length]; send({t: "add", o: {k: "h", ref: b.id, name: shortName(eff(b)), x: c[0], y: c[1]}}); });
+    (U.docs || []).forEach(q => send({t: "doc", ...q})); g.upl = null; G.panel = "maps"; panel(); fit(); toast("Полігон готовий. Коли гравці зберуться, натисніть «Показати гравцям».");
   }
   async function sendImage(q){
     const g = G, id = newId(), {b} = q, W = b.width, H = b.height; let Z = 0; while(Math.max(W, H) > TPX * 2 ** Z) Z++; let total = 0, done = 0; for(let z = 0; z <= Z; z++) total += Math.ceil(W / (TPX * 2 ** z)) * Math.ceil(H / (TPX * 2 ** z));
@@ -8855,7 +8874,7 @@ function atkMode(A, T, melee) {
     /* права */
     if(v = D("[data-gblock]", "gblock")){ if(!G.info.blocked[v] && !armed("b" + v)) return panel(); return d({t: "block", uid: v, v: G.info.blocked[v] ? 0 : 1}); }
     /* сцени й карти */
-    if(b = q("[data-gsc]")) return d({t: "view", id: b.dataset.gsc}); if(b = q("[data-gact]")) return d({t: "active", id: b.dataset.gact});
+    if(b = q("[data-gsc]")) return d({t: "view", id: b.dataset.gsc}); if(b = q("[data-gscv]")) return d({t: "active", id: b.dataset.gscv});
     if(q("[data-gnew]") || q("[data-gren]")){ const nw = !!q("[data-gnew]"), l = b = q(".rw"); l.innerHTML = `<form id="gtScN" data-nw="${nw ? 1 : ""}"><input name="n" required maxlength="60" aria-label="Назва сцени" placeholder="Назва сцени" value="${nw ? "" : esc(G.scene.name)}"><button class="b">Зберегти</button></form>`; l.querySelector("input").focus(); return; }
     if(q("[data-gsdel]")){ if(!armed("s")) return panel(); return d({t: "sdel", id: G.scene.id}); }
     if(b = q("[data-gmgo]")){ const m = G.maps.get(b.dataset.gmgo); fly(m.x + m.w / 2, m.y + m.h / 2, zlim(Math.min(G.w / m.w, G.h / m.h) * .95)); return; }
