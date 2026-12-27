@@ -7812,7 +7812,7 @@ function atkMode(A, T, melee) {
     const c = $("#gtC"), f = $("#gtF");
     G = {mode, dm, url: tableUrl, c, x: c.getContext("2d"), f, fx: f.getContext("2d"), cam: null, maps: new Map(), toks: new Map(), obs: new Map(), tiles: new Map(), imgs: new Map(), busy: 0, queue: [], tool: "move", panel: "", side: "", sel: "", ptr: new Map(), pings: [], anim: [], num: [], fogv: 1, brush: 5, foeQ: "", go: true, dirty: true, w: 0, h: 0, d: 1, off0: 0, may: {}, hs: {}, msgs: [], docs: new Map(), notes: new Map(), people: [], songs: [], mus: {}, pend: [], ink: new Map(), pc: 0, wk: "w", names: lsG("names", "") === "1", asP: false, nk: 0, new: {chat: 0, docs: 0, book: 0}, wx: {}, max: matchMedia("(max-width:900px)").matches ? 150 : 420, seq: Promise.resolve()};
     root.style.setProperty("--gtt", Math.round(root.getBoundingClientRect().top + scrollY) + "px"); G.ro = new ResizeObserver(size); G.ro.observe(c); size(); bindCanvas(c); connect(); frame();
-    const g = G; g.beat = setInterval(() => { if(G === g) send({t: "beat", c: performance.now()}); }, 25000);
+    const g = G; g.beat = setInterval(() => { if(G === g) pulse(); }, 25000);
   }
   function tableSetup(){
     return `<h1>Ігровий стіл</h1><p>Столу потрібен свій безкоштовний сервер на Cloudflare. Коли він запрацює, вставте його адресу сюди. Адреса схожа на <b>https://fandelver-stil.ваше-ім'я.workers.dev</b></p><form id="gtUrl"><input name="u" type="url" required placeholder="https://….workers.dev" aria-label="Адреса сервера стола" value="${esc(tableUrl)}"><button class="btn">Підключити</button></form><p class="err" id="gtUrlE" role="alert"></p>`;
@@ -7833,17 +7833,23 @@ function atkMode(A, T, melee) {
       }
       const ws = new WebSocket(g.url.replace(/^http/, "ws") + "/ws?s=" + encodeURIComponent(g.s) + (g.mode === "p" ? "&as=p" : "")); g.ws = ws; let up = false;
       ws.onopen = () => { up = true; g.wait = 0; gmsg(""); };
-      ws.onmessage = e => { if(G === g) onMsg(JSON.parse(e.data)); };
+      ws.onmessage = e => { g.got = performance.now(); if(G === g) onMsg(JSON.parse(e.data)); };
       ws.onclose = e => { if(g.off || g.ws !== ws) return; if(e.code === 4003){ gmsg("Майстер закрив вам доступ до стола."); return; } if(!up) g.s = ""; gmsg("Зв'язок зі столом перервався, під'єднуюся знову…"); retry(g); };
     }catch(e){ gmsg("Немає зв'язку зі столом, пробую ще раз…"); retry(g); }
   }
   function retry(g){ if(g.off) return; clearTimeout(g.rt); g.wait = Math.min(15000, (g.wait || 700) * 1.7); g.rt = setTimeout(() => { if(G === g) connect(); }, g.wait); }
+  // мертвий зв'язок браузер сам не помічає (телефон заснув, змінилася мережа): якщо сервер мовчить 8 секунд, під'єднуємося знову
+  function pulse(){
+    const g = G, w = g && g.ws; if(!w || w.readyState === 0) return; const cut = () => { if(G !== g || g.ws !== w) return; g.ws = null; try{ w.close(); }catch(e){} gmsg("Зв'язок зі столом перервався, під'єднуюся знову…"); g.wait = 0; retry(g); };
+    if(w.readyState > 1) return cut(); const t = performance.now(); send({t: "beat", c: t}); setTimeout(() => { if((g.got || 0) < t) cut(); }, 8000);
+  }
+  addEventListener("online", pulse); document.addEventListener("visibilitychange", () => { if(!document.hidden) pulse(); });
   const send = o => { if(G && G.ws && G.ws.readyState === 1){ G.ws.send(JSON.stringify(o)); return true; } return false; };
   const bin = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
   const TK = ["name","hp","max","ac","hid","nv","img","dead","ref","r","ik","stt","sp","cl","ro","fc","shop","it","gold","lk","op","ck","conds","lt","own","dd","dn","dodge","vhp","mine","sv","res","imm","vul","ini","spd"];
   function putTok(o, at){ const t = G.toks.get(o.id); if(t){ TK.forEach(k => { if(!(k in o)) delete t[k]; }); Object.assign(t, o); return t; } const n = Object.assign(o, {vx: o.x, vy: o.y, vr: o.r || 0, born: at === 0 ? 0 : performance.now()}); G.toks.set(o.id, n); return n; }
   function setToks(l, first){ const n = new Set(l.map(t => t.id)); l.forEach(t => putTok(t, first ? 0 : 1)); G.toks.forEach((t, id) => { if(!n.has(id)) dropTok(id); }); }
-  function dropTok(id){ G.toks.delete(id); if(G.sel === id){ G.sel = ""; selBox(); } if(G.drag && G.drag.id === id) G.drag = null; }
+  function dropTok(id){ G.toks.delete(id); if(G.win && G.win.id === id) winOff(); if(G.sel === id){ G.sel = ""; selBox(); } if(G.drag && G.drag.id === id) G.drag = null; if(!G.dm) actBar(); }
   const wallsOf = mv => { const W = G.wl ||= {}, k = mv ? "m" : "s"; if(!W[k]){ const l = [...G.obs.values()].filter(o => o.k === "w").map(o => ({a: o.a, k: o.w, o: o.o, id: o.id})); W[k] = l.filter(mv ? stopsMove : stopsSight); if(mv) W[k].soft = l.filter(climbs); } return W[k]; };
   const obCh = o => { if(o.k === "w" || o.k === "l" || o.k === "z") { G.wl = null; G.pv = null; G.lp = null; } G.dirty = true; };
   function onMsg(d){
@@ -7860,7 +7866,7 @@ function atkMode(A, T, melee) {
     hello(d){
       if(!d.obs){ gmsg(G.dm ? "Сервер стола старий. Завантажте нові файли в репозиторій fandelver-stil, і за хвилину стіл запрацює." : "Майстер саме оновлює стіл. Зачекайте трохи."); G.old = true; return; }
       G.old = false; G.off0 = d.now - Date.now(); const chg = !G.scene || G.scene.id !== d.scene.id, had = G.maps.size; G.scene = d.scene; G.active = d.active; G.scenes = d.scenes; G.size = d.size; G.me = d.me; G.may = d.me.may; G.hs = d.hs; G.pause = d.pause; G.rest = d.rest || []; if(d.th !== undefined){ if(thD){ party.tester = thD; send({t: "th", d: thD}); thD = null; } else if(d.th) party.tester = d.th; else delete party.tester; } G.tf = d.tf; if(d.need && G.dm) snapUp(); G.lib0 = d.lib; if(d.info) G.info = d.info;
-      G.maps = new Map(d.maps.map(m => { m.fog = bin(m.fog); fogBuild(m); return [m.id, m]; })); if(chg){ G.wnd = null; wndBox(); G.toks.clear(); G.drag = null; G.obsel = ""; G.nk = d.scene.night ? 1 : 0; G.anim = []; G.ink.clear(); }
+      G.maps = new Map(d.maps.map(m => { m.fog = bin(m.fog); fogBuild(m); return [m.id, m]; })); if(chg){ if(G.aim) aimOff(); bookOff(); winOff(); G.wnd = null; wndBox(); G.toks.clear(); G.drag = null; G.obsel = ""; G.nk = d.scene.night ? 1 : 0; G.anim = []; G.ink.clear(); }
       G.obs = new Map(d.obs.map(o => [o.id, o])); obCh({k: "w"}); setToks(d.toks, true); if(d.scene.tr) G.toks.forEach(t => { if(t.k !== "h" && fall(t) && !t.out) t.out = 1; }); if(G.sel && !G.toks.has(G.sel)) G.sel = ""; G.fight = d.fight; G.songs = d.songs; G.pend = d.pend || []; setWx(d.scene, chg);
       if(chg || (!had && G.maps.size) || !G.cam) home();
       $("#gtS").innerHTML = G.dm ? `${esc(d.scene.name)}${d.scene.id === d.active ? "" : ` <em>бачите лише ви</em>`}` : esc(d.scene.name);
@@ -7893,7 +7899,7 @@ function atkMode(A, T, melee) {
     msg(d){ onChat(d.m); }, book(d){ G.msgs = d.msgs; G.docs = new Map(d.docs.map(o => [o.id, o])); G.notes = new Map(d.notes.map(o => [o.id, o])); G.people = d.people; sidePanel(); },
     doc(d){ G.docs.set(d.o.id, d.o); if(d.pop) popDoc(d.o); if(G.side === "docs") sidePanel(); else if(!G.dm) mark1("docs"); }, docd(d){ G.docs.delete(d.id); if(G.side === "docs") sidePanel(); },
     note(d){ G.notes.set(d.o.id, d.o); if(G.side === "book" && !G.ed) sidePanel(); else if(G.side !== "book" && d.o.own === "*") mark1("book"); }, noted(d){ G.notes.delete(d.id); if(G.side === "book") sidePanel(); },
-    songs(d){ G.songs = d.l; if(G.side === "music") sidePanel(); }, mus(d){ musGet(d); }, job(d){ doJob(d.j); }, loot(d){ openLoot(d); }, wares(d){ openShop(d); }
+    songs(d){ G.songs = d.l; if(G.side === "music") sidePanel(); }, mus(d){ musGet(d); }, job(d){ doJob(d.j, d.at); }, loot(d){ openLoot(d); }, wares(d){ openShop(d); }
   };
   const mark1 = k => { G.new[k]++; badges(); }, badges = () => Object.entries(G.new).forEach(([k, n]) => { const e = document.querySelector(`[data-gside="${k}"] i`); if(e){ e.textContent = n > 9 ? "9+" : n; e.classList.toggle("hidden", !n); } });
   const blind = () => { G.dark = !G.dm && !bounds(); gmsg(G.dark ? "Туман ще закриває все. Майстер виведе вас на карту, коли почне гру." : ""); };
@@ -8248,7 +8254,7 @@ function atkMode(A, T, melee) {
 
   /* ---------- доручення сервера: записати зміни в лист героя ---------- */
   let jobQ = Promise.resolve();
-  function doJob(j){ const g = G; jobQ = jobQ.then(async () => { if(j.hero !== "tester") await partyIn; const b = heroOf(j.hero); if(!b && G === g && G.dm) return send({t: "jok", id: j.id, ok: 0, e: "такого героя немає"}); if(!b || !canEdit(b)) return; let r = true, e = ""; if(!((party[b.id] || {}).jl || []).includes(j.id)){ jobNow = j.id; try{ r = await jobRun(b, j); }catch(x){ r = false; e = x.message; } jobNow = ""; } if(G === g && G.sb && (j.drop || j.gold)){ G.sb = 0; setTimeout(() => { if(G === g) winRe(); }); } if(typeof r === "string"){ e = r; r = false; } if(G === g) send({t: "jok", id: j.id, ok: r ? 1 : 0, e}); pubHs(); }).catch(() => { jobNow = ""; }); }
+  function doJob(j, at){ const g = G; jobQ = jobQ.then(async () => { if(j.hero !== "tester") await partyIn; if(at && G === g && srv() - at > 11000) return; const b = heroOf(j.hero); if(!b && G === g && G.dm) return send({t: "jok", id: j.id, ok: 0, e: "такого героя немає"}); if(!b || !canEdit(b)) return; let r = true, e = ""; if(!((party[b.id] || {}).jl || []).includes(j.id)){ jobNow = j.id; try{ r = await jobRun(b, j); }catch(x){ r = false; e = x.message; } jobNow = ""; } if(G === g && G.sb && (j.drop || j.gold)){ G.sb = 0; setTimeout(() => { if(G === g) winRe(); }); } if(typeof r === "string"){ e = r; r = false; } if(G === g) send({t: "jok", id: j.id, ok: r ? 1 : 0, e}); pubHs(); }).catch(() => { jobNow = ""; }); }
   // знімок листів перед полігоном: лише зі справжніх даних і після всіх незакінчених доручень
   function snapUp(){ const g = G; jobQ = jobQ.then(() => partyIn).then(() => { if(G === g && G.dm) send({t: "snap", o: Object.fromEntries(P.members.map(b => [b.id, {...Object.fromEntries(SNAP.map(k => [k, (party[b.id] || {})[k] ?? null])), items: inv(b).items, gold: inv(b).gold}]))}); }); }
   async function jobRun(b, j){
@@ -8385,6 +8391,7 @@ function atkMode(A, T, melee) {
     startAim(t, a);
   }
   function startAim(t, a, lv){
+    if(!can("act")) return toast(G.pause ? "Гру зупинено." : "Майстер вимкнув вам цю можливість.");
     let q = {...a.a}; if(a.sp && lv > a.sp.l) q = {...spellAct(eff(heroOf(t.ref)), a.sp, lv)}; if(q.slow && G.fight) return toast("Це заклинання творять довше за один хід."); if(a.sp) q.job = {slot: a.sp.l ? lv : 0, conc: a.sp.k ? a.sp.id : ""}; if(G.asR && G.fight && G.fight.cur !== t.id) q.cost = "r";
     if(q.k === "atk" || (q.dmg && q.k !== "heal" && q.k !== "util")){ const ex = [G.xd && /к\d|^\d+$/.test(G.xd) ? G.xd : "", G.sneak && q.k === "atk" ? (resOf(heroOf(t.ref), eff(heroOf(t.ref))).find(x => x.id === "sneak") || {}).d : ""].filter(Boolean); if(ex.length) q.dmg = [q.dmg, ...ex].join("+"); }
     G.aim = {id: a.id, t: t.id, a: q, tg: [], pt: null, n: q.cnt || 1}; G.lvS = ""; if(q.selfT){ G.aim.tg = [t.id]; return aimGo(); } if(q.self && q.sh && q.sh.k === "sph") { G.aim.pt = [t.x + t.s / 2, t.y + t.s / 2]; }
@@ -9074,7 +9081,7 @@ function atkMode(A, T, melee) {
     /* скриня й крамниця */
     if(b = q("[data-gtake]")){ const h = taker(); if(!h) return toast("Брати може лише гравець зі своїм героєм."); return b.dataset.gtake === "$" ? d({t: "take", id: G.win.id, h, gold: 1}) : d({t: "take", id: G.win.id, h, i: b.dataset.gtake, q: +b.dataset.q}); }
     if(q("[data-gtakeall]")){ const h = taker(), w = G.win; if(!h) return; if(w.gold) d({t: "take", id: w.id, h, gold: 1}); w.it.forEach(x => d({t: "take", id: w.id, h, i: x.i, q: x.q})); return; }
-    if(v = D("[data-gwt]", "gwt")){ G.win.tab = v; return openShop(G.win); } if(v = D("[data-gbuy]", "gbuy")) { d({t: "buy", id: G.win.id, h: taker(), i: v, q: 1}); return deal1(); } if(b = q("[data-gsell]")) { d({t: "sell", id: G.win.id, h: taker(), n: b.dataset.gsell, g: +b.dataset.g, q: 1}); return deal1(); } if(v = D("[data-gwdel]", "gwdel")) return shopSet(G.win.id, s => s.it = s.it.filter(x => x.i !== v));
+    if(v = D("[data-gwt]", "gwt")){ G.win.tab = v; return openShop(G.win); } if(q("[data-gbuy],[data-gsell]") && busy1()) return; if(v = D("[data-gbuy]", "gbuy")) { d({t: "buy", id: G.win.id, h: taker(), i: v, q: 1}); return deal1(); } if(b = q("[data-gsell]")) { d({t: "sell", id: G.win.id, h: taker(), n: b.dataset.gsell, g: +b.dataset.g, q: 1}); return deal1(); } if(v = D("[data-gwdel]", "gwdel")) return shopSet(G.win.id, s => s.it = s.it.filter(x => x.i !== v));
     /* записи */
     if(v = D("[data-gcf]", "gcf")){ G.cf = v; return sidePanel(); } if(b = q("[data-gdv]")){ G.dv = b.dataset.gdv; return sidePanel(); } if(q("[data-gdnew]")){ G.de = {st: "letter", to: "*"}; return sidePanel(); } if(q("[data-gwhis]")){ G.side = "docs"; G.de = {st: "scrap", to: G.ct && G.ct !== "dm" ? [G.ct] : []}; return sidePanel(); } if(v = D("[data-gded]", "gded")){ G.de = {...G.docs.get(v)}; return sidePanel(); } if(q("[data-gde0]")){ G.de = null; return sidePanel(); } if(v = D("[data-gddel]", "gddel")){ if(!armed("d" + v)) return sidePanel(); G.dv = ""; return d({t: "doc", id: v, del: 1}); }
     if(v = D("[data-gdst]", "gdst")){ readDoc(); G.de.st = v; return sidePanel(); } if(q("[data-gdraft]")){ readDoc(); sendDoc([]); return; }
