@@ -5080,6 +5080,8 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
 
   /* ---------- стан ---------- */
   let state = {progress:{}, revealed:{}, endings:{}};
+  // доки база не віддала справжні дані, нічого в неї не пишемо: інакше порожній лист затре справжній
+  let okS = false, okP = false, goP; const partyIn = new Promise(r => goP = r), WAIT = "Дані з бази ще завантажуються. Спробуйте за кілька секунд.";
   let party = {};                 // id -> {gold, items, card, portrait}
   let user = null;                // увійшов майстер (Firebase Auth)
   let player = null;              // увійшов гравець: {uid, name, heroes}
@@ -5130,8 +5132,10 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
     return {
       online: true,
       watch(onState, onParty, onError){
-        fs.onSnapshot(fs.doc(db, "public", "state"), s => onState(s.exists() ? (unpack(s.data()) || {}) : {}), onError);
-        fs.onSnapshot(fs.collection(db, "party"), qs => { const o = {}; qs.forEach(d => { const v = unpack(d.data()); if(v) o[d.id] = v; }); onParty(o); }, onError);
+        // без зв'язку база спершу віддає порожнечу зі свого кешу. Другий аргумент каже, чи це вже справжні дані
+        const O = {includeMetadataChanges: true}, only = f => { let was = null, ok = false; return (v, m) => { const j = JSON.stringify(v), live = ok || !(m && m.fromCache); if(j === was && live === ok) return; was = j; ok = live; f(v, live); }; }, st = only(onState), pa = only(onParty);
+        fs.onSnapshot(fs.doc(db, "public", "state"), O, s => st(s.exists() ? (unpack(s.data()) || {}) : {}, s.metadata), onError);
+        fs.onSnapshot(fs.collection(db, "party"), O, qs => { const o = {}; qs.forEach(d => { const v = unpack(d.data()); if(v) o[d.id] = v; }); pa(o, qs.metadata); }, onError);
       },
       saveState: s => fs.setDoc(fs.doc(db, "public", "state"), pack(s)),
       async saveHero(id, d, l){
@@ -5678,6 +5682,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
   }
   async function mark(p, delta){
     const id = p.id, t = p.total, full = campaign.paths.find(p => p.id === id);
+    if(!okS){ toast(WAIT); return false; }
     const next = clone(state), old = state;
     next.progress = next.progress || {}; next.revealed = next.revealed || {}; next.endings = next.endings || {};
     const n = Math.max(0, Math.min(t, done(id) + delta));
@@ -5720,6 +5725,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
   // єдине місце, де змінюється герой: перевірка дозволу, історія, запис
   async function putHero(b, d){
     if(!canEdit(b)){ toast(preview ? "Ви дивитесь як гравець. Поверніться, щоб змінювати." : player ? "Ваш ключ змінює лише вашого героя." : "Щоб змінювати героя, увійдіть за ключем."); return false; }
+    if(!okP && b.id !== "tester"){ toast(WAIT); return false; }
     const old = party[b.id] || {}, l = logEntry(b, old, d); if(jobNow) d.jl = [...(d.jl || []).slice(-14), jobNow]; party[b.id] = d;
     if(b.id === "tester"){ testPush(d); return true; }
     try{ await store.saveHero(b.id, d, l); return true; }
@@ -7529,7 +7535,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     if(user && campaign){ p.plot = campaign; p.desk = desk; } return p;
   }
   async function makeBackup(why){
-    if(bakBusy || !whoAmI()) return false; bakBusy = true;
+    if(bakBusy || !whoAmI()) return false; if(!okP || !okS){ if(why !== "щотижнева") toast(WAIT); return false; } bakBusy = true;
     try{ const id = new Date().toISOString().slice(0, 16).replace(/[-:T]/g, ""); await store.saveBackup(id + uid().slice(0, 2), {by: whoAmI().name, why, full: !!(user && campaign)}, snapshotParts()); if(user) await store.pruneBackups(12); baks = null; return true; }
     catch(e){ if(why !== "щотижнева") toast("Копію не створено: " + (e.code === "permission-denied" ? "оновіть правила бази" : e.code || e.message)); return false; }
     finally{ bakBusy = false; }
@@ -7537,7 +7543,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
   // щотижня: копію робить перший, хто зайшов із ключем, ще до будь-яких змін
   let bakTried = 0;
   async function weekly(){
-    if(!whoAmI() || first || (user && !campaign) || Date.now() - bakTried < 36e5) return; bakTried = Date.now();
+    if(!whoAmI() || first || !okP || !okS || (user && !campaign) || Date.now() - bakTried < 36e5) return; bakTried = Date.now();
     try{ bmeta = await store.backupMeta(); }catch(e){ return; }
     const last = bmeta ? (user ? bmeta.full : bmeta.at) || 0 : 0;
     if(Date.now() - last >= WEEK && await makeBackup("щотижнева") && user) toast("Щотижневу копію всіх даних створено.");
@@ -7788,17 +7794,20 @@ function atkMode(A, T, melee) {
   testPush = d => { const {portrait, ppos, ...o} = d; if(!send({t: "th", d: o})){ thD = o; flush(); } };
   testPull = async () => { if(thD || Date.now() - tAt < 4000) return; tAt = Date.now(); try{ const {d} = await testNet(); if(thD || !isTester()) return; if(JSON.stringify(d || null) === JSON.stringify(party.tester || null)) return; if(d) party.tester = d; else delete party.tester; soft(); }catch(e){} };
   const ON = {
-    nopol(){ gmsg("Полігон ще не готовий. Зачекайте, поки майстер його поставить."); }, th(d){ if(d.d) party.tester = d.d; else delete party.tester; refreshHeroes(); },
+    need(){ if(G.dm) snapUp(); }, nopol(){ gmsg("Полігон ще не готовий. Зачекайте, поки майстер його поставить."); }, th(d){ if(d.d) party.tester = d.d; else delete party.tester; refreshHeroes(); },
     hello(d){
       if(!d.obs){ gmsg(G.dm ? "Сервер стола старий. Завантажте нові файли в репозиторій fandelver-stil, і за хвилину стіл запрацює." : "Майстер саме оновлює стіл. Зачекайте трохи."); G.old = true; return; }
-      G.old = false; G.off0 = d.now - Date.now(); const chg = !G.scene || G.scene.id !== d.scene.id, had = G.maps.size; G.scene = d.scene; G.active = d.active; G.scenes = d.scenes; G.size = d.size; G.me = d.me; G.may = d.me.may; G.hs = d.hs; G.pause = d.pause; G.rest = d.rest || []; if(d.th !== undefined){ if(thD){ party.tester = thD; send({t: "th", d: thD}); thD = null; } else if(d.th) party.tester = d.th; else delete party.tester; } G.tf = d.tf; if(d.need && G.dm) send({t: "snap", o: Object.fromEntries(P.members.map(b => [b.id, {...Object.fromEntries(SNAP.map(k => [k, (party[b.id] || {})[k] ?? null])), items: inv(b).items, gold: inv(b).gold}]))}); G.lib0 = d.lib; if(d.info) G.info = d.info;
-      G.maps = new Map(d.maps.map(m => { m.fog = bin(m.fog); fogBuild(m); return [m.id, m]; })); if(chg){ G.toks.clear(); G.nk = d.scene.night ? 1 : 0; G.anim = []; G.ink.clear(); }
-      G.obs = new Map(d.obs.map(o => [o.id, o])); obCh({k: "w"}); setToks(d.toks, true); G.fight = d.fight; G.songs = d.songs; G.pend = d.pend || []; setWx(d.scene, chg);
+      G.old = false; G.off0 = d.now - Date.now(); const chg = !G.scene || G.scene.id !== d.scene.id, had = G.maps.size; G.scene = d.scene; G.active = d.active; G.scenes = d.scenes; G.size = d.size; G.me = d.me; G.may = d.me.may; G.hs = d.hs; G.pause = d.pause; G.rest = d.rest || []; if(d.th !== undefined){ if(thD){ party.tester = thD; send({t: "th", d: thD}); thD = null; } else if(d.th) party.tester = d.th; else delete party.tester; } G.tf = d.tf; if(d.need && G.dm) snapUp(); G.lib0 = d.lib; if(d.info) G.info = d.info;
+      G.maps = new Map(d.maps.map(m => { m.fog = bin(m.fog); fogBuild(m); return [m.id, m]; })); if(chg){ G.toks.clear(); G.drag = null; G.obsel = ""; G.nk = d.scene.night ? 1 : 0; G.anim = []; G.ink.clear(); }
+      G.obs = new Map(d.obs.map(o => [o.id, o])); obCh({k: "w"}); setToks(d.toks, true); if(d.scene.tr) G.toks.forEach(t => { if(t.k !== "h" && fall(t) && !t.out) t.out = 1; }); if(G.sel && !G.toks.has(G.sel)) G.sel = ""; G.fight = d.fight; G.songs = d.songs; G.pend = d.pend || []; setWx(d.scene, chg);
       if(chg || (!had && G.maps.size) || !G.cam) home();
       $("#gtS").innerHTML = G.dm ? `${esc(d.scene.name)}${d.scene.id === d.active ? "" : ` <em>бачите лише ви</em>`}` : esc(d.scene.name);
       G.queue = []; tools(); panel(); selBox(); fightBar(); pendBox(); restBox(); trBar(); if(["camp","spells"].includes(G.side)) sidePanel(); musGet({m: d.mus, now: d.now}); if(!G.maps.size) gmsg(G.dm ? "Карт ще немає. Відкрийте «Карти» і додайте першу." : "Майстер ще не поклав карту на стіл."); else blind(); pubHs(true); if(G.dm && d.lib && !G.lib) loadLib();
     },
-    tok(d){ const old = G.toks.get(d.o.id), t = putTok(d.o); if(d.back && old){ t.vx = t.x; t.vy = t.y; } if(G.side === "spells") sideCh(); if(G.sel === d.o.id) selBox(); if(!old && G.panel === "toks" && d.o.k === "h") panel(); fightBar(); },
+    tok(d){ const old = G.toks.get(d.o.id);
+      // поки котяться кубики, хіти на фігурці не змінюємо: інакше смужка видасть результат раніше
+      if(old && !G.dm && G.rq > 0){ const K = ["hp","stt","dead","conds"], N = {}, id = d.o.id; if(K.some(k => JSON.stringify(old[k]) !== JSON.stringify(d.o[k]))){ K.forEach(k => { N[k] = d.o[k]; if(old[k] === undefined) delete d.o[k]; else d.o[k] = old[k]; }); later(() => { const t = G.toks.get(id); if(!t) return; K.forEach(k => { if(N[k] === undefined) delete t[k]; else t[k] = N[k]; }); G.dirty = true; if(G.sel === id) selBox(); fightBar(); }); } }
+      const t = putTok(d.o); if(d.back && old){ t.vx = t.x; t.vy = t.y; } if(G.side === "spells") sideCh(); if(G.sel === d.o.id) selBox(); if(!old && G.panel === "toks" && d.o.k === "h") panel(); fightBar(); },
     rm(d){ dropTok(d.id); if(G.panel === "toks") panel(); },
     walk(d){
       const f = d.f || [], n = d.p.length - 1, per = Math.min(150, 2600 / Math.max(1, n)); let t = G.toks.get(d.id); if(!t && d.o){ t = putTok(d.o); t.vx = d.p[0][0]; t.vy = d.p[0][1]; } else if(t && d.o) putTok(d.o);
@@ -7934,9 +7943,16 @@ function atkMode(A, T, melee) {
   const life = t => { const b = t.k === "h" && heroOf(t.ref); if(b){ const m = eff(b); return [curHp(b, m), maxHp(m)]; } return t.max ? [t.hp, t.max] : null; };
   const nameOf = t => { const b = t.k === "h" && heroOf(t.ref); return b ? shortName(eff(b)) : t.name || (t.k === "c" ? "Скриня" : "Невідомий"); };
   const fall = t => { const h = life(t); return t.k !== "c" && (t.dead || (h && h[1] && h[0] <= 0)); };
+  // на полігоні вбиті зникають, коли догралася анімація удару; майстер бачить їх блідими. На інших сценах тіла лишаються
+  function ghost(t, now){
+    if(!G.scene || !G.scene.tr || t.k === "h" || !fall(t)){ t.out = 0; return 1; }
+    if(!t.out){ t.out = -1; const g = G; setTimeout(() => { if(G === g) later(() => { if(t.out === -1){ t.out = performance.now(); G.dirty = true; } }); }, 120); }
+    if(t.out < 0) return 1; const k = 1 - (now - t.out - 400) / 900; if(k > 0) G.dirty = true; return Math.max(G.dm ? .25 : 0, Math.min(1, k));
+  }
   function drawTok(t, now){
+    const gh = ghost(t, now); if(!gh) return;
     const q = G.x, z = G.cam.z, r = t.s * z / 2, ox = t.ax || 0, oy = t.ay || 0, X = sx(t.vx + t.s / 2 + ox), Y = sy(t.vy + t.s / 2 + oy), ext = r * (t.ik || 1); if(X + ext < -40 || Y + ext < -40 || X - ext > G.w + 40 || Y - ext > G.h + 40) return;
-    const im = picOf(t), dead = fall(t), circ = t.k === "h" || !im || im.solid, R = Math.max(r * .92, 5); q.save(); let al = t.hid ? .5 : 1; if(t.born){ const k = (now - t.born) / 350; if(k < 1){ al *= Math.max(0, k); G.dirty = true; } } q.globalAlpha = al;
+    const im = picOf(t), dead = fall(t), circ = t.k === "h" || !im || im.solid, R = Math.max(r * .92, 5); q.save(); let al = (t.hid ? .5 : 1) * gh; if(t.born){ const k = (now - t.born) / 350; if(k < 1){ al *= Math.max(0, k); G.dirty = true; } } q.globalAlpha = al;
     if(G.sel === t.id || G.aim && G.aim.tg.includes(t.id) || G.hovT === t.id && G.aim){ q.strokeStyle = G.aim ? "#e8573f" : "#f0c46a"; q.lineWidth = Math.max(1.5, z * .035); q.fillStyle = G.aim ? "rgba(200,50,30,.22)" : "rgba(240,196,106,.16)"; q.beginPath(); q.arc(X, Y, r * 1.02, 0, 7); q.fill(); q.stroke(); }
     if(G.fight && G.fight.cur === t.id){ q.strokeStyle = "#f6d98f"; q.lineWidth = Math.max(1.5, z * .03); q.setLineDash([z * .22, z * .12]); q.lineDashOffset = -now / 60; q.beginPath(); q.arc(X, Y, r * 1.1, 0, 7); q.stroke(); q.setLineDash([]); }
     if(circ){
@@ -7952,7 +7968,7 @@ function atkMode(A, T, melee) {
   }
   // смужка хітів лежить у своїй клітинці, тому не перекриває сусідів; ім'я видно під курсором, у вибраного або за кнопкою «Імена»
   function tags(t){
-    const q = G.x, z = G.cam.z, r = t.s * z / 2, X = sx(t.vx + t.s / 2 + (t.ax || 0)), Y = sy(t.vy + t.s / 2 + (t.ay || 0)); if(X + r < -40 || Y + r < -40 || X - r > G.w + 40 || Y - r > G.h + 40) return; const hp = life(t), dead = fall(t);
+    const q = G.x, z = G.cam.z, r = t.s * z / 2, X = sx(t.vx + t.s / 2 + (t.ax || 0)), Y = sy(t.vy + t.s / 2 + (t.ay || 0)); if(X + r < -40 || Y + r < -40 || X - r > G.w + 40 || Y - r > G.h + 40) return; const hp = life(t), dead = fall(t); if(!ghost(t, performance.now())) return;
     if(t.k !== "c" && r > 9 && !dead && (hp && hp[1])){ const w = r * 1.5, h = Math.max(3.5, r * .11), y = Y - r + 1, f = Math.max(0, Math.min(1, hp[0] / hp[1])); q.fillStyle = "rgba(8,6,5,.85)"; q.fillRect(X - w / 2 - 1, y - 1, w + 2, h + 2); q.fillStyle = f > .5 ? "#5d9b57" : f > .25 ? "#d58a35" : "#c0392b"; q.fillRect(X - w / 2, y, w * f, h); }
     const cs = t.k === "h" ? (G.hs[t.ref] || {}).conds || [] : t.conds || []; if(cs.length && r > 14){ const n = Math.min(4, cs.length), k = Math.min(17, r * .42); for(let i = 0; i < n; i++){ const cx = X + r - k * (.5 + i * 1.05), cy = Y + r - k * .55; q.fillStyle = "#14100df0"; q.strokeStyle = "#a33b2a"; q.lineWidth = 1.2; q.beginPath(); q.arc(cx, cy, k * .52, 0, 7); q.fill(); q.stroke(); const im = condPic(cs[i]); if(im) q.drawImage(im, cx - k * .38, cy - k * .38, k * .76, k * .76); } }
     if((G.names || G.sel === t.id || G.hovT === t.id) && r > 10){ let n = nameOf(t); if(!n) return; const fs = Math.max(12, Math.min(16, r * .36)); q.font = `600 ${fs}px Vollkorn, serif`; q.textAlign = "center"; q.textBaseline = "bottom"; q.lineWidth = 3.5; q.strokeStyle = "rgba(8,6,6,.92)"; q.lineJoin = "round"; const lim = Math.max(60, t.s * z * 1.05); if(G.sel !== t.id && G.hovT !== t.id && q.measureText(n).width > lim){ const d = (n.match(/ \d+$/) || [""])[0]; let k = n.length - d.length; while(k > 3 && q.measureText(n.slice(0, k) + "…" + d).width > lim) k--; n = n.slice(0, k) + "…" + d; } q.strokeText(n, X, Y + r + 1); q.fillStyle = "#f3e9d6"; q.fillText(n, X, Y + r + 1); }
@@ -8018,7 +8034,7 @@ function atkMode(A, T, melee) {
   function home(anim){ const l = [...G.toks.values()].filter(t => t.k === "h"), own = !G.dm && player ? l.filter(isMine) : [], s = own.length ? own : l; if(!s.length){ fit(!anim); if(anim) toast("Героїв на карті ще немає."); return; } const x = s.reduce((a, t) => a + t.x + t.s / 2, 0) / s.length, y = s.reduce((a, t) => a + t.y + t.s / 2, 0) / s.length, z = G.w < 700 ? 44 : 60; if(anim) fly(x, y, z); else G.cam = {x, y, z}; G.dirty = true; }
 
   /* ---------- миша, пальці, клавіші ---------- */
-  const hit = (X, Y) => { const x = wx(X), y = wy(Y), pad = 6 / G.cam.z; return [...G.toks.values()].filter(t => Math.hypot(x - t.x - t.s / 2, y - t.y - t.s / 2) <= t.s / 2 + pad).sort((a, b) => fall(a) - fall(b) || a.s - b.s || (b.id === G.sel) - (a.id === G.sel))[0]; };
+  const hit = (X, Y) => { const x = wx(X), y = wy(Y), pad = 6 / G.cam.z; return [...G.toks.values()].filter(t => (G.dm || !(t.out > 0)) && Math.hypot(x - t.x - t.s / 2, y - t.y - t.s / 2) <= t.s / 2 + pad).sort((a, b) => fall(a) - fall(b) || a.s - b.s || (b.id === G.sel) - (a.id === G.sel))[0]; };
   const snap = (v, s) => s < 1 ? Math.round(v * 2) / 2 : Math.round(v);
   const distSeg = (x, y, [a, b, c, d]) => { const l = (c - a) ** 2 + (d - b) ** 2 || 1, u = Math.max(0, Math.min(1, ((x - a) * (c - a) + (y - b) * (d - b)) / l)); return Math.hypot(x - a - u * (c - a), y - b - u * (d - b)); };
   const pickOb = (x, y, ks) => { let best = null, bd = Math.max(.35, 11 / G.cam.z); G.obs.forEach(o => { if(!ks.includes(o.k)) return; const d = o.k === "w" ? distSeg(x, y, o.a) : o.k === "l" ? Math.hypot(x - o.x, y - o.y) : 9; if(d < bd){ bd = d; best = o; } }); if(!best && ks.includes("z")) G.obs.forEach(o => { if(o.k === "z" && x >= o.x && y >= o.y && x < o.x + o.w && y < o.y + o.h) best = o; }); return best; };
@@ -8114,12 +8130,14 @@ function atkMode(A, T, melee) {
     const res = new Set(grab("спротив|опір|стійкість до")); if(/двор?ф|дварф/i.test(race)) res.add("pois"); if(/тифлінг/i.test(race)) res.add("fire"); if(/дампір/i.test(race) && /некрот/i.test(tx)) res.add("necr");
     return {id: b.id, n: shortName(m), hp: curHp(b, m), max: maxHp(m), ac: toNum(m.ac) || 10, ini: toNum(m.init) || 0, spd: Math.max(0, (toNum(m.speed) || 30) - 5 * exhOf(b)), sv: [0,1,2,3,4,5].map(i => save(m, i)), res: [...res], imm: grab("імунітет"), vul: grab("вразливість"), day, dark, conds: d.conds || [], conc: d.conc || "", exh: exhOf(b), insp: inspOf(b) ? 1 : 0, hd: [hdDie(m), ab(m, 2), hdLeft(b, m)], cp: coins(inv(b).gold), ds: d.ds ? dsOf(b) : null};
   }
-  function pubHs(force){ if(!G || !G.me || G.mode === "p") return; const l = P.members.filter(canEdit).map(hsOf), s = JSON.stringify(l); if(!force && s === G.hsS) return; if(l.length && send({t: "hs", l})) G.hsS = s; }
+  function pubHs(force){ if(!G || !G.me || G.mode === "p") return; const l = P.members.filter(b => canEdit(b) && (okP || b.id === "tester")).map(hsOf), s = JSON.stringify(l); if(!force && s === G.hsS) return; if(l.length && send({t: "hs", l})) G.hsS = s; }
   const refreshHeroes = () => { if(!G) return; G.dirty = true; pubHs(); if(!typing()){ selBox(); if(G.panel === "toks") panel(); if(G.side === "camp") sidePanel(); } restBox(); };
 
   /* ---------- доручення сервера: записати зміни в лист героя ---------- */
   let jobQ = Promise.resolve();
-  function doJob(j){ const g = G; jobQ = jobQ.then(async () => { const b = heroOf(j.hero); if(!b || !canEdit(b)) return; let r = true, e = ""; if(!((party[b.id] || {}).jl || []).includes(j.id)){ jobNow = j.id; try{ r = await jobRun(b, j); }catch(x){ r = false; e = x.message; } jobNow = ""; } if(typeof r === "string"){ e = r; r = false; } if(G === g) send({t: "jok", id: j.id, ok: r ? 1 : 0, e}); pubHs(); }).catch(() => { jobNow = ""; }); }
+  function doJob(j){ const g = G; jobQ = jobQ.then(async () => { if(j.hero !== "tester") await partyIn; const b = heroOf(j.hero); if(!b && G === g && G.dm) return send({t: "jok", id: j.id, ok: 0, e: "такого героя немає"}); if(!b || !canEdit(b)) return; let r = true, e = ""; if(!((party[b.id] || {}).jl || []).includes(j.id)){ jobNow = j.id; try{ r = await jobRun(b, j); }catch(x){ r = false; e = x.message; } jobNow = ""; } if(typeof r === "string"){ e = r; r = false; } if(G === g) send({t: "jok", id: j.id, ok: r ? 1 : 0, e}); pubHs(); }).catch(() => { jobNow = ""; }); }
+  // знімок листів перед полігоном: лише зі справжніх даних і після всіх незакінчених доручень
+  function snapUp(){ const g = G; jobQ = jobQ.then(() => partyIn).then(() => { if(G === g && G.dm) send({t: "snap", o: Object.fromEntries(P.members.map(b => [b.id, {...Object.fromEntries(SNAP.map(k => [k, (party[b.id] || {})[k] ?? null])), items: inv(b).items, gold: inv(b).gold}]))}); }); }
   async function jobRun(b, j){
     const d = party[b.id] || {};
     if(j.op === "hp"){ await applyHp(b, j.v); return true; }
@@ -8501,8 +8519,8 @@ function atkMode(A, T, melee) {
   }
   const qRot = (q, v) => { const [x, y, z, w] = q, [a, b, c] = v, ix = w * a + y * c - z * b, iy = w * b + z * a - x * c, iz = w * c + x * b - y * a, iw = -x * a - y * b - z * c; return [ix * w + iw * -x + iy * -z - iz * -y, iy * w + iw * -y + iz * -x - ix * -z, iz * w + iw * -z + ix * -y - iy * -x]; };
   let AC = null; function click(v){ if(lsG("dsnd", "1") !== "1" || !vol) return; try{ AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if(AC.state !== "running") return; const n = Math.floor(AC.sampleRate * .05), b = AC.createBuffer(1, n, AC.sampleRate), d = b.getChannelData(0); for(let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.exp(-i / (n * .13)); const s = AC.createBufferSource(), f = AC.createBiquadFilter(), g = AC.createGain(); f.type = "bandpass"; f.frequency.value = rnd(900, 2100); f.Q.value = 1.1; g.gain.value = v * .5; s.buffer = b; s.connect(f).connect(g).connect(AC.destination); s.start(); }catch(e){} }
-  function diceThrow(R, skin, extra){
-    const X = diceInit(), all = []; const put = l => l.forEach(([f, v, x]) => { if(f === 100){ all.push([100, Math.floor(v / 10) % 10, x], [10, v % 10 === 0 ? 10 : v % 10, x]); } else all.push([f, v, x]); }); put(R.d); if(extra) put(extra.d); const l = all.slice(0, 16); if(!X || !l.length || document.hidden) return Promise.resolve();
+  function diceThrow(R, skin){
+    const X = diceInit(), all = []; const put = l => l.forEach(([f, v, x]) => { if(f === 100){ all.push([100, Math.floor(v / 10) % 10, x], [10, v % 10 === 0 ? 10 : v % 10, x]); } else all.push([f, v, x]); }); put(R.d); const l = all.slice(0, 16); if(!X || !l.length || document.hidden) return Promise.resolve();
     const S = SKINS[skin] ? skin : "onyx", {rec, k, hits} = throwSim(l.map(q => q[0])), last = rec[rec.length - 1], T = X.T; X.dice.forEach(o => { X.sc.remove(o); o.geometry.dispose(); }); X.dice = []; const fix = [];
     l.forEach(([f, v, drop], i) => { const s = sol(f === 100 ? 10 : f), Q = last[i].slice(3); let best = 0, bd = -2; s.F.forEach((F, j) => { const y = qRot(Q, F.n)[1] * (f === 4 ? -1 : 1); if(y > bd){ bd = y; best = j; } }); let val; if(f === 4){ const top = [0, 1, 2, 3].find(q => !s.fs[best].includes(q)); val = [1, 2, 3, 4]; const w = val.indexOf(v); [val[top], val[w]] = [val[w], val[top]]; } else { val = s.F.map((_, j) => j); const need = f === 100 ? v : v - 1, w = val.indexOf(need); [val[best], val[w]] = [val[w], val[best]]; }
       const o = dieMesh(f, S, val); o.scale.setScalar(k); o.userData.drop = drop; X.sc.add(o); X.dice.push(o); const n = qRot(Q, s.F[best].n), t = new T.Vector3(0, f === 4 ? -1 : 1, 0), dq = new T.Quaternion().setFromUnitVectors(new T.Vector3(...n).normalize(), t); fix.push(dq.multiply(new T.Quaternion(...Q))); });
@@ -8514,10 +8532,14 @@ function atkMode(A, T, melee) {
 
   /* кидок, який прийшов від сервера */
   const rtext = m => { const R = m.R, l = R.d.filter(x => !x[2]).map(x => x[1]); return `${l.join(" + ")}${R.b ? ` ${R.b > 0 ? "+" : "−"} ${Math.abs(R.b)}` : ""}${l.length > 1 || R.b ? " = " + R.tot : ""}`; };
+  const DPAUSE = 2200;
   async function diceShow(m){
     const g = G, e = $("#gtD"); if(!e) return; clearTimeout(g.dpT); const open = G.tool === "dice"; if(!open){ e.innerHTML = `<div class="tray" id="gtTr"></div><p class="grs"><b>${esc(m.n)}</b> ${esc(m.ti)}</p>`; e.className = "gt-dice pop"; } else { const r = $("#gtRs"); if(r) r.innerHTML = `<b>${esc(m.n)}</b> ${esc(m.ti)}…`; }
-    await Promise.race([diceThrow(m.R, m.sk || "onyx", m.D), wait(5200)]); if(G !== g) return; const o = open ? $("#gtRs") : e.querySelector(".grs"); if(o) o.innerHTML = `<b>${esc(m.n)}</b> ${esc(m.ti)}${m.tgn ? ` → ${esc(m.tgn)}` : ""}<strong class="${m.R.cr === 20 ? "g" : m.R.cr === 1 ? "r" : ""}">${m.R.tot}</strong><small>${esc(rtext(m))}${m.res ? ". " + esc(m.res) : ""}${m.D ? `. Шкода ${m.D.tot}` : ""}</small>`;
-    if(m.R.cr){ await wait(250); await crit(m.R.cr === 20, m.n, m.ti); } else await wait(m.act ? 380 : 650);
+    // спершу к20 і чи влучив, потім пауза, і лише тоді кубики шкоди
+    const out = x => { const o = G.tool === "dice" ? $("#gtRs") : e.querySelector(".grs"); if(o) o.innerHTML = `<b>${esc(m.n)}</b> ${esc(m.ti)}${m.tgn ? ` → ${esc(m.tgn)}` : ""}<strong class="${m.R.cr === 20 ? "g" : m.R.cr === 1 ? "r" : ""}">${m.R.tot}</strong><small>${esc(rtext(m))}${m.res ? ". " + esc(m.res) : ""}${x}</small>`; };
+    await Promise.race([diceThrow(m.R, m.sk || "onyx"), wait(5200)]); if(G !== g) return; out(m.D ? ". Далі шкода…" : "");
+    if(m.R.cr){ await wait(250); await crit(m.R.cr === 20, m.n, m.ti); } else if(!m.D) await wait(m.act ? 380 : 650);
+    if(m.D){ await wait(DPAUSE); if(G !== g) return; await Promise.race([diceThrow(m.D, m.sk || "onyx"), wait(5200)]); if(G !== g) return; out(`. Шкода ${m.D.tot}`); await wait(500); }
     if(G === g && G.tool !== "dice") g.dpT = setTimeout(() => { const e = $("#gtD"); if(e && G && G.tool !== "dice") e.className = "gt-dice hidden"; }, 2600);
   }
   const DTY = [4, 6, 8, 10, 12, 20, 100], dieShape = f => `<svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><path d="${{4: "M17 3 32 29H2z", 6: "M5 5h24v24H5z", 8: "M17 2 31 17 17 32 3 17z", 10: "M17 2 32 15 17 32 2 15z", 12: "M17 2 31 12 26 30H8L3 12z", 20: "M17 2 30 9.500v15L17 32 4 24.500v-15z", 100: "M17 2 32 15 17 32 2 15z"}[f]}"/><text x="17" y="${f === 4 ? 25 : 21.500}">${f === 100 ? "%" : f}</text></svg>`;
@@ -8701,13 +8723,13 @@ function atkMode(A, T, melee) {
   }
   const svHTML = m => m.saves && m.saves.length ? `<small>Рятунок, ${STATN[m.svi] || ""}${G.dm ? ` СК ${m.dc}` : ""}: ${m.saves.map(s => `${esc(s.n)} ${s.tot} ${s.ok ? "встояв" : "не встояв"}`).join("; ")}</small>` : "";
   function onChat(m){
-    G.msgs.push(m); if(G.msgs.length > 300) G.msgs.shift(); if(m.k === "roll"){ const g = G; g.rq = (g.rq || 0) + 1; later(async () => { g.rq--; if(g.rq > 3 || document.hidden) { chatIn(m); return; } await diceShow(m); chatIn(m); }); return; } chatIn(m);
+    G.msgs.push(m); if(G.msgs.length > 300) G.msgs.shift(); if(m.k === "roll"){ const g = G; g.rq = (g.rq || 0) + 1; m.q = 1; later(async () => { try{ if(g.rq <= 4 && !document.hidden) await diceShow(m); } finally { g.rq--; delete m.q; chatIn(m); } }); return; } chatIn(m);
   }
   function chatIn(m){
     if(!G) return; if(G.tool === "dice" && m.k === "roll"){ const r = $("#gtRs"); if(r) G.lastR = r.innerHTML; } const l = $("#gtCl"); if(l && G.side === "chat" && chOk(m)){ const end = l.scrollHeight - l.scrollTop - l.clientHeight < 60; l.insertAdjacentHTML("beforeend", msgHTML(m)); if(end) l.scrollTop = 1e9; } else if(m.k === "say" && m.uid !== meId()){ mark1("chat"); }
     if(G.side !== "chat" && (m.k === "say" && m.uid !== meId() || m.k === "sys" || m.k === "act" || m.k === "roll" && (m.act || m.death))){ const f = $("#gtN1"); if(!f) return; const e = document.createElement("div"); e.innerHTML = m.k === "say" ? `<b>${esc(m.n)}${m.to ? " <em>вам</em>" : ""}</b> ${esc(m.x.slice(0, 160))}` : m.k === "roll" ? `<b>${esc(m.n)}</b> ${esc(m.ti)}${m.tgn ? ` → ${esc(m.tgn)}` : ""}: ${m.R.tot}${m.res ? `, ${esc(m.res)}` : ""}` : m.k === "act" ? `<b>${esc(m.n)}</b>: ${esc(m.x)}` : esc(m.x); f.append(e); while(f.children.length > 4) f.firstChild.remove(); setTimeout(() => { e.classList.add("out"); setTimeout(() => e.remove(), 500); }, m.k === "say" ? 9000 : 5500); }
   }
-  const chOk = m => (G.cf || "all") === "all" || (G.cf === "say" ? m.k === "say" && !m.to : G.cf === "pm" ? m.k === "say" && m.to : m.k !== "say");
+  const chOk = m => !m.q && (G.cf || "all") === "all" || (G.cf === "say" ? m.k === "say" && !m.to : G.cf === "pm" ? m.k === "say" && m.to : m.k !== "say");
   const DST = [["letter","Лист"],["order","Наказ"],["page","Сторінка книги"],["poster","Оголошення"],["map","Карта чи малюнок"],["scrap","Клаптик, таємно"]];
   const RN = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ";
   const paper = (o, full) => `<article class="pap p-${o.st}">${o.st === "order" ? `<i class="orn">❦</i>` : ""}${o.ti ? `<h3>${esc(o.ti)}</h3>` : ""}${o.img ? `<img ${full ? "" : ""}data-lz="${o.img}" alt="${esc(o.ti || "Малюнок")}">` : ""}${o.x ? `<div class="tx">${o.x.split(/\n+/).map(p => `<p>${esc(p)}</p>`).join("")}</div>` : ""}${o.st === "letter" || o.st === "order" ? `<i class="seal" aria-hidden="true">${RN[(o.id || "a").charCodeAt(0) % RN.length]}</i>` : ""}</article>`;
@@ -8912,7 +8934,7 @@ function atkMode(A, T, melee) {
     if(v = D("[data-gchest]", "gchest")){ d({t: "add", o: {k: "c", ck: v, name: v === "sack" ? "Мішок" : "Скриня", s: 1, it: [], gold: 0, hid: G.hidNew ? 1 : 0, ...freeCell()}}); return; }
     /* бій */
     if(q("[data-gfstart]")){ const l = [...document.querySelectorAll("[data-gfp]:checked")].map(i => i.dataset.gfp); if(!l.length) return toast("Оберіть, хто б'ється."); G.fs = {}; return d({t: "fight", on: 1, l}); } if(q("[data-gfend]")){ if(!armed("fend")) return panel(); return d({t: "fight", on: 0}); } if(v = D("[data-gfadd]", "gfadd")) return d({t: "fadd", id: v}); if(v = D("[data-gfgo]", "gfgo")) return d({t: "fset", id: v, go: 1}); if(v = D("[data-gfre]", "gfre")) return d({t: "fset", id: v, reset: 1}); if(v = D("[data-gfrm]", "gfrm")) return d({t: "fset", id: v, rm: 1});
-    if(b = q("[data-gapp]")){ const a = q("article"), p = G.pend.find(x => x.id === b.dataset.gapp), l = p.l.map(x => { const i = a.querySelector(`input[data-id="${x.id}"]:not([data-c])`), c = a.querySelector(`input[data-id="${x.id}"][data-c]`); return {id: x.id, v: Math.max(0, parseInt(i.value) || 0), nc: c && !c.checked ? 1 : 0}; }); return d({t: "apply", id: p.id, l}); } if(v = D("[data-gno]", "gno")) return d({t: "apply", id: v, no: 1});
+    if(b = q("[data-gapp]")){ const a = q("article"), p = G.pend.find(x => x.id === b.dataset.gapp); if(!p) return pendBox(); const l = p.l.map(x => { const i = a.querySelector(`input[data-id="${x.id}"]:not([data-c])`), c = a.querySelector(`input[data-id="${x.id}"][data-c]`); return {id: x.id, v: Math.max(0, parseInt(i.value) || 0), nc: c && !c.checked ? 1 : 0}; }); return d({t: "apply", id: p.id, l}); } if(v = D("[data-gno]", "gno")) return d({t: "apply", id: v, no: 1});
     /* права */
     if(v = D("[data-gblock]", "gblock")){ if(!G.info.blocked[v] && !armed("b" + v)) return panel(); return d({t: "block", uid: v, v: G.info.blocked[v] ? 0 : 1}); }
     /* сцени й карти */
@@ -8991,8 +9013,8 @@ function atkMode(A, T, melee) {
   const soft = () => { if(busy) return; if(photo || forge || typing() || editing || pickState || document.querySelector("#charview details[open]")){ pending = true; return; } rerender(); };
   let first = true;
   store.watch(
-    s => { state = Object.assign({progress:{}, revealed:{}, endings:{}}, s); if(first){ first = false; route(); setTimeout(() => { if(!isTester()) weekly(); }, 4000); } else soft(); },
-    p => { const k = party.tester; party = p; if(k) party.tester = k; if(!first) soft(); },
+    (s, live = true) => { if(live) okS = true; state = Object.assign({progress:{}, revealed:{}, endings:{}}, s); if(first){ first = false; route(); setTimeout(() => { if(!isTester()) weekly(); }, 4000); } else soft(); },
+    (p, live = true) => { const k = party.tester; party = p; if(k) party.tester = k; if(live && !okP){ okP = true; goP(); } if(!first) soft(); },
     e => toast("Немає зв'язку з базою: " + (e.code || e.message))
   );
   store.watchBrew(o => { brew = Object.fromEntries(Object.entries(o).filter(([, e]) => { try{ return BT[e.type] && e.x.n && !!BAL[e.type](cook(e.type, clone(e.x))); }catch(x){ return false; } })); KBM = null; WT = null; WN = null; UN = null; if(!first) soft(); });
