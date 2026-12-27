@@ -998,6 +998,7 @@ input,select,textarea,button,output{font-variant-numeric:lining-nums!important}
 .gt-tr{display:inline-flex;gap:8px;margin-left:16px;pointer-events:auto}.gt-tr.hidden{display:none}.gt-tr button{min-height:32px;padding:3px 13px;border:1px solid #6b5230;background:#15100df2;color:var(--lt);font-size:15px}.gt-tr button:hover{border-color:#c9973f}.gt-tr [aria-pressed=true]{background:#23401f;border-color:#6f9a4e;color:#e9f5d6}
 @media(max-width:900px){.gt-tr{position:absolute;left:8px;top:36px;margin:0}.gt-tr button{min-height:38px}.fighting .gt-tr{top:auto;position:fixed;bottom:auto}}
 @media(min-width:901px){.gt-bar .ab{width:116px}}
+.ts a[href="#maysternya"],.ts [data-fgnew],.ts [data-photo]{display:none!important}
 
 </style>
 </head>
@@ -5110,7 +5111,7 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
   };
   PORT.tester = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="360" viewBox="0 0 300 360"><defs><radialGradient id="a" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#f7d98a"/><stop offset=".45" stop-color="#c07a24"/><stop offset="1" stop-color="#3a1c0c"/></radialGradient><linearGradient id="b" x2="0" y2="1"><stop offset="0" stop-color="#f4ead0"/><stop offset="1" stop-color="#b79a68"/></linearGradient></defs><path fill="url(#a)" d="M0 0h300v360H0z"/><g fill="#ffe9ad" opacity=".75">${Array.from({length: 16}, (_, i) => `<path d="M150 140 143 8h14z" transform="rotate(${i * 22.5} 150 140)"/>`).join("")}</g><circle cx="150" cy="140" r="88" fill="none" stroke="#fff3cd" stroke-width="5"/><path d="M40 360c4-80 46-108 78-118h64c32 10 74 38 78 118z" fill="url(#b)" stroke="#3a2412" stroke-width="5"/><path d="M150 58c-52 0-78 42-76 96 1 40 16 72 34 98h84c18-26 33-58 34-98 2-54-24-96-76-96z" fill="#efe3c4" stroke="#3a2412" stroke-width="5"/><path d="M150 82c-36 0-52 30-51 70 1 46 28 82 51 82s50-36 51-82c1-40-15-70-51-70z" fill="#5a2f17"/><path d="M150 96c-27 0-39 22-38 54 1 38 20 66 38 66s37-28 38-66c1-32-11-54-38-54z" fill="#eec39c" stroke="#3a2412" stroke-width="3"/><path d="M112 140c4-32 18-44 38-44s34 12 38 44c-12-6-18-18-22-28-12 14-34 20-54 28z" fill="#c8862f" stroke="#3a2412" stroke-width="3"/><path d="M125 153q8-6 16 0M159 153q8-6 16 0" fill="none" stroke="#3a2412" stroke-width="4" stroke-linecap="round"/><circle cx="133" cy="158" r="4" fill="#3b5a2a"/><circle cx="167" cy="158" r="4" fill="#3b5a2a"/><path d="M150 160l-5 18h8M139 192q11 7 22 0" fill="none" stroke="#7a4325" stroke-width="3" stroke-linecap="round"/><circle cx="150" cy="290" r="20" fill="#f0c04a" stroke="#3a2412" stroke-width="4"/><path d="M150 262v56M122 290h56M130 270l40 40M170 270l-40 40" stroke="#3a2412" stroke-width="3"/><circle cx="150" cy="290" r="9" fill="#fff3cd" stroke="#3a2412" stroke-width="3"/><path d="M112 246 150 262l38-16" fill="none" stroke="#3a2412" stroke-width="4"/></svg>`);
   const CREW = P.members, isTester = () => !!(player && player.heroes.length && player.heroes.every(h => h === "tester"));
-  let testPush = () => {};   // стіл підставляє сюди відправлення листа
+  let testPush = () => {}, testPull = () => {};   // стіл підставляє сюди збереження й читання листа
 
   /* ---------- сховище: Firebase або (без налаштувань) цей браузер ---------- */
   const store = await (CFG ? firebaseStore() : localStore());
@@ -5214,7 +5215,7 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
   const myHero = () => { if(player && player.heroes[0] !== "*") return player.heroes[0]; if(!canPick()) return ""; const id = localStorage.getItem("fandelver-hero"); return P.members.some(m => m.id === id) ? id : ""; };
   function route(scroll = true){
     let raw = location.hash.slice(1), h = raw; if(/^key=/.test(raw)){ const k = normKey(raw.slice(4)); history.replaceState(null, "", location.pathname + location.search); raw = h = ""; if(k) loginKey(k); } try{ h = decodeURIComponent(raw); }catch(e){}
-    if(isTester() && h !== "gra" && h !== "hero-tester"){ h = "gra"; history.replaceState(null, "", "#gra"); }
+    if(isTester()){ if(h === "stil" || h === "maysternya"){ h = "gra"; history.replaceState(null, "", "#gra"); } else if(h !== "gra") testPull(); }
     const [pid, st] = h.split("/"), p = META.find(x => x.id === pid), m = P.members.find(x => "hero-" + x.id === h);
     const hs = hero;
     if(!(m && m === hs)) $("#roll").classList.remove("on");
@@ -5246,7 +5247,7 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
     const cur = {"#home":"","#pathview":"","#mapview":"mapa","#partyview":"zagin","#charview":"zagin","#kbview":"dovidnyk","#forgeview":"dovidnyk","#deskview":"stil","#tableview":"gra"}[view];
     const link = (h, i, l) => `<a href="#${h}" ${cur === h ? 'aria-current="page"' : ""}>${ic(i)}<span>${l}</span></a>`;
     const mapTab = dm ? `<a href="#mapa" ${cur === "mapa" ? 'aria-current="page"' : ""}>${ic("mp")}<span>Карта</span></a>` : `<button type="button" class="locked" data-maplock aria-label="Карта: під замком, в розробці">${ic("lock")}<span>Карта<small>в розробці</small></span></button>`;
-    const main = isTester() ? link("gra","g-tab","Полігон") : (dm ? link("stil","d20","Стіл майстра") : "") + (canTable() || (user && !preview) ? link("gra","g-tab","Гра") : "") + link("","scroll","Історія") + mapTab + link("zagin","gr","Загін") + link("dovidnyk","bk","Довідник");
+    const main = isTester() ? link("gra","g-tab","Полігон") + link("","scroll","Історія") + link("zagin","gr","Загін") + link("dovidnyk","bk","Довідник") : (dm ? link("stil","d20","Стіл майстра") : "") + (canTable() || (user && !preview) ? link("gra","g-tab","Гра") : "") + link("","scroll","Історія") + mapTab + link("zagin","gr","Загін") + link("dovidnyk","bk","Довідник");
     $("#tnav").innerHTML = main;
     $("#mine").innerHTML = dm ? `<button type="button" data-dm="preview"><span class="lg">Подивитися </span>як гравець</button>` : player ? `<a href="#hero-${mine || P.members[0].id}">Мій герой: <b>${esc(shortName(eff(heroOf(mine) || P.members[0])))}</b></a><button type="button" data-dm="logout" title="Ви увійшли як ${esc(player.name)}">Вийти</button>` : user ? "" : `<button type="button" data-login class="kbtn">Увійти<span class="lgk"> за ключем</span></button>`;
     $("#bnav").innerHTML = view === "#charview"
@@ -5254,7 +5255,7 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
       : dm ? main.replace("Стіл майстра", "Стіл") : main + (mine ? `<a href="#hero-${mine}">${ic("sw")}<span>${esc(shortName(eff(heroOf(mine))))}</span></a>` : "");
     $("#pvbar").classList.toggle("hidden", !(user && preview));
     $("#dmBtn").classList.toggle("hidden", !!(user || player)); document.body.classList.toggle("ro", !!hero && !canEdit(hero)); document.body.classList.toggle("nr", !canRoll());
-    document.body.classList.toggle("dm", isDM());
+    document.body.classList.toggle("dm", isDM()); document.body.classList.toggle("ts", isTester());
   }
 
   /* ---------- історія (головна) ---------- */
@@ -7064,7 +7065,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     let shown = false;
     keyOff = store.watchKey(u.uid, async d => {
       if(!d){ player = null; toast("Цей ключ більше не діє. Попросіть у майстра новий."); await store.logout(); return; }
-      player = {uid: u.uid, name: d.name, heroes: d.heroes || []}; P.members = isTester() ? [TESTER] : CREW; if(!shown){ shown = true; toast(`Вітаємо, ${d.name}!`); if(!isTester() && !location.hash && myHero()) location.hash = "hero-" + myHero(); }
+      player = {uid: u.uid, name: d.name, heroes: d.heroes || []}; P.members = isTester() ? [TESTER] : CREW; if(!shown){ shown = true; if(isTester() && !location.hash) location.hash = "gra"; toast(`Вітаємо, ${d.name}!`); if(!isTester() && !location.hash && myHero()) location.hash = "hero-" + myHero(); }
       if(!first){ if(isTester()) route(false); else rerender(); } if(!isTester()) weekly();
     });
   }
@@ -7732,7 +7733,7 @@ function atkMode(A, T, melee) {
     leaveTable(); document.body.classList.add("on-table");
     const dm = mode === "dm", tb = ([k, l]) => `<button type="button" data-gtool="${k}" aria-pressed="${k === "move"}" title="${l}">${ti(k)}<span>${l}</span></button>`;
     root.innerHTML = `<div class="gtb ${dm ? "dm" : ""}"><canvas id="gtC" aria-label="Карта. Стрілки рухають вибрану фігурку, R повертає її" tabindex="0"></canvas><canvas id="gtF" aria-hidden="true"></canvas>
-      <div class="gt-top"><span id="gtS"></span><span id="gtTr" class="gt-tr hidden"></span><div id="gtQ1" class="gt-ini hidden"></div><span id="gtW"></span></div>
+      <div class="gt-top"><span id="gtS"></span><span id="gtPol" class="gt-tr hidden"></span><div id="gtQ1" class="gt-ini hidden"></div><span id="gtW"></span></div>
       <div class="gt-tools" role="toolbar" aria-label="Інструменти">${TOOLS.filter(t => dm || !t[2]).map(tb).join("")}</div>
       <div class="gt-side" role="toolbar" aria-label="Записи й музика">${dm ? `<button type="button" id="gtPause" data-gpause title="Пауза">${ti("pause")}<span>Пауза</span></button>` : ""}${SIDE.filter(q => (dm || !q[2]) && !(isTester() && q[0] === "music")).map(([k, l]) => `<button type="button" data-gside="${k}" aria-pressed="false" title="${l}">${ti(k)}<span>${l}</span><i class="hidden"></i></button>`).join("")}</div>
       <div class="gt-zoom"><button type="button" data-gz="names" aria-pressed="${lsG("names", "") === "1"}" aria-label="Показувати імена" title="Показувати імена">${ti("names", 21)}</button>${dm ? `<button type="button" data-gz="eye" aria-pressed="false" aria-label="Туман очима гравців" title="Туман очима гравців">${ti("eye", 21)}</button>` : ""}<button type="button" data-gz="me" aria-label="До героїв" title="До героїв">${ti("me", 21)}</button><button type="button" data-gz="fit" aria-label="Уся карта" title="Уся карта">${ti("fit", 21)}</button><button type="button" data-gz="in" aria-label="Ближче">${ti("plus", 21)}</button><button type="button" data-gz="out" aria-label="Далі">${ti("minus", 21)}</button></div>
@@ -7781,7 +7782,11 @@ function atkMode(A, T, melee) {
     const f = ON[d.t]; if(f) f(d); G.dirty = true;
   }
   let thD = null;   // правки листа, зроблені поза столом
-  testPush = d => { const {portrait, ppos, ...o} = d; if(!send({t: "th", d: o})) thD = o; };
+  let tN = null, tT = 0, tAt = 0;
+  const testNet = async (body) => { const url = tableUrl; if(!url) throw 0; if(!tN || tN.url !== url || Date.now() > tN.till){ const r = await fetch(url + "/login", {method: "POST", body: JSON.stringify({token: await store.token()})}); if(!r.ok) throw 0; tN = {url, s: (await r.json()).s, till: Date.now() + 36e5}; } const r = await fetch(url + "/th", {method: body === undefined ? "GET" : "POST", headers: {authorization: "Bearer " + tN.s}, ...(body === undefined ? {} : {body})}); if(!r.ok){ tN = null; throw 0; } return r.json(); };
+  const flush = () => { clearTimeout(tT); tT = setTimeout(async () => { const o = thD; if(!o) return; try{ await testNet(JSON.stringify(o)); if(thD === o) thD = null; }catch(e){ toast("Зміни тестового героя ще не збережено, пробую знову."); tT = setTimeout(flush, 5000); } }, 350); };
+  testPush = d => { const {portrait, ppos, ...o} = d; if(!send({t: "th", d: o})){ thD = o; flush(); } };
+  testPull = async () => { if(thD || Date.now() - tAt < 4000) return; tAt = Date.now(); try{ const {d} = await testNet(); if(thD || !isTester()) return; if(JSON.stringify(d || null) === JSON.stringify(party.tester || null)) return; if(d) party.tester = d; else delete party.tester; soft(); }catch(e){} };
   const ON = {
     nopol(){ gmsg("Полігон ще не готовий. Зачекайте, поки майстер його поставить."); }, th(d){ if(d.d) party.tester = d.d; else delete party.tester; refreshHeroes(); },
     hello(d){
@@ -8215,7 +8220,7 @@ function atkMode(A, T, melee) {
   const GR = [["atk","Атаки"],["mag","Магія"],["bag","Речі"],["do","Дії"]];
   // полігон: режим без витрат
   const gratis = () => !!(G.scene && G.scene.tr && !G.tf), SNAP = ["hpNow","thp","ds","hdu","insp","res","exh","worn","gold","items","slots","conds","conc"];
-  function trBar(){ const e = $("#gtTr"); if(!e) return; const on = !!(G.scene && G.scene.tr) && G.mode !== "p"; e.classList.toggle("hidden", !on); e.innerHTML = on ? `<button type="button" data-gtf aria-pressed="${!G.tf}" title="Комірки, стріли, зілля й здібності ${G.tf ? "витрачаються" : "не витрачаються"}">${G.tf ? "З витратами" : "Без витрат"}</button><button type="button" data-gtrs title="Оживити всіх, повернути речі й фігурки на місця">${G.arm === "trs" ? "Точно спочатку?" : "Оживити всіх"}</button>` : ""; }
+  function trBar(){ const e = $("#gtPol"); if(!e) return; const on = !!(G.scene && G.scene.tr) && G.mode !== "p"; e.classList.toggle("hidden", !on); e.innerHTML = on ? `<button type="button" data-gtf aria-pressed="${!G.tf}" title="Комірки, стріли, зілля й здібності ${G.tf ? "витрачаються" : "не витрачаються"}">${G.tf ? "З витратами" : "Без витрат"}</button><button type="button" data-gtrs title="Оживити всіх, повернути речі й фігурки на місця">${G.arm === "trs" ? "Точно спочатку?" : "Оживити всіх"}</button>` : ""; }
   function actBar(){
     const e = $("#gtB"); if(!e) return; const t = G.toks.get(G.sel); if(!t || !isMine(t) || t.k === "c" || G.mode === "p"){ e.classList.add("hidden"); if(G.aim) aimOff(); return; }
     let A; try{ A = actsOf(t); }catch(x){ A = []; console.warn(x); } G.acts = A; const gs = GR.filter(([k]) => k === "do" || A.some(a => a.g === k)); if(!gs.some(([k]) => k === G.ag)) G.ag = gs[0][0];
@@ -8504,8 +8509,8 @@ function atkMode(A, T, melee) {
     trayIn(); const t0 = performance.now(), N = rec.length, sp = calm ? 8 : 1.12; let hi = 0; cancelAnimationFrame(X.raf);
     return new Promise(done => { let end = false; const fin = () => { if(!end){ end = true; done(); } }; setTimeout(fin, N * 10 / sp + 900); const step = () => { const n = (performance.now() - t0) / 10 * sp, i = Math.min(N - 1, Math.floor(n)); while(hi < hits.length && hits[hi][0] <= i) click(hits[hi++][1]); rec[i].forEach((p, j) => { const o = X.dice[j]; if(!o) return; o.position.set(p[0], p[1], p[2]); o.quaternion.set(p[3], p[4], p[5], p[6]); if(i > N - 22) o.quaternion.slerp(fix[j], Math.min(1, (i - N + 22) / 20)); if(i === N - 1 && o.userData.drop && !o.userData.dim){ o.userData.dim = 1; o.material = o.material.clone(); o.material.transparent = true; o.material.opacity = .35; } }); trayDraw(); if(i < N - 1) X.raf = requestAnimationFrame(step); else { X.raf = 0; fin(); } }; step(); });
   }
-  function trayDraw(){ const X = DX, h = $("#gtTr"); if(!X || !h) return; const w = h.clientWidth, H = h.clientHeight; if(!w) return; if(X.w !== w || X.h !== H){ X.w = w; X.h = H; X.r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); X.r.setSize(w, H, false); X.cam.aspect = w / H; const need = Math.max(TH + 1.6, (TW + 1.6) * H / w); X.cam.position.set(0, need / 2 / Math.tan(17 * Math.PI / 180), need * .14); X.cam.lookAt(0, 0, .1); X.cam.updateProjectionMatrix(); } X.r.render(X.sc, X.cam); }
-  function trayIn(){ const X = diceInit(), h = $("#gtTr"); if(X && h && X.cv.parentNode !== h) h.prepend(X.cv); X && (X.w = 0); trayDraw(); }
+  function trayDraw(){ const X = DX, h = $("#gtD .tray"); if(!X || !h) return; const w = Math.min(1200, h.clientWidth), H = Math.min(1200, h.clientHeight); if(!w || !H) return; if(X.w !== w || X.h !== H){ X.w = w; X.h = H; X.r.setPixelRatio(Math.min(2, devicePixelRatio || 1)); X.r.setSize(w, H, false); X.cam.aspect = w / H; const need = Math.max(TH + 1.6, (TW + 1.6) * H / w); X.cam.position.set(0, need / 2 / Math.tan(17 * Math.PI / 180), need * .14); X.cam.lookAt(0, 0, .1); X.cam.updateProjectionMatrix(); } X.r.render(X.sc, X.cam); }
+  function trayIn(){ const X = diceInit(), h = $("#gtD .tray"); if(X && h && X.cv.parentNode !== h) h.prepend(X.cv); X && (X.w = 0); trayDraw(); }
 
   /* кидок, який прийшов від сервера */
   const rtext = m => { const R = m.R, l = R.d.filter(x => !x[2]).map(x => x[1]); return `${l.join(" + ")}${R.b ? ` ${R.b > 0 ? "+" : "−"} ${Math.abs(R.b)}` : ""}${l.length > 1 || R.b ? " = " + R.tot : ""}`; };
@@ -8526,7 +8531,7 @@ function atkMode(A, T, melee) {
         ${G.dm ? `<select id="gtWho" aria-label="За кого кидок"><option value="">${foe ? esc(nameOf(foe)) : "Майстер"}</option>${P.members.map(h => `<option value="${h.id}" ${h.id === hid ? "selected" : ""}>${esc(shortName(eff(h)))}</option>`).join("")}</select>` : b ? `<h2>${esc(shortName(m))}</h2>` : ""}
         <div class="sg">${[[-1,"Перешкода"],[0,"Звичайно"],[1,"Перевага"]].map(([v, l]) => `<button type="button" data-gadv="${v}" aria-pressed="${(G.adv || 0) === v}">${l}</button>`).join("")}</div>
         ${m ? `<div class="sg">${[["abl","Характеристики"],["skl","Навички"],["sav","Рятунки"],["ini","Ініціатива"]].map(([k, l]) => `<button type="button" data-gds="${k}" aria-pressed="${dsel === k}">${l}</button>`).join("")}</div>` : ""}<ul>${list.map(([l, v]) => `<li><button type="button" data-gchk="${esc(l)}" data-v="${v}" ${off ? "disabled" : ""}><span>${esc(l)}</span><b>${signed(v)}</b></button></li>`).join("")}</ul>${G.dm && !list.length ? `<p class="mut">Оберіть героя у списку або натисніть на фігурку, щоб кинути перевірку за неї.</p>` : ""}${m ? `<p class="mut">Атаки, магія й шкода кидаються з панелі дій унизу: натисніть на свого героя.${toNum(m.ac) ? ` КБ героя ${toNum(m.ac)}.` : ""}</p>` : ""}`}</div><button type="button" class="x" data-gclose aria-label="Закрити">×</button>`;
-    if(diceInit()) trayIn(); else $("#gtTr").classList.add("flat");
+    if(diceInit()) trayIn(); else $("#gtD .tray").classList.add("flat");
   }
   function rollReq(d, b, ti, isC){ const t = G.toks.get(G.sel), h = heroOf(G.dh), tk = h ? [...G.toks.values()].find(x => x.k === "h" && x.ref === h.id) : t && isMine(t) ? t : null; let adv = G.adv || 0; if(isC && h){ const c = ((party[h.id] || {}).conds || []).includes("poisoned") || ((party[h.id] || {}).conds || []).includes("frightened"); if(c && !/Рятунок/.test(ti)) adv = adv > 0 ? 0 : -1; b -= 2 * exhOf(h); } if(!send({t: "roll", d, b, ti, adv: isC || (d.length === 1 && d[0][0] === 20 && d[0][1] === 1) ? adv : 0, id: tk && (h || G.dm) ? tk.id : "", sk: mySkin(), hid: G.hidR ? 1 : 0})) toast("Немає зв'язку зі столом."); G.adv = 0; }
 
