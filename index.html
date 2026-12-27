@@ -1000,6 +1000,8 @@ input,select,textarea,button,output{font-variant-numeric:lining-nums!important}
 @media(min-width:901px){.gt-bar .ab{width:116px}}
 .ts a[href="#maysternya"],.ts [data-fgnew],.ts [data-photo]{display:none!important}
 
+.gt-wnd{position:absolute;left:50%;transform:translateX(-50%);top:118px;z-index:9;background:#160d0af9;border:1px solid #a87a3c;color:var(--ink);box-shadow:0 10px 30px #000b;padding:10px 44px 10px 14px;display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;width:max-content;max-width:min(640px,calc(100% - 24px));box-sizing:border-box}.gt-wnd.hidden{display:none}.gt-wnd>b{font:22px var(--title);color:var(--lt);margin-right:6px}.gt-wnd p{margin:0}.gt-wnd .b{min-height:44px}.gt-wnd small{display:block;font-size:14px;color:var(--ink-2)}.gtb .gt-wnd .x{position:absolute;right:4px;top:4px;width:36px;height:36px}
+
 </style>
 </head>
 <body>
@@ -7627,7 +7629,9 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
 // Спільні правила для сервера й сторінки: стіни, зір, шлях, області заклинань, кубики, типи шкоди.
 const DAY = 24, FT = 5;
 const stopsSight = w => w.k === "w" || (w.k === "d" && !w.o);
-const stopsMove = w => w.k !== "d" || !w.o;
+// двері й вікна пускають, коли відчинені (o: 1 відчинено, 2 вікно вибито)
+const stopsMove = w => (w.k !== "d" && w.k !== "n") || !w.o;
+const climbs = w => w.k === "n" && !!w.o; // крізь вікно лізуть: ще 5 фт руху
 // чи перетинає відрізок a-b стіну c-d (кінці стіни трохи подовжені, щоб у кутах не було щілин)
 function crosses(ax, ay, bx, by, w) {
   const [x1, y1, x2, y2] = w.a, rx = bx - ax, ry = by - ay, sx = x2 - x1, sy = y2 - y1, d = rx * sy - ry * sx;
@@ -7664,19 +7668,19 @@ const cellIn = (P, x, y, r, cx, cy) => OFF.some(([a, b]) => inPoly(P, x, y, r, c
 function findPath(walls, s, x0, y0, x1, y1, max = 60, on = null) {
   const h = s / 2, half = s < 1 ? .5 : 1; x1 = Math.round(x1 / half) * half; y1 = Math.round(y1 / half) * half; let sx = Math.round(x0), sy = Math.round(y0);
   const gx = Math.round(x1), gy = Math.round(y1), key = (x, y) => x * 65536 + y, cost = Math.max(Math.abs(gx - sx), Math.abs(gy - sy)); if (cost > max) return null;
-  const ws = nearW(walls, (sx + gx) / 2, (sy + gy) / 2, max + 4), G = new Map([[key(sx, sy), 0]]), from = new Map(), Q = [[]], put = (f, v) => { (Q[f] ||= []).push(v); };
+  const ws = nearW(walls, (sx + gx) / 2, (sy + gy) / 2, max + 4), soft = walls.soft || [], G = new Map([[key(sx, sy), 0]]), from = new Map(), Q = [[]], put = (f, v) => { (Q[f] ||= []).push(v); };
   put(cost, [sx, sy]); let n = 0;
   for (let f = 0; f < Q.length && f <= max; f++) while (Q[f] && Q[f].length) {
     const [x, y] = Q[f].pop(), g = G.get(key(x, y)); if (g + Math.max(Math.abs(gx - x), Math.abs(gy - y)) < f) continue; if (++n > 9000) return null;
-    if (x === gx && y === gy) { const o = [[x, y]]; let k = key(x, y); while (from.has(k)) { const p = from.get(k); o.push(p); k = key(p[0], p[1]); } o.reverse(); o[0] = [x0, y0]; if (o.length > 1) o[o.length - 1] = [x1, y1]; return o; }
+    if (x === gx && y === gy) { const o = [[x, y]]; let k = key(x, y); while (from.has(k)) { const p = from.get(k); o.push(p); k = key(p[0], p[1]); } o.reverse(); o[0] = [x0, y0]; if (o.length > 1) o[o.length - 1] = [x1, y1]; o.c = g; return o; }
     for (const [dx, dy] of [[1, 1], [1, -1], [-1, 1], [-1, -1], [1, 0], [-1, 0], [0, 1], [0, -1]]) {
-      const nx = x + dx, ny = y + dy, k = key(nx, ny), c = g + 1; if (G.has(k) && G.get(k) <= c) continue; if (on && !on(nx, ny)) continue; if (!clear(ws, x + h, y + h, nx + h, ny + h)) continue;
+      const nx = x + dx, ny = y + dy, k = key(nx, ny), c = g + 1 + (soft.length && !clear(soft, x + h, y + h, nx + h, ny + h) ? 1 : 0); if (G.has(k) && G.get(k) <= c) continue; if (on && !on(nx, ny)) continue; if (!clear(ws, x + h, y + h, nx + h, ny + h)) continue;
       G.set(k, c); from.set(k, [x, y]); put(c + Math.max(Math.abs(gx - nx), Math.abs(gy - ny)), [nx, ny]);
     }
   }
   return null;
 }
-const steps = p => p ? p.length - 1 : 0;
+const steps = p => p ? p.c ?? p.length - 1 : 0;
 // відстань у клітинках між краями двох фігурок: 1 = поруч
 const gap = (a, b) => { const f = (p, s, q, z) => Math.max(0, Math.ceil(q - (p + Math.max(1, s)) + 1 - 1e-6), Math.ceil(p - (q + Math.max(1, z)) + 1 - 1e-6)); return Math.max(f(a.x, a.s || 1, b.x, b.s || 1), f(a.y, a.s || 1, b.y, b.s || 1)); };
 const mid = t => [t.x + (t.s || 1) / 2, t.y + (t.s || 1) / 2];
@@ -7745,7 +7749,7 @@ function atkMode(A, T, melee) {
       <div class="gt-zoom"><button type="button" data-gz="names" aria-pressed="${lsG("names", "") === "1"}" aria-label="Показувати імена" title="Показувати імена">${ti("names", 21)}</button>${dm ? `<button type="button" data-gz="eye" aria-pressed="false" aria-label="Туман очима гравців" title="Туман очима гравців">${ti("eye", 21)}</button>` : ""}<button type="button" data-gz="me" aria-label="До героїв" title="До героїв">${ti("me", 21)}</button><button type="button" data-gz="fit" aria-label="Уся карта" title="Уся карта">${ti("fit", 21)}</button><button type="button" data-gz="in" aria-label="Ближче">${ti("plus", 21)}</button><button type="button" data-gz="out" aria-label="Далі">${ti("minus", 21)}</button></div>
       <section class="gt-panel hidden" id="gtP" aria-label="Панель"></section><section class="gt-sel hidden" id="gtT" aria-label="Фігурка"></section><section class="gt-right hidden" id="gtR" aria-label="Записи"></section>
       <section class="gt-pend hidden" id="gtH" aria-label="Чекає на майстра"></section><div class="gt-bar hidden" id="gtB"></div><p class="gt-aim hidden" id="gtA" role="status"></p>
-      <section class="gt-rest hidden" id="gtRest" aria-label="Відпочинок"></section><div class="gt-re hidden" id="gtRe" role="status"></div><div id="gtD" class="gt-dice hidden"></div><div id="gtN1" class="gt-feed" aria-live="polite"></div><div id="gtYT" class="gt-yt hidden"><div></div></div>
+      <section class="gt-rest hidden" id="gtRest" aria-label="Відпочинок"></section><div class="gt-re hidden" id="gtRe" role="status"></div><div class="gt-wnd hidden" id="gtWnd" role="group" aria-label="Вікно"></div><div id="gtD" class="gt-dice hidden"></div><div id="gtN1" class="gt-feed" aria-live="polite"></div><div id="gtYT" class="gt-yt hidden"><div></div></div>
       <p class="gt-hold hidden" id="gtZ"><b>Гру зупинено</b><span>Майстер продовжить, коли всі зберуться.</span></p><p class="gt-msg" id="gtM" role="status">З'єднуюся зі столом…</p></div>`;
     const c = $("#gtC"), f = $("#gtF");
     G = {mode, dm, url: tableUrl, c, x: c.getContext("2d"), f, fx: f.getContext("2d"), cam: null, maps: new Map(), toks: new Map(), obs: new Map(), tiles: new Map(), imgs: new Map(), busy: 0, queue: [], tool: "move", panel: "", side: "", sel: "", ptr: new Map(), pings: [], anim: [], num: [], fogv: 1, brush: 5, foeQ: "", go: true, dirty: true, w: 0, h: 0, d: 1, off0: 0, may: {}, hs: {}, msgs: [], docs: new Map(), notes: new Map(), people: [], songs: [], mus: {}, pend: [], ink: new Map(), pc: 0, wk: "w", names: lsG("names", "") === "1", asP: false, nk: 0, new: {chat: 0, docs: 0, book: 0}, wx: {}, max: matchMedia("(max-width:900px)").matches ? 150 : 420, seq: Promise.resolve()};
@@ -7782,7 +7786,7 @@ function atkMode(A, T, melee) {
   function putTok(o, at){ const t = G.toks.get(o.id); if(t){ TK.forEach(k => { if(!(k in o)) delete t[k]; }); Object.assign(t, o); return t; } const n = Object.assign(o, {vx: o.x, vy: o.y, vr: o.r || 0, born: at === 0 ? 0 : performance.now()}); G.toks.set(o.id, n); return n; }
   function setToks(l, first){ const n = new Set(l.map(t => t.id)); l.forEach(t => putTok(t, first ? 0 : 1)); G.toks.forEach((t, id) => { if(!n.has(id)) dropTok(id); }); }
   function dropTok(id){ G.toks.delete(id); if(G.sel === id){ G.sel = ""; selBox(); } if(G.drag && G.drag.id === id) G.drag = null; }
-  const wallsOf = mv => (G.wl ||= {})[mv ? "m" : "s"] ||= [...G.obs.values()].filter(o => o.k === "w").map(o => ({a: o.a, k: o.w, o: o.o, id: o.id})).filter(mv ? stopsMove : stopsSight);
+  const wallsOf = mv => { const W = G.wl ||= {}, k = mv ? "m" : "s"; if(!W[k]){ const l = [...G.obs.values()].filter(o => o.k === "w").map(o => ({a: o.a, k: o.w, o: o.o, id: o.id})); W[k] = l.filter(mv ? stopsMove : stopsSight); if(mv) W[k].soft = l.filter(climbs); } return W[k]; };
   const obCh = o => { if(o.k === "w" || o.k === "l" || o.k === "z") { G.wl = null; G.pv = null; G.lp = null; } G.dirty = true; };
   function onMsg(d){
     const f = ON[d.t]; if(f) f(d); G.dirty = true;
@@ -7798,7 +7802,7 @@ function atkMode(A, T, melee) {
     hello(d){
       if(!d.obs){ gmsg(G.dm ? "Сервер стола старий. Завантажте нові файли в репозиторій fandelver-stil, і за хвилину стіл запрацює." : "Майстер саме оновлює стіл. Зачекайте трохи."); G.old = true; return; }
       G.old = false; G.off0 = d.now - Date.now(); const chg = !G.scene || G.scene.id !== d.scene.id, had = G.maps.size; G.scene = d.scene; G.active = d.active; G.scenes = d.scenes; G.size = d.size; G.me = d.me; G.may = d.me.may; G.hs = d.hs; G.pause = d.pause; G.rest = d.rest || []; if(d.th !== undefined){ if(thD){ party.tester = thD; send({t: "th", d: thD}); thD = null; } else if(d.th) party.tester = d.th; else delete party.tester; } G.tf = d.tf; if(d.need && G.dm) snapUp(); G.lib0 = d.lib; if(d.info) G.info = d.info;
-      G.maps = new Map(d.maps.map(m => { m.fog = bin(m.fog); fogBuild(m); return [m.id, m]; })); if(chg){ G.toks.clear(); G.drag = null; G.obsel = ""; G.nk = d.scene.night ? 1 : 0; G.anim = []; G.ink.clear(); }
+      G.maps = new Map(d.maps.map(m => { m.fog = bin(m.fog); fogBuild(m); return [m.id, m]; })); if(chg){ G.wnd = null; wndBox(); G.toks.clear(); G.drag = null; G.obsel = ""; G.nk = d.scene.night ? 1 : 0; G.anim = []; G.ink.clear(); }
       G.obs = new Map(d.obs.map(o => [o.id, o])); obCh({k: "w"}); setToks(d.toks, true); if(d.scene.tr) G.toks.forEach(t => { if(t.k !== "h" && fall(t) && !t.out) t.out = 1; }); if(G.sel && !G.toks.has(G.sel)) G.sel = ""; G.fight = d.fight; G.songs = d.songs; G.pend = d.pend || []; setWx(d.scene, chg);
       if(chg || (!had && G.maps.size) || !G.cam) home();
       $("#gtS").innerHTML = G.dm ? `${esc(d.scene.name)}${d.scene.id === d.active ? "" : ` <em>бачите лише ви</em>`}` : esc(d.scene.name);
@@ -7817,7 +7821,7 @@ function atkMode(A, T, melee) {
     },
     view(d){ if(d.f && d.f.length) fogAdd(d.f); if(d.ob && d.ob.length){ d.ob.forEach(o => G.obs.set(o.id, o)); obCh({k: "w"}); } if(d.toks){ setToks(d.toks); fightBar(); } },
     fogs(d){ const m = G.maps.get(d.id); if(m){ const was = G.dark; m.fog = bin(d.fog); fogBuild(m); blind(); if(was && !G.dark) home(); } if(d.ob && d.ob.length){ d.ob.forEach(o => G.obs.set(o.id, o)); obCh({k: "w"}); } if(d.toks) setToks(d.toks); },
-    ob(d){ G.obs.set(d.o.id, d.o); if(d.o.k === "s") G.ink.delete(d.o.id); obCh(d.o); if(G.panel === "light" || G.panel === "wall") panel(); if(d.o.k === "e") sideCh(); },
+    ob(d){ if(d.o.w === "n" && d.o.o === 2 && G.rq > 0 && !d.now){ later(() => ON.ob({...d, now: 1})); return; } G.obs.set(d.o.id, d.o); if(G.wnd && G.wnd.id === d.o.id) wndBox(); if(d.o.k === "s") G.ink.delete(d.o.id); obCh(d.o); if(G.panel === "light" || G.panel === "wall") panel(); if(d.o.k === "e") sideCh(); },
     obd(d){ const o = G.obs.get(d.id); G.obs.delete(d.id); if(o) obCh(o); if(o && o.k === "e") sideCh(); if(G.obsel === d.id){ G.obsel = ""; panel(); } },
     made(d){ if(d.r === G.undoR) G.undo = (G.undo || []).concat([d.l]); },
     ink(d){ const o = G.ink.get(d.id) || {c: d.c, p: []}; o.p.push(...d.p); o.t = performance.now(); G.ink.set(d.id, o); },
@@ -7981,13 +7985,34 @@ function atkMode(A, T, melee) {
     const q = G.x; q.save(); q.lineCap = q.lineJoin = "round"; const one = (p, c) => { q.lineWidth = Math.max(1.5, .085 * G.cam.z); q.strokeStyle = INK[c] || INK[0]; q.beginPath(); q.moveTo(sx(p[0]), sy(p[1])); for(let i = 2; i < p.length - 2; i += 2) q.quadraticCurveTo(sx(p[i]), sy(p[i + 1]), sx((p[i] + p[i + 2]) / 2), sy((p[i + 1] + p[i + 3]) / 2)); q.lineTo(sx(p[p.length - 2]), sy(p[p.length - 1])); q.shadowColor = "rgba(0,0,0,.5)"; q.shadowBlur = 2; q.stroke(); };
     G.obs.forEach(o => { if(o.k === "s") one(o.p, o.c); }); G.ink.forEach((o, id) => { if(performance.now() - o.t > 30000) G.ink.delete(id); else one(o.p, o.c); }); q.restore();
   }
-  // стіни й приміщення бачить лише майстер; гравцям видно двері
+  // вікно: зачинене видно на самій карті, тож лише підсвічуємо його поруч зі своїм героєм; відчинене й вибите малюємо
+  const nearWin = o => [...G.toks.values()].find(t => (t.id === G.sel || !G.dm) && isMine(t) && t.k !== "c" && !fall(t) && distSeg(t.x + t.s / 2, t.y + t.s / 2, o.a) < .85 + t.s / 2);
+  function drawWin(o, X0, Y0, X1, Y1, z){
+    const q = G.x, l = Math.hypot(X1 - X0, Y1 - Y0) || 1, ux = (X1 - X0) / l, uy = (Y1 - Y0) / l, ln = (c, w, a, b, e, f) => { q.strokeStyle = c; q.lineWidth = Math.max(1, w); q.beginPath(); q.moveTo(a, b); q.lineTo(e, f); q.stroke(); }; q.lineCap = "butt";
+    if(o.o){ ln("#140d0a", .2 * z, X0, Y0, X1, Y1); ln("#33251b", .12 * z, X0, Y0, X1, Y1); }
+    if(o.o === 1) for(const [px, py, d] of [[X0, Y0, 1], [X1, Y1, -1]]){ const an = 1.2 * d, h = l / 2, ex = px + d * (ux * Math.cos(an) - uy * Math.sin(an)) * h, ey = py + d * (ux * Math.sin(an) + uy * Math.cos(an)) * h; ln("#2a1a10", .13 * z, px, py, ex, ey); ln("#a9dcec", .06 * z, px, py, ex, ey); }
+    if(o.o === 2){ const n = Math.max(6, Math.round(l / z * 7)); q.fillStyle = "#c4eaf4"; q.strokeStyle = "#0c1216"; q.lineWidth = 1; for(let i = 0; i < n; i++){ const k = (i + .5) / n, v = Math.sin(i * 12.99 + o.a[0] * 7) * .5 + .5, s = i % 2 ? 1 : -1, x = X0 + ux * l * k, y = Y0 + uy * l * k, w = .07 * z, h = (.08 + .14 * v) * z * s; q.beginPath(); q.moveTo(x - ux * w - uy * .05 * z * s, y - uy * w + ux * .05 * z * s); q.lineTo(x + ux * w - uy * .05 * z * s, y + uy * w + ux * .05 * z * s); q.lineTo(x - uy * h * 1.5, y + ux * h * 1.5); q.closePath(); q.fill(); q.stroke(); } }
+    if(o.lk){ const n = Math.max(3, Math.round(l / z * 5)); for(let i = 0; i < n; i++){ const k = (i + .5) / n, x = X0 + ux * l * k, y = Y0 + uy * l * k; ln("#0c0a09", .07 * z, x - uy * .13 * z, y + ux * .13 * z, x + uy * .13 * z, y - ux * .13 * z); ln("#8d959c", .035 * z, x - uy * .11 * z, y + ux * .11 * z, x + uy * .11 * z, y - ux * .11 * z); } }
+    if(G.wnd && G.wnd.id === o.id || (G.tool === "move" && !o.lk && !G.aim && G.mode !== "p" && nearWin(o))){ q.save(); q.globalAlpha = G.wnd && G.wnd.id === o.id ? 1 : .65; q.setLineDash([6, 5]); ln("#f0c46a", 2.5, X0, Y0, X1, Y1); q.restore(); }
+    q.lineCap = "round";
+  }
+  // що можна зробити з вікном
+  function wndBox(o){
+    const e = $("#gtWnd"); if(!e || !G) return; if(o) G.wnd = {id: o.id}; const w = G.wnd && G.obs.get(G.wnd.id); G.dirty = true; if(!w || w.w !== "n"){ G.wnd = null; e.classList.add("hidden"); e.innerHTML = ""; return; }
+    const t = nearWin(w), f = t && G.fight && G.fight.l.some(q => q.id === t.id), b = (k, l, s) => `<button type="button" class="b" data-gwin="${k}">${l}${s ? `<small>${s}</small>` : ""}</button>`; let h = "";
+    if(G.dm) h = (w.lk ? "" : w.o ? b("shut", w.o === 2 ? "Полагодити" : "Зачинити") : b("open", "Відчинити")) + (w.lk || w.o === 2 ? "" : b("break", "Вибити")) + b("bars", w.lk ? "Зняти ґрати" : "Поставити ґрати");
+    else if(w.lk) h = `<p>На вікні ґрати: не пролізти й не вибити.</p>`; else if(!t) h = `<p>Підійдіть до вікна впритул.</p>`;
+    else h = b("climb", w.o ? "Пролізти" : "Відчинити й пролізти", "ще 5 фт руху") + (w.o === 2 ? "" : b("break", "Вибити", f ? "дія, Сила проти 10" : "Сила проти 10") + (w.o ? b("shut", "Зачинити") : b("open", "Лише відчинити")));
+    e.innerHTML = `<b>${w.lk ? "Вікно з ґратами" : w.o === 2 ? "Вибите вікно" : w.o ? "Відчинене вікно" : "Вікно"}</b>${h}<button type="button" class="x" data-gwin="" aria-label="Закрити">×</button>`; e.classList.remove("hidden");
+  }
+  // стіни й приміщення бачить лише майстер; гравцям видно двері та вікна
   function drawWalls(){
     const q = G.x, ed = G.dm && !G.asP && (G.tool === "wall" || G.tool === "light"), z = G.cam.z; q.save(); q.lineCap = "round";
     if(ed) G.obs.forEach(o => { if(o.k !== "z") return; q.fillStyle = o.d ? "rgba(90,60,160,.18)" : "rgba(80,140,190,.16)"; q.strokeStyle = o.d ? "#a48be0" : "#7fb4d8"; q.lineWidth = G.obsel === o.id ? 4 : 1.5; q.setLineDash([7, 5]); q.fillRect(sx(o.x), sy(o.y), o.w * z, o.h * z); q.strokeRect(sx(o.x), sy(o.y), o.w * z, o.h * z); q.setLineDash([]); });
     G.obs.forEach(o => {
-      if(o.k !== "w" || (!ed && o.w !== "d")) return; const [a, b, c, d] = o.a, X0 = sx(a), Y0 = sy(b), X1 = sx(c), Y1 = sy(d); if(Math.max(X0, X1) < -20 || Math.min(X0, X1) > G.w + 20 || Math.max(Y0, Y1) < -20 || Math.min(Y0, Y1) > G.h + 20) return;
+      if(o.k !== "w" || (!ed && o.w !== "d" && o.w !== "n")) return; const [a, b, c, d] = o.a, X0 = sx(a), Y0 = sy(b), X1 = sx(c), Y1 = sy(d); if(Math.max(X0, X1) < -20 || Math.min(X0, X1) > G.w + 20 || Math.max(Y0, Y1) < -20 || Math.min(Y0, Y1) > G.h + 20) return;
       if(o.w === "d"){ const l = Math.hypot(X1 - X0, Y1 - Y0) || 1, ux = (X1 - X0) / l, uy = (Y1 - Y0) / l; let ex = X1, ey = Y1; if(o.o){ const an = 1.25; ex = X0 + (ux * Math.cos(an) - uy * Math.sin(an)) * l; ey = Y0 + (ux * Math.sin(an) + uy * Math.cos(an)) * l; } for(const [col, w] of [["#0a0605", .2], ["#6e4423", .13], ["#9c6a38", .05]]){ q.strokeStyle = col; q.lineWidth = Math.max(1.5, w * z); q.lineCap = "butt"; q.beginPath(); q.moveTo(X0, Y0); q.lineTo(ex, ey); q.stroke(); } if(o.lk && G.dm){ q.fillStyle = "#f0c46a"; q.beginPath(); q.arc((X0 + ex) / 2, (Y0 + ey) / 2, Math.max(3, z * .1), 0, 7); q.fill(); } q.lineCap = "round"; if(ed){ q.strokeStyle = G.obsel === o.id ? "#fff" : "#f0a04a"; q.lineWidth = 2; q.beginPath(); q.moveTo(X0, Y0); q.lineTo(X1, Y1); q.stroke(); } }
+      else if(!ed) drawWin(o, X0, Y0, X1, Y1, z);
       else for(const [col, w] of [["rgba(0,0,0,.7)", 6], [G.obsel === o.id ? "#fff" : o.w === "n" ? "#67c5e8" : "#e8573f", 3]]){ q.strokeStyle = col; q.lineWidth = w; q.beginPath(); q.moveTo(X0, Y0); q.lineTo(X1, Y1); q.stroke(); }
       if(ed){ q.fillStyle = "#fff3d6"; for(const [x, y] of [[X0, Y0], [X1, Y1]]){ q.beginPath(); q.arc(x, y, 3, 0, 7); q.fill(); } }
     });
@@ -8016,7 +8041,7 @@ function atkMode(A, T, melee) {
     G.maps.forEach(drawMap); drawZones(now); drawInk(); drawTorches(now); drawWalls();
     const l = [...G.toks.values()].sort((a, b) => fall(b) - fall(a) || (a.k === "c" ? -1 : 0) - (b.k === "c" ? -1 : 0) || b.s - a.s || (a.id === G.sel) - (b.id === G.sel)); l.forEach(t => drawTok(t, now));
     drawLight(now); l.forEach(tags);
-    if(G.drag){ const t = G.toks.get(G.drag.id), d = G.drag; if(t && d.moved){ q.save(); q.globalAlpha = .65; const keep = [t.vx, t.vy]; t.vx = d.x; t.vy = d.y; drawTok(t, now); [t.vx, t.vy] = keep; q.restore(); const h = t.s / 2, P = d.path; if(P && P.length > 1) line(P.map(([x, y]) => [x + h, y + h]), `${cells(P.length - 1)}, ${(P.length - 1) * FT} фт${d.left != null ? ` з ${d.left * FT}` : ""}`, d.left != null && P.length - 1 > d.left ? "#e8573f" : "#f0c46a"); else label(d.why || "Туди немає проходу", sx(d.x + h), sy(d.y) - 40, "#e8907c"); } }
+    if(G.drag){ const t = G.toks.get(G.drag.id), d = G.drag; if(t && d.moved){ q.save(); q.globalAlpha = .65; const keep = [t.vx, t.vy]; t.vx = d.x; t.vy = d.y; drawTok(t, now); [t.vx, t.vy] = keep; q.restore(); const h = t.s / 2, P = d.path; if(P && P.length > 1) line(P.map(([x, y]) => [x + h, y + h]), `${cells(steps(P))}, ${steps(P) * FT} фт${d.left != null ? ` з ${d.left * FT}` : ""}`, d.left != null && steps(P) > d.left ? "#e8573f" : "#f0c46a"); else label(d.why || "Туди немає проходу", sx(d.x + h), sy(d.y) - 40, "#e8907c"); } }
     if(G.rul){ const a = G.rul.a, b = G.rul.b, n = Math.max(Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])); line([a, b], `${cells(Math.round(n))}, ${Math.round(n) * FT} фт`); }
     if(G.box){ const b = G.box, x = Math.min(b.x0, b.x1), y = Math.min(b.y0, b.y1), w = Math.abs(b.x1 - b.x0) + 1, h = Math.abs(b.y1 - b.y0) + 1; q.fillStyle = "rgba(240,196,106,.25)"; q.fillRect(sx(x), sy(y), w * G.cam.z, h * G.cam.z); q.strokeStyle = "#f0c46a"; q.lineWidth = 2; q.strokeRect(sx(x), sy(y), w * G.cam.z, h * G.cam.z); }
     if(G.hov && G.tool === "fog" && G.brush){ q.strokeStyle = "#f0c46a"; q.lineWidth = 2; q.beginPath(); q.arc(sx(G.hov.x + .5), sy(G.hov.y + .5), G.brush / 2 * G.cam.z, 0, 7); q.stroke(); }
@@ -8111,7 +8136,9 @@ function atkMode(A, T, melee) {
     }
     if(G.tool === "light"){ const L = LAMPS.find(l => l[0] === G.lk) || LAMPS[0]; addObs([{k: "l", x: Math.floor(x) + .5, y: Math.floor(y) + .5, r: G.lr ?? L[2], m: G.lm ?? L[3], y2: L[0]}]); return; }
     if(G.tool === "mapmove") return;
-    if(!o.hit){ const d = pickOb(x, y, ["w"]); if(d && d.w === "d"){ if(G.mode === "p") return; send({t: "door", id: d.id}); return; } }
+    // герой стоїть упритул і майже закриває вікно, тож дотик точно по вікну важливіший за фігурку
+    { const w = pickOb(x, y, ["w"]); if(w && w.w === "n" && G.mode !== "p" && distSeg(x, y, w.a) < Math.max(.17, 13 / G.cam.z)){ wndBox(w); return; } }
+    if(!o.hit){ const d = pickOb(x, y, ["w"]); if(d && d.w === "d"){ if(G.mode === "p") return; send({t: "door", id: d.id}); return; } if(d && d.w === "n" && G.mode !== "p"){ wndBox(d); return; } if(G.wnd){ G.wnd = null; wndBox(); } }
     { let z = null; G.obs.forEach(q => { if(q.k === "e" && q.lb && Math.hypot(sx(x) - q.lb[0], sy(y) - q.lb[1]) < 17) z = q; }); if(z){ send({t: "eoff", id: z.id}); return; } }
     const was = G.sel; G.sel = o.hit || ""; selBox(); const t = G.toks.get(G.sel); if(t && !G.dm && (t.k === "c" || t.shop)) send({t: "open", id: t.id}); else if(t && G.dm && (t.k === "c" || t.shop) && was === t.id) send({t: "open", id: t.id});
   }
@@ -8128,7 +8155,7 @@ function atkMode(A, T, melee) {
   function hsOf(b){
     const m = eff(b), d = party[b.id] || {}, [day, dark] = eyesHero(b, m), tx = [m.extra, m.traits].join(". "), grab = k => dtypes((tx.match(new RegExp("(?:" + k + ")[^:.;]{0,20}:\\s*([^.]+)", "ig")) || []).join(" ").replace(/^[^:]+:/, "")), race = m.race || "";
     const res = new Set(grab("спротив|опір|стійкість до")); if(/двор?ф|дварф/i.test(race)) res.add("pois"); if(/тифлінг/i.test(race)) res.add("fire"); if(/дампір/i.test(race) && /некрот/i.test(tx)) res.add("necr");
-    return {id: b.id, n: shortName(m), hp: curHp(b, m), max: maxHp(m), ac: toNum(m.ac) || 10, ini: toNum(m.init) || 0, spd: Math.max(0, (toNum(m.speed) || 30) - 5 * exhOf(b)), sv: [0,1,2,3,4,5].map(i => save(m, i)), res: [...res], imm: grab("імунітет"), vul: grab("вразливість"), day, dark, conds: d.conds || [], conc: d.conc || "", exh: exhOf(b), insp: inspOf(b) ? 1 : 0, hd: [hdDie(m), ab(m, 2), hdLeft(b, m)], cp: coins(inv(b).gold), ds: d.ds ? dsOf(b) : null};
+    return {id: b.id, n: shortName(m), hp: curHp(b, m), max: maxHp(m), ac: toNum(m.ac) || 10, ini: toNum(m.init) || 0, spd: Math.max(0, (toNum(m.speed) || 30) - 5 * exhOf(b)), sv: [0,1,2,3,4,5].map(i => save(m, i)), str: ab(m, 0), res: [...res], imm: grab("імунітет"), vul: grab("вразливість"), day, dark, conds: d.conds || [], conc: d.conc || "", exh: exhOf(b), insp: inspOf(b) ? 1 : 0, hd: [hdDie(m), ab(m, 2), hdLeft(b, m)], cp: coins(inv(b).gold), ds: d.ds ? dsOf(b) : null};
   }
   function pubHs(force){ if(!G || !G.me || G.mode === "p") return; const l = P.members.filter(b => canEdit(b) && (okP || b.id === "tester")).map(hsOf), s = JSON.stringify(l); if(!force && s === G.hsS) return; if(l.length && send({t: "hs", l})) G.hsS = s; }
   const refreshHeroes = () => { if(!G) return; G.dirty = true; pubHs(); if(!typing()){ selBox(); if(G.panel === "toks") panel(); if(G.side === "camp") sidePanel(); } restBox(); };
@@ -8648,7 +8675,7 @@ function atkMode(A, T, melee) {
 
   /* ---------- панелі майстра ---------- */
   const where = () => { let x = null, y = 0; G.maps.forEach(m => { if(x === null || m.x + m.w > x) x = m.x + m.w; }); if(x !== null) y = Math.min(...[...G.maps.values()].map(m => m.y)); return {x: x || 0, y}; };
-  const WKS = [["w","Стіна","не пропускає зір, світло й рух"],["n","Вікно","видно, але не пройти"],["d","Двері","відчиняються натисканням"],["zi","Дах","під ним немає погоди"],["zd","Темрява","печера: темно навіть удень, без погоди"],["e","Правити","натисніть на стіну чи двері"],["x","Стерти","натисніть на лінію або зону"]];
+  const WKS = [["w","Стіна","не пропускає зір, світло й рух"],["n","Вікно","видно наскрізь; можна пролізти чи вибити"],["d","Двері","відчиняються натисканням"],["zi","Дах","під ним немає погоди"],["zd","Темрява","печера: темно навіть удень, без погоди"],["e","Правити","натисніть на стіну чи двері"],["x","Стерти","натисніть на лінію або зону"]];
   const WXN = [["rain","Дощ"],["fog","Туман"],["wind","Вітер"],["sand","Піщана буря"],["leaf","Листя"],["snow","Сніг"]];
   function panel(){
     const p = $("#gtP"); if(!p || !G) return; if(G.tool === "dice"){ p.classList.add("hidden"); dicePanel(); return; } if($("#gtD").classList.contains("open")) dicePanel(); p.classList.toggle("hidden", !G.panel || !G.scene); p.classList.toggle("wide", G.panel === "toks" || G.panel === "perm"); if(!G.panel || !G.scene) return; const x = `<button type="button" class="x" data-gclose aria-label="Закрити">×</button>`, sc = p.scrollTop, ae = document.activeElement, fid = ae && p.contains(ae) && ae.id; let h = "";
@@ -8657,7 +8684,7 @@ function atkMode(A, T, melee) {
     if(G.panel === "pen") h = `<h2>Олівець</h2>${can("draw") ? `<div class="inks">${INK.map((c, i) => `<button type="button" data-gink="${i}" aria-pressed="${!G.rub && G.pc === i}" aria-label="Колір ${i + 1}" style="background:${c}"></button>`).join("")}</div><div class="rw"><button type="button" class="b" data-grub aria-pressed="${!!G.rub}">Стерти лінію</button><button type="button" class="b" data-gundo>Скасувати останню</button></div><div class="rw"><button type="button" class="lk red" data-grall>${G.arm === "ink" ? "Точно стерти?" : G.dm ? "Стерти всі малюнки" : "Стерти всі мої"}</button></div>` : `<p>${G.pause ? "Гру зупинено." : "Майстер вимкнув малювання."}</p>`}`;
     if(G.panel === "fog"){ const L = P.members.map(b => { const t = [...G.toks.values()].find(q => q.k === "h" && q.ref === b.id), [d, n] = t ? eyesOf(t) : eyesHero(b, eff(b)); return `<tr><td>${esc(shortName(eff(b)))}<small>${esc(eff(b).race)}</small></td><td><input data-geye="dd" data-h="${b.id}" value="${d * FT}" ${t ? "" : "disabled"} inputmode="numeric" aria-label="Зір удень"></td><td><input data-geye="dn" data-h="${b.id}" value="${n * FT}" ${t ? "" : "disabled"} inputmode="numeric" aria-label="Темний зір"></td></tr>`; }).join("");
       h = `<h2>Туман</h2><label class="ck"><input type="checkbox" data-gvis ${G.scene.vis !== 0 ? "checked" : ""}> Відкривається сам за героями</label><h2>Вручну</h2><div class="sg"><button type="button" data-gfv="1" aria-pressed="${!!G.fogv}">Відкривати</button><button type="button" data-gfv="0" aria-pressed="${!G.fogv}">Закривати</button></div><div class="sg">${[3,5,9,15].map(n => `<button type="button" data-gbr="${n}" aria-pressed="${G.brush === n}">⌀ ${n}</button>`).join("")}<button type="button" data-gbr="0" aria-pressed="${!G.brush}">Рамка</button></div><div class="rw"><button type="button" class="lk" data-gfall="1">Відкрити все</button><button type="button" class="lk red" data-gfall="0">${G.arm === "fog" ? "Точно забути все?" : "Закрити все"}</button></div><p class="mut">Відкрите вручну гравці бачать сірим, як спогад. Ворогів там не видно.</p><h2>Зір героїв, фт</h2><table><tr><th></th><th>Удень</th><th>У темряві</th></tr>${L}</table>`; }
-    if(G.panel === "wall"){ const o = G.obs.get(G.obsel); h = `<h2>Стіни</h2><div class="wk">${WKS.map(([k, l, d]) => `<button type="button" data-gwk="${k}" aria-pressed="${G.wk === k}"><i class="w-${k}"></i><span>${l}<small>${d}</small></span></button>`).join("")}</div>${o && (o.k === "w" || o.k === "z") ? `<div class="obx"><b>${o.k === "z" ? o.d ? "Темрява" : "Дах" : {w: "Стіна", n: "Вікно", d: "Двері"}[o.w]}</b>${o.k === "w" ? `<div class="sg">${[["w","Стіна"],["n","Вікно"],["d","Двері"]].map(([k, l]) => `<button type="button" data-gow="${k}" aria-pressed="${o.w === k}">${l}</button>`).join("")}</div>` : ""}<div class="rw">${o.w === "d" && o.k === "w" ? `<button type="button" class="b" data-gdoor="${o.id}">${o.o ? "Зачинити" : "Відчинити"}</button><button type="button" class="b" data-glock="${o.id}">${o.lk ? "Відімкнути" : "Замкнути"}</button>` : ""}<button type="button" class="lk red" data-godel="${o.id}">Стерти</button></div></div>` : ""}<div class="rw"><button type="button" class="b" data-gundo>Скасувати крок</button><button type="button" class="lk red" data-gwall0>${G.arm === "walls" ? "Точно стерти всі?" : "Стерти всі стіни"}</button></div><p class="mut">Клацайте кут за кутом. Права кнопка або Esc закінчує лінію. Shift ставить точку без прив'язки до сітки. Лінії бачите лише ви.</p>`; }
+    if(G.panel === "wall"){ const o = G.obs.get(G.obsel); h = `<h2>Стіни</h2><div class="wk">${WKS.map(([k, l, d]) => `<button type="button" data-gwk="${k}" aria-pressed="${G.wk === k}"><i class="w-${k}"></i><span>${l}<small>${d}</small></span></button>`).join("")}</div>${o && (o.k === "w" || o.k === "z") ? `<div class="obx"><b>${o.k === "z" ? o.d ? "Темрява" : "Дах" : {w: "Стіна", n: "Вікно", d: "Двері"}[o.w]}</b>${o.k === "w" ? `<div class="sg">${[["w","Стіна"],["n","Вікно"],["d","Двері"]].map(([k, l]) => `<button type="button" data-gow="${k}" aria-pressed="${o.w === k}">${l}</button>`).join("")}</div>` : ""}<div class="rw">${o.w === "n" && o.k === "w" ? `<button type="button" class="b" data-glock="${o.id}">${o.lk ? "Зняти ґрати" : "Поставити ґрати"}</button>` : ""}${o.w === "d" && o.k === "w" ? `<button type="button" class="b" data-gdoor="${o.id}">${o.o ? "Зачинити" : "Відчинити"}</button><button type="button" class="b" data-glock="${o.id}">${o.lk ? "Відімкнути" : "Замкнути"}</button>` : ""}<button type="button" class="lk red" data-godel="${o.id}">Стерти</button></div></div>` : ""}<div class="rw"><button type="button" class="b" data-gundo>Скасувати крок</button><button type="button" class="lk red" data-gwall0>${G.arm === "walls" ? "Точно стерти всі?" : "Стерти всі стіни"}</button></div><p class="mut">Клацайте кут за кутом. Права кнопка або Esc закінчує лінію. Shift ставить точку без прив'язки до сітки. Лінії бачите лише ви.</p>`; }
     if(G.panel === "light"){ const o = G.obs.get(G.obsel), L = LAMPS.find(l => l[0] === (G.lk || "torch")), isL = o && o.k === "l", r = isL ? o.r : G.lr ?? L[2], m = isL ? o.m : G.lm ?? L[3]; h = `<h2>${isL ? "Вибране світло" : "Світло"}</h2><div class="sg">${LAMPS.map(([k, l]) => `<button type="button" data-glk="${k}" aria-pressed="${(isL ? o.y2 : G.lk || "torch") === k}">${l}</button>`).join("")}</div><label class="rg">Ясно <output>${r * FT} фт</output><input type="range" min="0" max="24" value="${r}" data-glr="r"></label><label class="rg">Ще тьмяно <output>${m * FT} фт</output><input type="range" min="0" max="24" value="${m}" data-glr="m"></label>${isL ? `<div class="rw"><button type="button" class="b" data-gloff="${o.id}">${o.off ? "Запалити" : "Погасити"}</button><button type="button" class="lk red" data-godel="${o.id}">Прибрати</button><button type="button" class="lk" data-gosel0>Готово</button></div>` : `<p>Натисніть на карту, щоб поставити. Поставлене можна тягнути.</p>`}<p class="mut">Світло працює вночі та в темряві печер. Щоб дати факел герою, натисніть на героя. Гравці запалюють свої факели з вкладки «Речі».</p>`; }
     if(G.panel === "sky"){ const w = G.scene.wx || {}, d = G.scene.dir ?? 100; h = `<h2>День і ніч</h2><div class="sg"><button type="button" data-gnight="0" aria-pressed="${!G.scene.night}">День</button><button type="button" data-gnight="1" aria-pressed="${!!G.scene.night}">Ніч</button></div><h2>Погода</h2>${WXN.map(([k, l]) => `<label class="rg">${l} <output>${w[k] ? Math.round(w[k] * 100) + "%" : "немає"}</output><input type="range" min="0" max="1" step=".05" value="${w[k] || 0}" data-gwx="${k}"></label>`).join("")}<div class="dir"><label class="rg">Напрямок<input type="range" min="0" max="355" step="5" value="${(d + 360) % 360}" data-gwd></label><svg width="58" height="58" viewBox="-30 -30 60 60" aria-hidden="true"><circle r="27"/><path d="M-16 0H14M6-8l9 8-9 8" transform="rotate(${d})"/></svg></div><button type="button" class="b" data-gwx0>Розвіяти погоду</button><p class="mut">Усе починається і зникає плавно. Під позначеним дахом і в темряві печер погоди немає.</p>`; }
     if(G.panel === "toks") h = toksPanel();
@@ -8723,7 +8750,7 @@ function atkMode(A, T, melee) {
   }
   const svHTML = m => m.saves && m.saves.length ? `<small>Рятунок, ${STATN[m.svi] || ""}${G.dm ? ` СК ${m.dc}` : ""}: ${m.saves.map(s => `${esc(s.n)} ${s.tot} ${s.ok ? "встояв" : "не встояв"}`).join("; ")}</small>` : "";
   function onChat(m){
-    G.msgs.push(m); if(G.msgs.length > 300) G.msgs.shift(); if(m.k === "roll"){ const g = G; g.rq = (g.rq || 0) + 1; m.q = 1; later(async () => { try{ if(g.rq <= 4 && !document.hidden) await diceShow(m); } finally { g.rq--; delete m.q; chatIn(m); } }); return; } chatIn(m);
+    G.msgs.push(m); if(G.msgs.length > 300) G.msgs.shift(); if(m.k === "roll"){ const g = G; g.rq = (g.rq || 0) + 1; m.q = 1; later(async () => { try{ if(g.rq <= 4 && !document.hidden) await diceShow(m); } finally { g.rq--; delete m.q; chatIn(m); } }); return; } if(m.k === "sys" && G.rq > 0){ m.q = 1; later(() => { delete m.q; chatIn(m); }); return; } chatIn(m);
   }
   function chatIn(m){
     if(!G) return; if(G.tool === "dice" && m.k === "roll"){ const r = $("#gtRs"); if(r) G.lastR = r.innerHTML; } const l = $("#gtCl"); if(l && G.side === "chat" && chOk(m)){ const end = l.scrollHeight - l.scrollTop - l.clientHeight < 60; l.insertAdjacentHTML("beforeend", msgHTML(m)); if(end) l.scrollTop = 1e9; } else if(m.k === "say" && m.uid !== meId()){ mark1("chat"); }
@@ -8913,6 +8940,7 @@ function atkMode(A, T, melee) {
     /* записи */
     if(v = D("[data-gcf]", "gcf")){ G.cf = v; return sidePanel(); } if(b = q("[data-gdv]")){ G.dv = b.dataset.gdv; return sidePanel(); } if(q("[data-gdnew]")){ G.de = {st: "letter", to: "*"}; return sidePanel(); } if(q("[data-gwhis]")){ G.side = "docs"; G.de = {st: "scrap", to: G.ct && G.ct !== "dm" ? [G.ct] : []}; return sidePanel(); } if(v = D("[data-gded]", "gded")){ G.de = {...G.docs.get(v)}; return sidePanel(); } if(q("[data-gde0]")){ G.de = null; return sidePanel(); } if(v = D("[data-gddel]", "gddel")){ if(!armed("d" + v)) return sidePanel(); G.dv = ""; return d({t: "doc", id: v, del: 1}); }
     if(v = D("[data-gdst]", "gdst")){ readDoc(); G.de.st = v; return sidePanel(); } if(q("[data-gdraft]")){ readDoc(); sendDoc([]); return; }
+    if(b = q("[data-gwin]")){ const k = b.dataset.gwin, o = G.wnd && G.obs.get(G.wnd.id); if(o && k === "bars") d({t: "ob", l: [{...o, lk: o.lk ? 0 : 1, o: 0}]}); else if(o && k) d({t: "win", id: o.id, do: k, tk: G.sel, sk: mySkin()}); if(!k || !G.dm){ G.wnd = null; } return wndBox(); }
     if(v = D("[data-gbt]", "gbt")){ G.bt = v; G.ed = null; return sidePanel(); } if(q("[data-gednew]")){ G.ed = {}; return sidePanel(); } if(v = D("[data-ged]", "ged")){ G.ed = {...G.notes.get(v)}; return sidePanel(); } if(q("[data-ged0]")){ G.ed = null; return sidePanel(); } if(v = D("[data-gnd]", "gnd")){ if(!armed("n" + v)) return sidePanel(); return d({t: "note", id: v, del: 1}); }
     /* музика */
     if(v = D("[data-gmus]", "gmus")){ const m = G.mus; if(v === "loop") return d({t: "mus", w: v, v: {all: "one", one: "off", off: "all"}[m.loop || "all"]}); if(v === "shuf") return d({t: "mus", w: v, v: m.shuf ? 0 : 1}); if(v === "go" && !m.id && G.songs[0]) return d({t: "mus", w: "play", id: G.songs[0].id}); return d({t: "mus", w: v}); }
