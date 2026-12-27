@@ -7818,7 +7818,7 @@ function atkMode(A, T, melee) {
     return `<h1>Ігровий стіл</h1><p>Столу потрібен свій безкоштовний сервер на Cloudflare. Коли він запрацює, вставте його адресу сюди. Адреса схожа на <b>https://fandelver-stil.ваше-ім'я.workers.dev</b></p><form id="gtUrl"><input name="u" type="url" required placeholder="https://….workers.dev" aria-label="Адреса сервера стола" value="${esc(tableUrl)}"><button class="btn">Підключити</button></form><p class="err" id="gtUrlE" role="alert"></p>`;
   }
   const gmsg = t => { const e = $("#gtM"); if(e){ e.textContent = t || ""; e.classList.toggle("hidden", !t); } };
-  const size = () => { if(!G) return; const r = G.c.getBoundingClientRect(); G.d = Math.min(2, devicePixelRatio || 1); G.w = r.width; G.h = r.height; for(const c of [G.c, G.f]){ c.width = Math.round(r.width * G.d); c.height = Math.round(r.height * G.d); } G.dirty = true; };
+  const size = () => { if(!G) return; const r = G.c.getBoundingClientRect(); G.d = Math.min(low ? 1 : 2, Math.sqrt((low ? 14e5 : 5e6) / Math.max(1, r.width * r.height)), devicePixelRatio || 1); G.w = r.width; G.h = r.height; for(const c of [G.c, G.f]){ c.width = Math.round(r.width * G.d); c.height = Math.round(r.height * G.d); } G.dirty = true; };
   const srv = () => Date.now() + (G ? G.off0 : 0);
   const auth = () => ({authorization: "Bearer " + G.s});
 
@@ -7971,8 +7971,8 @@ function atkMode(A, T, melee) {
   const layer = n => { const w = Math.ceil(G.w * G.ls), h = Math.ceil(G.h * G.ls), c = (G.lay ||= {})[n] ||= mk(w, h); if(c.width !== w || c.height !== h){ c.width = w; c.height = h; } const q = c.getContext("2d"); q.globalCompositeOperation = "source-over"; q.globalAlpha = 1; q.clearRect(0, 0, w, h); return [c, q]; };
   function lightsOn(){ const L = []; G.obs.forEach(o => { if(o.k === "l" && !o.off) L.push([o.x, o.y, o.r, o.m, o.y2, o.id]); }); G.toks.forEach(t => { if(t.lt) L.push([t.vx + t.s / 2, t.vy + t.s / 2, t.lt[0], t.lt[1], t.lt[2], t.id]); }); return L.filter(([x, y, r, m]) => { const R = (r + m) * G.cam.z; return sx(x) + R > 0 && sy(y) + R > 0 && sx(x) - R < G.w && sy(y) - R < G.h; }); }
   function drawLight(now){
-    const q = G.x, nk = G.nk, dz = [...G.obs.values()].filter(o => o.k === "z" && o.d), on = live(), V = on ? viewersOf() : [], L = nk > 0 || dz.length ? lightsOn() : [], fl = o => calm || o[4] === "magic" || o[4] === "lamp" ? 1 : 1 + .035 * Math.sin(now / 90 + o[0] * 7) + .025 * Math.sin(now / 47 + o[1] * 5), dmv = G.dm && !G.asP; G.ls = .5;
-    G.lit = L.some(o => o[4] === "torch" || o[4] === "fire");
+    const q = G.x, nk = G.nk, dz = [...G.obs.values()].filter(o => o.k === "z" && o.d), on = live(), V = on ? viewersOf() : [], L = nk > 0 || dz.length ? lightsOn() : [], fl = o => calm || low || o[4] === "magic" || o[4] === "lamp" ? 1 : 1 + .035 * Math.sin(now / 90 + o[0] * 7) + .025 * Math.sin(now / 47 + o[1] * 5), dmv = G.dm && !G.asP, dull = []; G.ls = .5;
+    G.lit = low ? null : L.filter(o => o[4] === "torch" || o[4] === "fire").map(o => [o[0], o[1], Math.max(1.2, (o[2] + o[3]) * 1.08)]);
     const zr = c => dz.forEach(z => c.fillRect(sx(z.x) * G.ls, sy(z.y) * G.ls, z.w * G.cam.z * G.ls, z.h * G.cam.z * G.ls)), W = Math.ceil(G.w * G.ls), H = Math.ceil(G.h * G.ls);
     // T: усе освітлене
     let T = null; if(L.length){ T = layer("t"); for(const o of L){ const R = Math.max(.6, o[2] + o[3]), P = polyOf(o[5], o[0], o[1], R); glow(T[1], o[0], o[1], R * fl(o), P, 1, Math.max(.05, o[2] / R * .85)); } }
@@ -7980,8 +7980,8 @@ function atkMode(A, T, melee) {
     if(nk > 0 || dz.length){
       const [c, z] = layer("n"); z.fillStyle = `rgba(4,7,26,${.84 * nk})`; z.fillRect(0, 0, W, H); if(dz.length){ z.globalCompositeOperation = "destination-out"; z.fillStyle = "#000"; zr(z); z.globalCompositeOperation = "source-over"; z.fillStyle = "rgba(5,7,18,.8)"; zr(z); }
       z.globalCompositeOperation = "destination-out"; if(T) z.drawImage(T[0], 0, 0); V.forEach(t => { const dn = Math.max(eyesOf(t)[1], 1.6), x = t.vx + t.s / 2, y = t.vy + t.s / 2; glow(z, x, y, dn, polyOf(t.id + "n", x, y, dn), dn > 2 ? .13 : .6, .8); });
-      q.save(); q.globalCompositeOperation = "saturation"; q.globalAlpha = .75; q.drawImage(c, 0, 0, G.w, G.h); q.restore(); q.globalAlpha = dmv ? .74 : .96; q.drawImage(c, 0, 0, G.w, G.h); q.globalAlpha = 1;
-      if(L.length){ q.save(); q.globalCompositeOperation = "soft-light"; const [c2, z2] = layer("w"); for(const o of L){ const R = Math.max(.6, o[2] + o[3]), X = sx(o[0]) * G.ls, Y = sy(o[1]) * G.ls, r = R * G.cam.z * G.ls * fl(o); z2.save(); tracePoly(z2, polyOf(o[5], o[0], o[1], R)); z2.clip(); const g = z2.createRadialGradient(X, Y, 0, X, Y, r), k = o[4] === "magic" ? "150,190,255" : "255,160,60"; g.addColorStop(0, `rgba(${k},.5)`); g.addColorStop(.5, `rgba(${k},.26)`); g.addColorStop(1, `rgba(${k},0)`); z2.fillStyle = g; z2.fillRect(X - r, Y - r, r * 2, r * 2); z2.restore(); } q.globalAlpha = Math.max(nk, dz.length ? .8 : 0); q.drawImage(c2, 0, 0, G.w, G.h); q.restore(); }
+      dull.push([c, .75]); q.globalAlpha = dmv ? .74 : .96; q.drawImage(c, 0, 0, G.w, G.h); q.globalAlpha = 1;
+      if(L.length && !low){ q.save(); q.globalCompositeOperation = "soft-light"; const [c2, z2] = layer("w"); for(const o of L){ const R = Math.max(.6, o[2] + o[3]), X = sx(o[0]) * G.ls, Y = sy(o[1]) * G.ls, r = R * G.cam.z * G.ls * fl(o); z2.save(); tracePoly(z2, polyOf(o[5], o[0], o[1], R)); z2.clip(); const g = z2.createRadialGradient(X, Y, 0, X, Y, r), k = o[4] === "magic" ? "150,190,255" : "255,160,60"; g.addColorStop(0, `rgba(${k},.5)`); g.addColorStop(.5, `rgba(${k},.26)`); g.addColorStop(1, `rgba(${k},0)`); z2.fillStyle = g; z2.fillRect(X - r, Y - r, r * 2, r * 2); z2.restore(); } q.globalAlpha = Math.max(nk, dz.length ? .8 : 0); q.drawImage(c2, 0, 0, G.w, G.h); q.restore(); }
     }
     // M: те, чого загін зараз не бачить, сіре
     if(on && (V.length || !G.dm)){
@@ -7992,9 +7992,11 @@ function atkMode(A, T, melee) {
         V.forEach(t => { const d = Math.max(eyesOf(t)[1], 1.6), x = t.vx + t.s / 2, y = t.vy + t.s / 2; glow(z, x, y, d + .5, polyOf(t.id + "n", x, y, d + .5), 1, .86); });
         if(T){ const [c, u] = layer("u"); u.fillStyle = "#000"; V.forEach(t => { const d = Math.max(eyesOf(t)[0], DAY), x = t.vx + t.s / 2, y = t.vy + t.s / 2; tracePoly(u, polyOf(t.id + "l", x, y, d)); u.fill(); }); u.globalCompositeOperation = "destination-in"; u.drawImage(T[0], 0, 0); z.drawImage(c, 0, 0); z.drawImage(c, 0, 0); }
       }
-      q.save(); if(!dmv){ q.globalCompositeOperation = "saturation"; q.globalAlpha = .85; q.drawImage(m, 0, 0, G.w, G.h); q.globalCompositeOperation = "source-over"; } q.globalAlpha = dmv ? .3 : .58; q.drawImage(m, 0, 0, G.w, G.h); q.restore();
+      if(!dmv) dull.push([m, .85]); q.save(); q.globalAlpha = dmv ? .3 : .58; q.drawImage(m, 0, 0, G.w, G.h); q.restore();
     }
-    G.maps.forEach(m => { if(!m.fg) return; q.save(); q.globalAlpha = dmv ? .5 : 1; q.imageSmoothingEnabled = true; q.imageSmoothingQuality = "high"; q.drawImage(m.fc, sx(m.x), sy(m.y), m.w * G.cam.z, m.h * G.cam.z); q.restore(); });
+    // знебарвлення дороге: обидві маски складаємо в одну й накладаємо раз, у легкому режимі без нього
+    if(dull.length && !low){ const [c, z] = dull.length > 1 ? layer("s") : [dull[0][0]]; if(z) dull.forEach(([k, a]) => { z.globalAlpha = a; z.drawImage(k, 0, 0); }); q.save(); q.globalCompositeOperation = "saturation"; q.globalAlpha = z ? 1 : dull[0][1]; q.drawImage(c, 0, 0, G.w, G.h); q.restore(); }
+    G.maps.forEach(m => { if(!m.fg) return; q.save(); q.globalAlpha = dmv ? .5 : 1; q.imageSmoothingEnabled = true; q.imageSmoothingQuality = "low"; q.drawImage(m.fc, sx(m.x), sy(m.y), m.w * G.cam.z, m.h * G.cam.z); q.restore(); });
   }
 
   /* ---------- фігурки ---------- */
@@ -8112,6 +8114,9 @@ function atkMode(A, T, melee) {
   const seenL = o => { const m = spotOf(Math.floor(o.x), Math.floor(o.y)); return G.dm || !m || fogAt(m, Math.floor(o.x) - m.x, Math.floor(o.y) - m.y); };
   function drawTorches(now){ const z = G.cam.z; if(z < 9) return; G.obs.forEach(o => { if(o.k !== "l") return; const X = sx(o.x), Y = sy(o.y); if(X < -z || Y < -z || X > G.w + z || Y > G.h + z || !seenL(o)) return; lampPic(o, X, Y, z, now); }); }
 
+  // слабка відеокарта: якщо кадри з перемальовуванням довші за 32 мс, вмикаємо легкий режим до кінця відвідин
+  let low = false;
+  function slow(now, dt){ if(low || !G.hot || dt > 300 || G.busy || now - (G.t0 ||= now) < 4000) return; G.sl = (G.sl ?? 16) * .95 + dt * .05; if(G.sl > 32){ low = true; size(); G.dirty = true; } }
   function frame(){
     if(!G || G.off) return; G.raf = requestAnimationFrame(frame); const now = performance.now(), dt = Math.min(400, now - (G.tp || now)); G.tp = now;
     if(G.fly){ const f = G.fly, k = Math.min(1, (now - f.t) / 450), e = 1 - (1 - k) ** 3; G.cam.x = f.x0 + (f.x - f.x0) * e; G.cam.y = f.y0 + (f.y - f.y0) * e; if(f.z) G.cam.z = f.z0 * (f.z / f.z0) ** e; if(k === 1) G.fly = null; G.dirty = true; }
@@ -8123,10 +8128,17 @@ function atkMode(A, T, melee) {
     });
     if(G.pings.length){ G.pings = G.pings.filter(p => now - p.t < 3200); G.dirty = true; }
     if(!G.cam || !G.w) return;
-    const lit = G.lit && !calm && (G.nk > 0 || G.obs.size), fxOn = G.anim.length; if((lit && now - (G.lt || 0) > 70) || (G.fight && G.fight.cur && !calm && now - (G.lt || 0) > 50) || fxOn){ G.lt = now; G.dirty = true; }
+    // факели мерехтять, коло того, хто ходить, пульсує: перемальовуємо лише ці місця, а не весь екран
+    const lit = G.lit && !calm ? G.lit : [], cur = G.fight && G.fight.cur && !calm && G.toks.get(G.fight.cur); let part = null;
+    if(G.anim.length) G.dirty = true;
+    else if(!G.dirty && (lit.length || cur) && now - (G.lt || 0) > (low ? 200 : 70)){
+      part = [...lit, ...(cur ? [[cur.vx + cur.s / 2, cur.vy + cur.s / 2, cur.s + 1]] : [])].map(([x, y, r]) => { const X = Math.max(0, Math.floor(sx(x - r))), Y = Math.max(0, Math.floor(sy(y - r))); return [X, Y, Math.min(G.w, Math.ceil(sx(x + r))) - X, Math.min(G.h, Math.ceil(sy(y + r))) - Y]; }).filter(b => b[2] > 0 && b[3] > 0);
+      G.lt = now; if(part.length) G.dirty = true; for(const o of G.obs.values()) if(o.k === "e"){ part = null; break; } // живі області заклять малюємо цілими
+    }
+    slow(now, dt);
     fxFrame(now, dt);
-    if(!G.dirty) return; G.dirty = false; G.fr = (G.fr || 0) + 1;
-    const q = G.x; q.setTransform(G.d, 0, 0, G.d, 0, 0); q.globalAlpha = 1; q.fillStyle = "#050404"; q.fillRect(0, 0, G.w, G.h);
+    G.hot = G.dirty; if(!G.dirty) return; G.dirty = false; G.fr = (G.fr || 0) + 1;
+    const q = G.x; q.setTransform(G.d, 0, 0, G.d, 0, 0); q.globalAlpha = 1; q.save(); if(part){ q.beginPath(); part.forEach(b => q.rect(...b)); q.clip(); } q.fillStyle = "#050404"; q.fillRect(0, 0, G.w, G.h);
     G.maps.forEach(drawMap); drawZones(now); drawInk(); drawTorches(now); drawWalls();
     const l = [...G.toks.values()].sort((a, b) => fall(b) - fall(a) || (a.k === "c" ? -1 : 0) - (b.k === "c" ? -1 : 0) || b.s - a.s || (a.id === G.sel) - (b.id === G.sel)); l.forEach(t => drawTok(t, now));
     drawLight(now); l.forEach(tags);
@@ -8138,6 +8150,7 @@ function atkMode(A, T, melee) {
     if(G.hovL){ const o = G.obs.get(G.hovL); if(o) label(lampN(o), sx(o.x), sy(o.y) + G.cam.z * .45); }
     drawAim(now);
     G.pings.forEach(p => { const a = (now - p.t) / 1000, X = sx(p.x), Y = sy(p.y); for(let i = 0; i < 3; i++){ const k = (a * .9 + i / 3) % 1; q.globalAlpha = (1 - k) * Math.min(1, 3.2 - a); q.strokeStyle = "#f0c46a"; q.lineWidth = 4; q.beginPath(); q.arc(X, Y, 8 + k * 46, 0, 7); q.stroke(); } q.globalAlpha = Math.max(0, Math.min(1, 3.2 - a)); q.font = "600 15px Vollkorn, serif"; q.textAlign = "center"; q.textBaseline = "top"; q.lineWidth = 4; q.strokeStyle = "#080606"; q.strokeText(p.n, X, Y + 16); q.fillStyle = "#f3e9d6"; q.fillText(p.n, X, Y + 16); q.globalAlpha = 1; });
+    q.restore();
   }
 
   /* ---------- камера ---------- */
@@ -8525,7 +8538,7 @@ function atkMode(A, T, melee) {
   function fxFrame(now, dt){
     let on = false; for(const k of ["rain","fog","wind","sand","leaf","snow"]){ const a = G.wx[k] || 0, b = (G.wt || {})[k] || 0; if(a !== b){ const s = dt / 5000; G.wx[k] = a < b ? Math.min(b, a + s) : Math.max(b, a - s); } if(G.wx[k] > 0) on = true; }
     G.anim = G.anim.filter(a => now - a.t < a.dur); G.num = G.num.filter(n => now - n.t < 1700); if(!on && !G.anim.length && !G.num.length){ if(G.fxd){ G.fx.setTransform(1, 0, 0, 1, 0, 0); G.fx.clearRect(0, 0, G.f.width, G.f.height); G.fxd = false; } G.wc = null; return; }
-    if(on && calm && now - (G.wn || 0) < 120 && !G.anim.length) return; G.wn = now; G.fxd = true; const q = G.fx; q.setTransform(G.d, 0, 0, G.d, 0, 0); q.globalAlpha = 1; q.globalCompositeOperation = "source-over"; q.clearRect(0, 0, G.w, G.h);
+    if(on && (calm || low) && now - (G.wn || 0) < (calm ? 120 : 55) && !G.anim.length) return; G.wn = now; G.fxd = true; const q = G.fx; q.setTransform(G.d, 0, 0, G.d, 0, 0); q.globalAlpha = 1; q.globalCompositeOperation = "source-over"; q.clearRect(0, 0, G.w, G.h);
     if(on){ q.save(); q.beginPath(); G.maps.forEach(m => q.rect(sx(m.x), sy(m.y), m.w * G.cam.z, m.h * G.cam.z)); q.clip(); weather(q, now, dt); q.restore(); q.save(); q.globalAlpha = 1; q.globalCompositeOperation = "destination-out"; G.obs.forEach(o => { if(o.k === "z") q.fillRect(sx(o.x), sy(o.y), o.w * G.cam.z, o.h * G.cam.z); }); if(!G.dm || G.asP) G.maps.forEach(m => { if(m.fg) q.drawImage(m.fc, sx(m.x), sy(m.y), m.w * G.cam.z, m.h * G.cam.z); }); q.restore(); }
     for(const a of G.anim){ const ms = now - a.t; if(ms < 0) continue; q.save(); a.draw(q, ms / a.dur, ms); q.restore(); }
     for(const n of G.num){ const t = n.id && G.toks.get(n.id), k = (now - n.t) / 1700, p = n.p || (t ? mid(t) : null); if(!p || n.v === 0) continue; const X = sx(p[0]), Y = sy(p[1]) - G.cam.z * .35 - k * 46, tx = n.txt || (n.v > 0 ? "+" + n.v : "−" + Math.abs(n.v)); q.globalAlpha = k > .65 ? 1 - (k - .65) / .35 : 1; q.font = n.txt ? "600 19px Vollkorn, serif" : "34px Oranienbaum, serif"; q.textAlign = "center"; q.textBaseline = "middle"; q.lineWidth = 5; q.lineJoin = "round"; q.strokeStyle = "#0b0605"; q.strokeText(tx, X, Y); q.fillStyle = n.c || (n.v > 0 ? "#8be68a" : "#ff7a5c"); q.fillText(tx, X, Y); q.globalAlpha = 1; }
