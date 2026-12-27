@@ -995,6 +995,9 @@ input,select,textarea,button,output{font-variant-numeric:lining-nums!important}
 .gtb .fl [data-gi]{background:radial-gradient(ellipse at 50% 45%,#8d8877,#5c5749 78%);overflow:hidden}.sb-tk[data-btk] img{width:104px;height:104px}.sb-tk[data-btk]:empty{display:none}
 .gt-bar .sls{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:6px 12px;border-bottom:1px solid #2a1f16;color:var(--ink-2)}.gt-bar .sls span{display:inline-flex;align-items:center;gap:5px}.gt-bar .sls b{font-weight:600;color:var(--lt);margin-right:2px}.gt-bar .sls i{width:11px;height:11px;border-radius:50%;border:1px solid #6a7fb8;background:none}.gt-bar .sls i.on{background:#8fb0ff;box-shadow:0 0 6px #7d9dff}.gt-bar .sls em{font-style:normal;color:#b9ccff;margin-left:3px}.gt-bar .sls .x0 b,.gt-bar .sls .x0 em{color:var(--ink-2);opacity:.75}.gt-bar .ab .lf{color:#b9ccff}.gt-bar .ab.none{opacity:.5}.gt-bar .glv em{display:block;font-style:normal;font-size:14px;color:#b9ccff}
 @media(max-width:900px){.gt-bar .sls.nm{display:none}}
+.gt-tr{display:inline-flex;gap:8px;margin-left:16px;pointer-events:auto}.gt-tr.hidden{display:none}.gt-tr button{min-height:32px;padding:3px 13px;border:1px solid #6b5230;background:#15100df2;color:var(--lt);font-size:15px}.gt-tr button:hover{border-color:#c9973f}.gt-tr [aria-pressed=true]{background:#23401f;border-color:#6f9a4e;color:#e9f5d6}
+@media(max-width:900px){.gt-tr{position:absolute;left:8px;top:36px;margin:0}.gt-tr button{min-height:38px}.fighting .gt-tr{top:auto;position:fixed;bottom:auto}}
+@media(min-width:901px){.gt-bar .ab{width:116px}}
 
 </style>
 </head>
@@ -5087,6 +5090,28 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
   const done = id => state.progress[id] || 0;
   const canOpen = id => isDM() || done(id) > 0;
 
+  /* ---------- тестовий герой: спільний для всіх, хто зайшов за ключем «ТЕСТ». Лист живе на сервері стола ---------- */
+  const TESTER = {
+    id: "tester", sk: {rel: 1, med: 1, ins: 1, perc: 1}, name: "Ярина Світозар", player: "Тестери", color: "#8a5a16", pos: "50% 40%",
+    quote: "Жриця світанку. Тут, щоб ви все спробували й нічого не зламали.",
+    race: "Ельф", cls: "Жрець 5", bg: "Послушниця", align: "Нейтрально-добра",
+    ac: 18, hp: 38, hd: "5к8", init: "+1", speed: "30 фт", passive: 14, prof: "+3",
+    age: "126", height: "171 см", weight: "58 кг", feat: "Пильність", sub: "Домен світла", str: 14,
+    slots: {"1": 4, "2": 3, "3": 2},
+    spells: [["sacred-flame",1],["light",1],["guidance",1],["spare-the-dying",1],["cure-wounds",1],["healing-word",1],["guiding-bolt",1],["bless",1],["burning-hands",1],["faerie-fire",1],["entangle",1],["spiritual-weapon",1],["hold-person",1],["silence",1],["scorching-ray",1],["spirit-guardians",1],["fireball",1],["dispel-magic",1]],
+    stats: [["Сила",14,"+2"],["Спритність",12,"+1"],["Статура",14,"+2"],["Інтелект",10,"+0"],["Мудрість",18,"+4"],["Харизма",12,"+1"]],
+    attacks: [["Булава","+5","1к6+2","Дробляча"],["Кинджал","+4","1к4+1","Пробивна"],["Легкий арбалет","+4","1к8+1","Пробивна"]],
+    traits: "Темний зір; Чуттєвість ельфа; Накладання заклять; Божественний порядок; Скерування божественності.",
+    profs: "Броня: легкі, середні й важкі обладунки, щит. Зброя: проста. Мови: Загальна, Ельфійська.",
+    extra: "Темний зір: 60 фт. Характеристика заклять: Мудрість, складність рятунку 15, бонус атаки +7. Закляття зібрано для перевірки стола: удар, область, лікування, стан і концентрація.",
+    story: "Тестовий герой. Усі, хто зайшов за тестовим ключем, керують ним разом. Кнопка «Оживити всіх» на полігоні повертає лист до початку.",
+    gold: "50 зм",
+    items: [["Кольчуга",1],["Щит",1],["Булава",1],["Кинджал",2],["Легкий арбалет",1],["Арбалетні болти",20],["Зілля зцілення",5],["Факел",5],["Священний символ",1],["Набір дослідника",1]]
+  };
+  PORT.tester = "data:image/svg+xml," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="300" height="360" viewBox="0 0 300 360"><defs><radialGradient id="a" cx=".5" cy=".4" r=".75"><stop offset="0" stop-color="#f7d98a"/><stop offset=".45" stop-color="#c07a24"/><stop offset="1" stop-color="#3a1c0c"/></radialGradient><linearGradient id="b" x2="0" y2="1"><stop offset="0" stop-color="#f4ead0"/><stop offset="1" stop-color="#b79a68"/></linearGradient></defs><path fill="url(#a)" d="M0 0h300v360H0z"/><g fill="#ffe9ad" opacity=".75">${Array.from({length: 16}, (_, i) => `<path d="M150 140 143 8h14z" transform="rotate(${i * 22.5} 150 140)"/>`).join("")}</g><circle cx="150" cy="140" r="88" fill="none" stroke="#fff3cd" stroke-width="5"/><path d="M40 360c4-80 46-108 78-118h64c32 10 74 38 78 118z" fill="url(#b)" stroke="#3a2412" stroke-width="5"/><path d="M150 58c-52 0-78 42-76 96 1 40 16 72 34 98h84c18-26 33-58 34-98 2-54-24-96-76-96z" fill="#efe3c4" stroke="#3a2412" stroke-width="5"/><path d="M150 82c-36 0-52 30-51 70 1 46 28 82 51 82s50-36 51-82c1-40-15-70-51-70z" fill="#5a2f17"/><path d="M150 96c-27 0-39 22-38 54 1 38 20 66 38 66s37-28 38-66c1-32-11-54-38-54z" fill="#eec39c" stroke="#3a2412" stroke-width="3"/><path d="M112 140c4-32 18-44 38-44s34 12 38 44c-12-6-18-18-22-28-12 14-34 20-54 28z" fill="#c8862f" stroke="#3a2412" stroke-width="3"/><path d="M125 153q8-6 16 0M159 153q8-6 16 0" fill="none" stroke="#3a2412" stroke-width="4" stroke-linecap="round"/><circle cx="133" cy="158" r="4" fill="#3b5a2a"/><circle cx="167" cy="158" r="4" fill="#3b5a2a"/><path d="M150 160l-5 18h8M139 192q11 7 22 0" fill="none" stroke="#7a4325" stroke-width="3" stroke-linecap="round"/><circle cx="150" cy="290" r="20" fill="#f0c04a" stroke="#3a2412" stroke-width="4"/><path d="M150 262v56M122 290h56M130 270l40 40M170 270l-40 40" stroke="#3a2412" stroke-width="3"/><circle cx="150" cy="290" r="9" fill="#fff3cd" stroke="#3a2412" stroke-width="3"/><path d="M112 246 150 262l38-16" fill="none" stroke="#3a2412" stroke-width="4"/></svg>`);
+  const CREW = P.members, isTester = () => !!(player && player.heroes.length && player.heroes.every(h => h === "tester"));
+  let testPush = () => {};   // стіл підставляє сюди відправлення листа
+
   /* ---------- сховище: Firebase або (без налаштувань) цей браузер ---------- */
   const store = await (CFG ? firebaseStore() : localStore());
 
@@ -5117,7 +5142,7 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
       onAuth: cb => au.onAuthStateChanged(auth, u => cb(u ? {email: u.email, uid: u.uid} : null)),
       async loginKey(k){ const c = await keyCred(k); return au.signInWithEmailAndPassword(auth, c.e, c.p); },
       // новий ключ створюємо в окремому екземплярі, щоб майстер лишився у своєму акаунті
-      async mint(k){ const c = await keyCred(k), a2 = au.getAuth(mint2 = mint2 || initializeApp(CFG, "mint")), r = await au.createUserWithEmailAndPassword(a2, c.e, c.p); const id = r.user.uid; await au.signOut(a2); return id; },
+      async mint(k){ const c = await keyCred(k), a2 = au.getAuth(mint2 = mint2 || initializeApp(CFG, "mint")), r = await au.createUserWithEmailAndPassword(a2, c.e, c.p).catch(e => { if(e.code === "auth/email-already-in-use") return au.signInWithEmailAndPassword(a2, c.e, c.p); throw e; }); const id = r.user.uid; await au.signOut(a2); return id; },
       watchKey: (id, cb) => fs.onSnapshot(fs.doc(db, "keys", id), s => cb(s.exists() ? s.data() : null), () => cb(null)),
       async loadKeys(){ const q = await fs.getDocs(fs.collection(db, "keys")), o = []; q.forEach(d => o.push({uid: d.id, ...d.data()})); return o.sort((a, b) => a.name.localeCompare(b.name, "uk")); },
       saveKey: (id, d) => fs.setDoc(fs.doc(db, "keys", id), d), delKey: id => fs.deleteDoc(fs.doc(db, "keys", id)),
@@ -5189,6 +5214,7 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
   const myHero = () => { if(player && player.heroes[0] !== "*") return player.heroes[0]; if(!canPick()) return ""; const id = localStorage.getItem("fandelver-hero"); return P.members.some(m => m.id === id) ? id : ""; };
   function route(scroll = true){
     let raw = location.hash.slice(1), h = raw; if(/^key=/.test(raw)){ const k = normKey(raw.slice(4)); history.replaceState(null, "", location.pathname + location.search); raw = h = ""; if(k) loginKey(k); } try{ h = decodeURIComponent(raw); }catch(e){}
+    if(isTester() && h !== "gra" && h !== "hero-tester"){ h = "gra"; history.replaceState(null, "", "#gra"); }
     const [pid, st] = h.split("/"), p = META.find(x => x.id === pid), m = P.members.find(x => "hero-" + x.id === h);
     const hs = hero;
     if(!(m && m === hs)) $("#roll").classList.remove("on");
@@ -5220,11 +5246,11 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
     const cur = {"#home":"","#pathview":"","#mapview":"mapa","#partyview":"zagin","#charview":"zagin","#kbview":"dovidnyk","#forgeview":"dovidnyk","#deskview":"stil","#tableview":"gra"}[view];
     const link = (h, i, l) => `<a href="#${h}" ${cur === h ? 'aria-current="page"' : ""}>${ic(i)}<span>${l}</span></a>`;
     const mapTab = dm ? `<a href="#mapa" ${cur === "mapa" ? 'aria-current="page"' : ""}>${ic("mp")}<span>Карта</span></a>` : `<button type="button" class="locked" data-maplock aria-label="Карта: під замком, в розробці">${ic("lock")}<span>Карта<small>в розробці</small></span></button>`;
-    const main = (dm ? link("stil","d20","Стіл майстра") : "") + (canTable() || (user && !preview) ? link("gra","g-tab","Гра") : "") + link("","scroll","Історія") + mapTab + link("zagin","gr","Загін") + link("dovidnyk","bk","Довідник");
+    const main = isTester() ? link("gra","g-tab","Полігон") : (dm ? link("stil","d20","Стіл майстра") : "") + (canTable() || (user && !preview) ? link("gra","g-tab","Гра") : "") + link("","scroll","Історія") + mapTab + link("zagin","gr","Загін") + link("dovidnyk","bk","Довідник");
     $("#tnav").innerHTML = main;
     $("#mine").innerHTML = dm ? `<button type="button" data-dm="preview"><span class="lg">Подивитися </span>як гравець</button>` : player ? `<a href="#hero-${mine || P.members[0].id}">Мій герой: <b>${esc(shortName(eff(heroOf(mine) || P.members[0])))}</b></a><button type="button" data-dm="logout" title="Ви увійшли як ${esc(player.name)}">Вийти</button>` : user ? "" : `<button type="button" data-login class="kbtn">Увійти<span class="lgk"> за ключем</span></button>`;
     $("#bnav").innerHTML = view === "#charview"
-      ? HTABS.map(([k,,i,l]) => `<button type="button" data-htab="${k}" aria-pressed="${!editing && heroTab === k}">${gi(TABI[k], 28)}<span>${l}</span></button>`).join("") + `<a href="${dm ? "#stil" : "#"}">${ic(dm ? "d20" : "scroll")}<span>${dm ? "Стіл" : "Історія"}</span></a>`
+      ? HTABS.map(([k,,i,l]) => `<button type="button" data-htab="${k}" aria-pressed="${!editing && heroTab === k}">${gi(TABI[k], 28)}<span>${l}</span></button>`).join("") + `<a href="${dm ? "#stil" : "#"}">${ic(dm ? "d20" : isTester() ? "g-tab" : "scroll")}<span>${dm ? "Стіл" : isTester() ? "Полігон" : "Історія"}</span></a>`
       : dm ? main.replace("Стіл майстра", "Стіл") : main + (mine ? `<a href="#hero-${mine}">${ic("sw")}<span>${esc(shortName(eff(heroOf(mine))))}</span></a>` : "");
     $("#pvbar").classList.toggle("hidden", !(user && preview));
     $("#dmBtn").classList.toggle("hidden", !!(user || player)); document.body.classList.toggle("ro", !!hero && !canEdit(hero)); document.body.classList.toggle("nr", !canRoll());
@@ -5694,6 +5720,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
   async function putHero(b, d){
     if(!canEdit(b)){ toast(preview ? "Ви дивитесь як гравець. Поверніться, щоб змінювати." : player ? "Ваш ключ змінює лише вашого героя." : "Щоб змінювати героя, увійдіть за ключем."); return false; }
     const old = party[b.id] || {}, l = logEntry(b, old, d); if(jobNow) d.jl = [...(d.jl || []).slice(-14), jobNow]; party[b.id] = d;
+    if(b.id === "tester"){ testPush(d); return true; }
     try{ await store.saveHero(b.id, d, l); return true; }
     catch(e){
       delete logNow[b.id];
@@ -7037,8 +7064,8 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     let shown = false;
     keyOff = store.watchKey(u.uid, async d => {
       if(!d){ player = null; toast("Цей ключ більше не діє. Попросіть у майстра новий."); await store.logout(); return; }
-      player = {uid: u.uid, name: d.name, heroes: d.heroes || []}; if(!shown){ shown = true; toast(`Вітаємо, ${d.name}!`); if(!location.hash && myHero()) location.hash = "hero-" + myHero(); }
-      if(!first) rerender(); weekly();
+      player = {uid: u.uid, name: d.name, heroes: d.heroes || []}; P.members = isTester() ? [TESTER] : CREW; if(!shown){ shown = true; toast(`Вітаємо, ${d.name}!`); if(!isTester() && !location.hash && myHero()) location.hash = "hero-" + myHero(); }
+      if(!first){ if(isTester()) route(false); else rerender(); } if(!isTester()) weekly();
     });
   }
   async function afterLogin(){
@@ -7223,7 +7250,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     const f = ev.target;
     if(f.id === "loginForm"){
       const d = new FormData(f); $("#loginErr").textContent = "";
-      if(!f.classList.contains("asdm")){ const k = normKey(d.get("key")); if(!k){ $("#loginErr").textContent = "Ключ має 12 літер і цифр, наприклад AB2C-DE3F-GH4J."; return; } if(await loginKey(k)){ closeModal("#loginModal"); f.reset(); } return; }
+      if(!f.classList.contains("asdm")){ const k = normKey(d.get("key")); if(!k){ $("#loginErr").textContent = "Ключ має 12 літер і цифр, наприклад AB2C-DE3F-GH4J. Для тестерів ключ: ТЕСТ."; return; } if(await loginKey(k)){ closeModal("#loginModal"); f.reset(); } return; }
       try{ await store.login(String(d.get("email")).trim(), String(d.get("pw"))); closeModal("#loginModal"); f.reset(); location.hash = "stil"; }
       catch(e){ $("#loginErr").textContent = /invalid|wrong|not-found|user/.test(e.code || "") ? "Невірна пошта або пароль." : "Не вдалося увійти: " + (e.code || e.message); }
     }
@@ -7310,7 +7337,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
   }
   const deskPath = () => META.find(p => p.id === desk.path) || (campaignNow() || {}).p || META[0];
   const uid = () => Math.random().toString(36).slice(2, 8);
-  const heroOf = id => P.members.find(x => x.id === id);
+  const heroOf = id => P.members.find(x => x.id === id) || (id === "tester" ? TESTER : undefined);
   const sorted = () => desk.ini.list.map((x,i) => ({x,i})).sort((a,b) => (b.x.n || 0) - (a.x.n || 0) || a.i - b.i).map(o => o.x);
   function foesOf(text){
     // «4 гобліни» → 4 рядки; «Загін: лицар, маг» → окремо кожен
@@ -7479,14 +7506,14 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
   let keys = null, rulesBad = false;
   async function loadKeys(){ try{ keys = await store.loadKeys(); rulesBad = false; }catch(e){ keys = []; rulesBad = e.code === "permission-denied"; if(!rulesBad) toast("Ключі недоступні: " + (e.code || e.message)); } if(view === "#deskview") renderDesk(); }
   const newKey = () => { const A = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", r = new Uint32Array(12); crypto.getRandomValues(r); return [...r].map((v, i) => (i && i % 4 === 0 ? "-" : "") + A[v % A.length]).join(""); };
-  const normKey = s => { const k = String(s).toUpperCase().replace(/[^A-Z0-9]/g, ""); return k.length === 12 ? k.replace(/(.{4})(.{4})(.{4})/, "$1-$2-$3") : ""; };
+  const normKey = s => { if(/^\s*(тест|test)\s*$/i.test((() => { try{ return decodeURIComponent(String(s)); }catch(e){ return String(s); } })())) return "TEST"; const k = String(s).toUpperCase().replace(/[^A-Z0-9]/g, ""); return k.length === 12 ? k.replace(/(.{4})(.{4})(.{4})/, "$1-$2-$3") : ""; };
   const heroOpts = v => P.members.map(b => `<option value="${b.id}" ${v === b.id ? "selected" : ""}>${esc(shortName(eff(b)))}</option>`).join("") + `<option value="*" ${v === "*" ? "selected" : ""}>Усі герої</option>`;
   function keysHTML(){
     if(!keys){ loadKeys(); return `<p class="mut">Завантажую ключі…</p>`; }
     return `<div class="sec"><h1>Гравці й ключі</h1></div>${rulesBad ? setupHTML() : ""}<p class="mut">Кожен гравець заходить за своїм ключем і змінює лише свого героя. Без ключа сайт можна тільки читати.</p>
-      ${keys.length ? `<ul class="ky">${keys.map(k => `<li><div><b>${esc(k.name)}</b><code>${esc(k.key)}</code></div><label>Може змінювати <select data-keyh="${k.uid}">${heroOpts(k.heroes[0])}</select></label><span class="kb2"><button type="button" class="b" data-keycopy="${k.uid}">Копіювати посилання</button><button type="button" class="link" data-keydel="${k.uid}">Скасувати ключ</button></span></li>`).join("")}</ul>` : `<p class="kb-empty">Ключів ще немає.</p>`}
+      ${keys.length ? `<ul class="ky">${keys.map(k => `<li><div><b>${esc(k.name)}</b><code>${k.key === "TEST" ? "ТЕСТ" : esc(k.key)}</code></div>${k.key === "TEST" ? `<span class="mut">Бачить лише полігон, грає жрицею Яриною</span>` : `<label>Може змінювати <select data-keyh="${k.uid}">${heroOpts(k.heroes[0])}</select></label>`}<span class="kb2"><button type="button" class="b" data-keycopy="${k.uid}">Копіювати посилання</button><button type="button" class="link" data-keydel="${k.uid}">Скасувати ключ</button></span></li>`).join("")}</ul>` : `<p class="kb-empty">Ключів ще немає.</p>`}
       <form id="keyForm" class="kf"><input name="n" placeholder="Ім'я гравця" aria-label="Ім'я гравця" required maxlength="40"><select name="h" aria-label="Герой">${heroOpts("")}</select><button type="submit" class="b f">Створити ключ</button></form>
-      <p><button type="button" class="b" data-keyall>Створити ключі всім п'ятьом одразу</button></p><p class="mut">Надсилайте посилання кожному особисто: хто має ключ, той і заходить.</p>`;
+      <p><button type="button" class="b" data-keyall>Створити ключі всім п'ятьом одразу</button>${keys.some(k => k.key === "TEST") ? "" : ` <button type="button" class="b" data-keytest>Створити ключ для тестерів</button>`}</p><p class="mut">Надсилайте посилання кожному особисто: хто має ключ, той і заходить.</p>`;
   }
   const keyLink = k => location.href.split("#")[0].split("?")[0] + "#key=" + k.key;
   async function mintKey(name, h){ const key = newKey(), u = await store.mint(key); await store.saveKey(u, {name, heroes: [h], key}); }
@@ -7576,6 +7603,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     if(t.closest("[data-rulescheck]")){ keys = null; baks = null; bakTried = 0; await loadKeys(); if(!rulesBad){ toast("Правила працюють."); weekly(); } else toast("Ще старі правила. Зачекайте хвилину й спробуйте знову."); return true; }
     if(z = t.closest("[data-keycopy]")){ const k = keys.find(x => x.uid === z.dataset.keycopy); await copyT(keyLink(k), `Посилання для «${k.name}» скопійовано.`); return true; }
     if(z = t.closest("[data-keydel]")){ if(z.dataset.arm){ try{ await store.delKey(z.dataset.keydel); keys = null; renderDesk(); toast("Ключ більше не діє."); }catch(e){ err(e); } } else { z.dataset.arm = 1; z.textContent = "Точно скасувати?"; } return true; }
+    if(z = t.closest("[data-keytest]")){ z.disabled = true; try{ const u = await store.mint("TEST"); await store.saveKey(u, {name: "Тестер", heroes: ["tester"], key: "TEST"}); toast("Ключ «ТЕСТ» працює. Тестери бачать лише полігон."); }catch(e){ err(e); } keys = null; renderDesk(); return true; }
     if(z = t.closest("[data-keyall]")){ z.disabled = true; z.textContent = "Створюю…"; try{ for(const b of P.members){ if(!keys.some(k => k.heroes.includes(b.id))) await mintKey(eff(b).player || shortName(eff(b)), b.id); } toast("Готово. Скопіюйте кожному його посилання."); }catch(e){ err(e); } keys = null; renderDesk(); return true; }
     if(z = t.closest("[data-baknow]")){ z.disabled = true; if(await makeBackup("вручну")) toast("Копію створено."); renderDesk(); return true; }
     if(t.closest("[data-bakfile]")){ saveFile(snapshotParts(), Date.now()); return true; }
@@ -7704,9 +7732,9 @@ function atkMode(A, T, melee) {
     leaveTable(); document.body.classList.add("on-table");
     const dm = mode === "dm", tb = ([k, l]) => `<button type="button" data-gtool="${k}" aria-pressed="${k === "move"}" title="${l}">${ti(k)}<span>${l}</span></button>`;
     root.innerHTML = `<div class="gtb ${dm ? "dm" : ""}"><canvas id="gtC" aria-label="Карта. Стрілки рухають вибрану фігурку, R повертає її" tabindex="0"></canvas><canvas id="gtF" aria-hidden="true"></canvas>
-      <div class="gt-top"><span id="gtS"></span><div id="gtQ1" class="gt-ini hidden"></div><span id="gtW"></span></div>
+      <div class="gt-top"><span id="gtS"></span><span id="gtTr" class="gt-tr hidden"></span><div id="gtQ1" class="gt-ini hidden"></div><span id="gtW"></span></div>
       <div class="gt-tools" role="toolbar" aria-label="Інструменти">${TOOLS.filter(t => dm || !t[2]).map(tb).join("")}</div>
-      <div class="gt-side" role="toolbar" aria-label="Записи й музика">${dm ? `<button type="button" id="gtPause" data-gpause title="Пауза">${ti("pause")}<span>Пауза</span></button>` : ""}${SIDE.filter(q => dm || !q[2]).map(([k, l]) => `<button type="button" data-gside="${k}" aria-pressed="false" title="${l}">${ti(k)}<span>${l}</span><i class="hidden"></i></button>`).join("")}</div>
+      <div class="gt-side" role="toolbar" aria-label="Записи й музика">${dm ? `<button type="button" id="gtPause" data-gpause title="Пауза">${ti("pause")}<span>Пауза</span></button>` : ""}${SIDE.filter(q => (dm || !q[2]) && !(isTester() && q[0] === "music")).map(([k, l]) => `<button type="button" data-gside="${k}" aria-pressed="false" title="${l}">${ti(k)}<span>${l}</span><i class="hidden"></i></button>`).join("")}</div>
       <div class="gt-zoom"><button type="button" data-gz="names" aria-pressed="${lsG("names", "") === "1"}" aria-label="Показувати імена" title="Показувати імена">${ti("names", 21)}</button>${dm ? `<button type="button" data-gz="eye" aria-pressed="false" aria-label="Туман очима гравців" title="Туман очима гравців">${ti("eye", 21)}</button>` : ""}<button type="button" data-gz="me" aria-label="До героїв" title="До героїв">${ti("me", 21)}</button><button type="button" data-gz="fit" aria-label="Уся карта" title="Уся карта">${ti("fit", 21)}</button><button type="button" data-gz="in" aria-label="Ближче">${ti("plus", 21)}</button><button type="button" data-gz="out" aria-label="Далі">${ti("minus", 21)}</button></div>
       <section class="gt-panel hidden" id="gtP" aria-label="Панель"></section><section class="gt-sel hidden" id="gtT" aria-label="Фігурка"></section><section class="gt-right hidden" id="gtR" aria-label="Записи"></section>
       <section class="gt-pend hidden" id="gtH" aria-label="Чекає на майстра"></section><div class="gt-bar hidden" id="gtB"></div><p class="gt-aim hidden" id="gtA" role="status"></p>
@@ -7752,15 +7780,18 @@ function atkMode(A, T, melee) {
   function onMsg(d){
     const f = ON[d.t]; if(f) f(d); G.dirty = true;
   }
+  let thD = null;   // правки листа, зроблені поза столом
+  testPush = d => { const {portrait, ppos, ...o} = d; if(!send({t: "th", d: o})) thD = o; };
   const ON = {
+    nopol(){ gmsg("Полігон ще не готовий. Зачекайте, поки майстер його поставить."); }, th(d){ if(d.d) party.tester = d.d; else delete party.tester; refreshHeroes(); },
     hello(d){
       if(!d.obs){ gmsg(G.dm ? "Сервер стола старий. Завантажте нові файли в репозиторій fandelver-stil, і за хвилину стіл запрацює." : "Майстер саме оновлює стіл. Зачекайте трохи."); G.old = true; return; }
-      G.old = false; G.off0 = d.now - Date.now(); const chg = !G.scene || G.scene.id !== d.scene.id, had = G.maps.size; G.scene = d.scene; G.active = d.active; G.scenes = d.scenes; G.size = d.size; G.me = d.me; G.may = d.me.may; G.hs = d.hs; G.pause = d.pause; G.rest = d.rest || []; G.lib0 = d.lib; if(d.info) G.info = d.info;
+      G.old = false; G.off0 = d.now - Date.now(); const chg = !G.scene || G.scene.id !== d.scene.id, had = G.maps.size; G.scene = d.scene; G.active = d.active; G.scenes = d.scenes; G.size = d.size; G.me = d.me; G.may = d.me.may; G.hs = d.hs; G.pause = d.pause; G.rest = d.rest || []; if(d.th !== undefined){ if(thD){ party.tester = thD; send({t: "th", d: thD}); thD = null; } else if(d.th) party.tester = d.th; else delete party.tester; } G.tf = d.tf; if(d.need && G.dm) send({t: "snap", o: Object.fromEntries(P.members.map(b => [b.id, {...Object.fromEntries(SNAP.map(k => [k, (party[b.id] || {})[k] ?? null])), items: inv(b).items, gold: inv(b).gold}]))}); G.lib0 = d.lib; if(d.info) G.info = d.info;
       G.maps = new Map(d.maps.map(m => { m.fog = bin(m.fog); fogBuild(m); return [m.id, m]; })); if(chg){ G.toks.clear(); G.nk = d.scene.night ? 1 : 0; G.anim = []; G.ink.clear(); }
       G.obs = new Map(d.obs.map(o => [o.id, o])); obCh({k: "w"}); setToks(d.toks, true); G.fight = d.fight; G.songs = d.songs; G.pend = d.pend || []; setWx(d.scene, chg);
       if(chg || (!had && G.maps.size) || !G.cam) home();
       $("#gtS").innerHTML = G.dm ? `${esc(d.scene.name)}${d.scene.id === d.active ? "" : ` <em>бачите лише ви</em>`}` : esc(d.scene.name);
-      G.queue = []; tools(); panel(); selBox(); fightBar(); pendBox(); restBox(); if(["camp","spells"].includes(G.side)) sidePanel(); musGet({m: d.mus, now: d.now}); if(!G.maps.size) gmsg(G.dm ? "Карт ще немає. Відкрийте «Карти» і додайте першу." : "Майстер ще не поклав карту на стіл."); else blind(); pubHs(true); if(G.dm && d.lib && !G.lib) loadLib();
+      G.queue = []; tools(); panel(); selBox(); fightBar(); pendBox(); restBox(); trBar(); if(["camp","spells"].includes(G.side)) sidePanel(); musGet({m: d.mus, now: d.now}); if(!G.maps.size) gmsg(G.dm ? "Карт ще немає. Відкрийте «Карти» і додайте першу." : "Майстер ще не поклав карту на стіл."); else blind(); pubHs(true); if(G.dm && d.lib && !G.lib) loadLib();
     },
     tok(d){ const old = G.toks.get(d.o.id), t = putTok(d.o); if(d.back && old){ t.vx = t.x; t.vy = t.y; } if(G.side === "spells") sideCh(); if(G.sel === d.o.id) selBox(); if(!old && G.panel === "toks" && d.o.k === "h") panel(); fightBar(); },
     rm(d){ dropTok(d.id); if(G.panel === "toks") panel(); },
@@ -7780,7 +7811,7 @@ function atkMode(A, T, melee) {
     ping(d){ G.pings.push({x: d.x, y: d.y, n: d.n, t: performance.now()}); if(d.go) fly(d.x, d.y); },
     who(d){ G.on = d.l; const e = $("#gtW"); e.textContent = "За столом: " + d.l.map(x => x[1]).join(", "); if(G.panel === "perm") panel(); if(G.side === "chat") sidePanel(); },
     err(d){ toast(d.e); }, pause(d){ G.pause = d.v; tools(); }, may(d){ G.may = d.may; tools(); selBox(); }, info(d){ G.info = d; if(G.panel === "perm") panel(); },
-    hs(d){ G.hs = d.hs; G.pv = null; selBox(); fightBar(); restBox(); sideCh(); }, rest(d){ G.rest = d.l; restBox(); sideCh(); if(d.fx) restFx(d); }, re(d){ later(() => reBox(d)); }, beat(d){ const rtt = performance.now() - d.c; if(rtt < 1500) G.off0 = d.now + rtt / 2 - Date.now(); },
+    hs(d){ G.hs = d.hs; G.pv = null; selBox(); fightBar(); restBox(); sideCh(); }, rest(d){ G.rest = d.l; restBox(); sideCh(); if(d.fx) restFx(d); }, tf(d){ G.tf = d.v; trBar(); actBar(); }, re(d){ later(() => reBox(d)); }, beat(d){ const rtt = performance.now() - d.c; if(rtt < 1500) G.off0 = d.now + rtt / 2 - Date.now(); },
     fight(d){ const was = G.fight && G.fight.cur, had = !!G.fight; G.fight = d.f; if(G.dm && G.mus.auto && had !== !!d.f){ const l = G.songs.filter(s => s.g === (d.f ? "f" : "b")); if(l.length) send({t: "mus", w: "play", id: pick(l).id}); } fightBar(); selBox(); if(G.panel === "fight") panel(); if(d.f && d.f.cur && d.f.cur !== was){ const t = G.toks.get(d.f.cur); if(t && isMine(t) && !G.dm){ G.sel = t.id; selBox(); toast("Ваш хід!"); fly(t.x + .5, t.y + .5); } } },
     pend(d){ G.pend = d.l; pendBox(); }, act(d){ onAct(d); }, num(d){ later(() => { G.num.push({id: d.id, v: d.v, t: performance.now()}); }); },
     msg(d){ onChat(d.m); }, book(d){ G.msgs = d.msgs; G.docs = new Map(d.docs.map(o => [o.id, o])); G.notes = new Map(d.notes.map(o => [o.id, o])); G.people = d.people; sidePanel(); },
@@ -8089,6 +8120,7 @@ function atkMode(A, T, melee) {
     if(j.op === "hp"){ await applyHp(b, j.v); return true; }
     if(j.op === "ds") return saveHero(b, j.hp ? {hpNow: j.hp, ds: null} : {hpNow: 0, ds: j.ds});
     if(j.op === "cond"){ const c = d.conds || []; return c.includes(j.c) || !kbFind("conditions", j.c) ? true : saveHero(b, {conds: [...c, j.c]}); }
+    if(j.op === "back"){ const o = {}; SNAP.forEach(k => o[k] = (j.o || {})[k] ?? null); return saveHero(b, o); }
     if(j.op === "insp") return inspOf(b) === !!j.v ? true : saveHero(b, {insp: !!j.v});
     if(j.op === "thp") return j.v > thpOf(b) ? saveHero(b, {thp: j.v}) : true;
     if(j.op === "exh") return saveHero(b, {exh: Math.max(0, Math.min(6, exhOf(b) + j.v))});
@@ -8144,7 +8176,7 @@ function atkMode(A, T, melee) {
     });
     A.push({id: "fist", g: "atk", ic: tile("fist", {}), n: "Удар без зброї", s: signed(profOf(m) + ab(m, 0)), a: {n: "Удар без зброї", k: "atk", hit: profOf(m) + ab(m, 0), dmg: String(Math.max(1, 1 + ab(m, 0))), ty: "blud", melee: 1, r1: 1, st: "melee", cost: "a", na}});
     mySpells(b).filter(x => x.d.l === 0 || x.p).forEach(({d}) => { const f = spellFx(m, d); A.push({id: "s" + d.id, g: "mag", ic: tileOf("spells", d), n: d.n, s: `${d.l ? d.l + " коло" : "Замовляння"}${f.show ? ", " + f.show : ""}`, sp: d, a: spellAct(m, d, d.l)}); });
-    resOf(b, m).forEach(x => { if(x.id === "sneak") return; const cost = /бонусна/.test(x.act || "") ? "b" : /реакція/.test(x.act || "") ? "r" : "a", left = x.m ? x.m - x.u : 1; A.push({id: "x" + x.id, g: "do", ic: tile("rune-stone", {}), n: x.n, s: x.m ? `${left} з ${x.m}` : x.d || "", off: x.m && !left, a: x.heal ? {n: x.n, k: "heal", dmg: x.d, ty: "", r1: 0, st: "heal", cost, selfT: 1, any: 1, cnt: 1, job: {res: x.id}} : null, w: x.heal ? "" : "other", cost, res: x.id}); });
+    resOf(b, m).forEach(x => { if(x.id === "sneak") return; const cost = /бонусна/.test(x.act || "") ? "b" : /реакція/.test(x.act || "") ? "r" : "a", left = x.m ? x.m - x.u : 1; A.push({id: "x" + x.id, g: "do", ic: tile("rune-stone", {}), n: x.n, s: x.m ? `${left} з ${x.m}` : x.d || "", off: x.m && !left && !gratis(), a: x.heal ? {n: x.n, k: "heal", dmg: x.d, ty: "", r1: 0, st: "heal", cost, selfT: 1, any: 1, cnt: 1, job: {res: x.id}} : null, w: x.heal ? "" : "other", cost, res: x.id}); });
     inv(b).items.forEach(x => { const q = itemAct(b, m, x); if(q) A.push(q); }); return A;
   }
   function itemAct(b, m, x){
@@ -8181,19 +8213,22 @@ function atkMode(A, T, melee) {
 
   /* ---------- панель дій унизу ---------- */
   const GR = [["atk","Атаки"],["mag","Магія"],["bag","Речі"],["do","Дії"]];
+  // полігон: режим без витрат
+  const gratis = () => !!(G.scene && G.scene.tr && !G.tf), SNAP = ["hpNow","thp","ds","hdu","insp","res","exh","worn","gold","items","slots","conds","conc"];
+  function trBar(){ const e = $("#gtTr"); if(!e) return; const on = !!(G.scene && G.scene.tr) && G.mode !== "p"; e.classList.toggle("hidden", !on); e.innerHTML = on ? `<button type="button" data-gtf aria-pressed="${!G.tf}" title="Комірки, стріли, зілля й здібності ${G.tf ? "витрачаються" : "не витрачаються"}">${G.tf ? "З витратами" : "Без витрат"}</button><button type="button" data-gtrs title="Оживити всіх, повернути речі й фігурки на місця">${G.arm === "trs" ? "Точно спочатку?" : "Оживити всіх"}</button>` : ""; }
   function actBar(){
     const e = $("#gtB"); if(!e) return; const t = G.toks.get(G.sel); if(!t || !isMine(t) || t.k === "c" || G.mode === "p"){ e.classList.add("hidden"); if(G.aim) aimOff(); return; }
     let A; try{ A = actsOf(t); }catch(x){ A = []; console.warn(x); } G.acts = A; const gs = GR.filter(([k]) => k === "do" || A.some(a => a.g === k)); if(!gs.some(([k]) => k === G.ag)) G.ag = gs[0][0];
     const f = G.fight && G.fight.l.find(x => x.id === t.id), my = G.fight && G.fight.cur === t.id, hs = t.k === "h" ? G.hs[t.ref] : null, left = f ? Math.max(0, Math.floor(((hs ? hs.spd : t.spd) ?? 30) / 5) * (1 + (f.d || 0)) - f.mv) : 0, off = !can("act") || (f && !my && !G.dm), rogue = t.k === "h" && resOf(heroOf(t.ref), eff(heroOf(t.ref))).find(x => x.id === "sneak");
-    const SL = t.k === "h" ? slotsOf(heroOf(t.ref)) : {}, sk = Object.keys(SL).map(Number).filter(l => SL[l].m > 0).sort((a, b) => a - b), free = l => sk.filter(q => q >= l).reduce((n, q) => n + Math.max(0, SL[q].m - SL[q].u), 0);
-    const lv = G.lvS && A.find(a => a.id === G.lvS), sl = lv && t.k === "h" ? slotsOf(heroOf(t.ref)) : {}, L = Object.keys(sl).map(Number).filter(l => lv && l >= lv.sp.l && sl[l].u < sl[l].m);
-    const list = lv ? `<div class="glv"><b>${esc(lv.n)}: яке коло?</b>${L.map(l => `<button type="button" data-glv="${l}">${l} коло<em>лишилось ${sl[l].m - sl[l].u} з ${sl[l].m}</em>${lv.sp.up ? `<small>${esc(spellFx(eff(heroOf(t.ref)), lv.sp, l).show)}</small>` : ""}</button>`).join("")}<button type="button" class="lk" data-glv="">Назад</button></div>` : (G.ag === "do" ? COMMON.map(([w, n]) => `<button type="button" class="ab" data-gdo="${w}" ${off ? "disabled" : ""}><b>${n}</b><small>дія</small></button>`).join("") : "") + A.filter(a => a.g === G.ag).map(a => `<button type="button" class="ab ${a.sp && a.sp.l && t.k === "h" && !free(a.sp.l) ? "none" : ""}" data-gact="${esc(a.id)}" ${off || a.off ? "disabled" : ""} ${a.tip ? `title="${esc(a.tip)}"` : ""} aria-pressed="${!!(G.aim && G.aim.id === a.id)}">${a.ic}<b>${esc(a.n)}</b><small>${esc(a.lamp ? t.lt ? "погасити" : a.s : a.s)}</small>${a.sp && t.k === "h" ? `<small class="lf">${a.sp.l ? free(a.sp.l) ? `ще ${free(a.sp.l)}` : "комірок немає" : "без обмежень"}</small>` : ""}</button>`).join("");
+    const SL = t.k === "h" ? slotsOf(heroOf(t.ref)) : {}, sk = Object.keys(SL).map(Number).filter(l => SL[l].m > 0).sort((a, b) => a - b), free = l => sk.filter(q => q >= l).reduce((n, q) => n + (gratis() ? 1 : Math.max(0, SL[q].m - SL[q].u)), 0);
+    const lv = G.lvS && A.find(a => a.id === G.lvS), sl = lv && t.k === "h" ? slotsOf(heroOf(t.ref)) : {}, L = Object.keys(sl).map(Number).filter(l => lv && l >= lv.sp.l && (gratis() ? sl[l].m : sl[l].u < sl[l].m));
+    const list = lv ? `<div class="glv"><b>${esc(lv.n)}: яке коло?</b>${L.map(l => `<button type="button" data-glv="${l}">${l} коло<em>лишилось ${sl[l].m - sl[l].u} з ${sl[l].m}</em>${lv.sp.up ? `<small>${esc(spellFx(eff(heroOf(t.ref)), lv.sp, l).show)}</small>` : ""}</button>`).join("")}<button type="button" class="lk" data-glv="">Назад</button></div>` : (G.ag === "do" ? COMMON.map(([w, n]) => `<button type="button" class="ab" data-gdo="${w}" ${off ? "disabled" : ""}><b>${n}</b><small>дія</small></button>`).join("") : "") + A.filter(a => a.g === G.ag).map(a => `<button type="button" class="ab ${a.sp && a.sp.l && t.k === "h" && !free(a.sp.l) ? "none" : ""}" data-gact="${esc(a.id)}" ${off || a.off ? "disabled" : ""} ${a.tip ? `title="${esc(a.tip)}"` : ""} aria-pressed="${!!(G.aim && G.aim.id === a.id)}">${a.ic}<b>${esc(a.n)}</b><small>${esc(a.lamp ? t.lt ? "погасити" : a.s : a.s)}</small>${a.sp && t.k === "h" ? `<small class="lf">${a.sp.l ? free(a.sp.l) ? gratis() ? "без витрат" : `ще ${free(a.sp.l)}` : "комірок немає" : "без обмежень"}</small>` : ""}</button>`).join("");
     e.innerHTML = `<div class="hd">${gs.map(([k, n]) => `<button type="button" data-gag="${k}" aria-pressed="${G.ag === k}">${n}</button>`).join("")}<span class="sp"></span>
       <span class="sg3" role="group" aria-label="Кидок к20">${[[-1,"Перешкода"],[0,"Звичайно"],[1,"Перевага"]].map(([v, l]) => `<button type="button" data-gadv="${v}" aria-pressed="${(G.adv || 0) === v}">${l}</button>`).join("")}</span>
       ${rogue ? `<label class="ck"><input type="checkbox" data-gopt="sneak" ${G.sneak ? "checked" : ""}> Прихована ${rogue.d}</label>` : ""}<label class="xd">Ще шкода<input id="gtXd" value="${esc(G.xd || "")}" placeholder="1к6" aria-label="Додаткова шкода"></label>
       ${G.dm ? `<label class="ck"><input type="checkbox" data-gopt="hidR" ${G.hidR ? "checked" : ""}> Приховано</label>` : ""}</div>
       ${f ? `<div class="res"><span class="${f.a && !f.k ? "x" : ""}">Дія${f.k ? ` (ще атак: ${f.k})` : ""}</span><span class="${f.b ? "x" : ""}">Бонусна</span><span class="${f.x ? "x" : ""}">Реакція</span><span class="${left ? "" : "x"}">Рух ${left * FT} фт</span>${my || G.dm && my ? `<button type="button" class="b" data-gend>Завершити хід</button>` : `<label class="ck"><input type="checkbox" data-gopt="asR" ${G.asR ? "checked" : ""}> Як реакцію</label>`}</div>` : ""}
-      ${sk.length ? `<div class="sls ${G.ag === "mag" ? "" : "nm"}"><span>Комірки заклять</span>${sk.map(l => { const n = Math.max(0, SL[l].m - SL[l].u); return `<span class="${n ? "" : "x0"}" aria-label="${l} коло: лишилось ${n} з ${SL[l].m}"><b>${l} коло</b>${Array.from({length: SL[l].m}, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}<em>${n} з ${SL[l].m}</em></span>`; }).join("")}</div>` : ""}
+      ${sk.length ? `<div class="sls ${G.ag === "mag" ? "" : "nm"}"><span>Комірки заклять</span>${sk.map(l => { const n = Math.max(0, SL[l].m - SL[l].u); return `<span class="${n ? "" : "x0"}" aria-label="${l} коло: лишилось ${n} з ${SL[l].m}"><b>${l} коло</b>${Array.from({length: SL[l].m}, (_, i) => `<i class="${i < n ? "on" : ""}"></i>`).join("")}<em>${n} з ${SL[l].m}</em></span>`; }).join("")}${gratis() ? `<em>на полігоні не витрачаються</em>` : ""}</div>` : ""}
       <div class="ls">${list || `<p class="mut">Тут поки порожньо.</p>`}</div>`; e.classList.remove("hidden");
     if(f && !my && !G.dm && G.asR) e.querySelectorAll(".ab[data-gact]").forEach(b => b.disabled = !can("act"));
   }
@@ -8201,7 +8236,7 @@ function atkMode(A, T, melee) {
     const t = G.toks.get(G.sel), a = G.acts.find(x => x.id === id); if(!t || !a) return; if(G.aim && G.aim.id === id) return aimOff();
     if(a.lamp){ send({t: "light", id: t.id, lt: t.lt ? null : a.lamp, take: t.lt ? "" : a.take}); return; }
     if(a.w === "other"){ send({t: "do", id: t.id, w: "other", x: a.n, cost: G.asR ? "r" : a.cost, res: a.res || ""}); return; }
-    if(a.sp && a.sp.l > 0){ const s = slotsOf(heroOf(t.ref)), L = Object.keys(s).map(Number).filter(l => l >= a.sp.l && s[l].u < s[l].m); if(!L.length) return toast(`Немає вільної комірки ${a.sp.l} кола.`); if(L.length > 1){ G.lvS = id; return actBar(); } return startAim(t, a, L[0]); }
+    if(a.sp && a.sp.l > 0){ const s = slotsOf(heroOf(t.ref)), L = Object.keys(s).map(Number).filter(l => l >= a.sp.l && (gratis() ? s[l].m : s[l].u < s[l].m)); if(!L.length) return toast(`Немає вільної комірки ${a.sp.l} кола.`); if(L.length > 1){ G.lvS = id; return actBar(); } return startAim(t, a, L[0]); }
     startAim(t, a);
   }
   function startAim(t, a, lv){
@@ -8603,6 +8638,7 @@ function atkMode(A, T, melee) {
     if(G.panel === "perm") h = permPanel();
     if(G.panel === "maps") h = G.prep ? prepHTML() : `<h2>Сцени</h2><ul class="sl">${(G.scenes || []).map(s => `<li class="${s.id === G.scene.id ? "on" : ""}"><button type="button" data-gsc="${s.id}">${esc(s.name)}</button>${s.id === G.active ? `<small>бачать гравці</small>` : `<button type="button" class="lk" data-gscv="${s.id}">Показати гравцям</button>`}</li>`).join("")}</ul>
         <div class="rw"><button type="button" class="lk" data-gnew>Нова сцена</button><button type="button" class="lk" data-gren>Перейменувати</button>${G.scenes.length > 1 ? `<button type="button" class="lk red" data-gsdel>${G.arm === "s" ? "Точно видалити сцену?" : "Видалити сцену"}</button>` : ""}</div>
+        <label class="ck"><input type="checkbox" id="gtTrn" ${G.scene.tr ? "checked" : ""}> Полігон: без витрат, можна оживити всіх</label>
         <h2>Карти цієї сцени</h2><ul class="ml">${[...G.maps.values()].map(m => `<li><b>${esc(m.name || "Карта")}</b><small>${m.w}×${m.h}</small><div class="rw"><button type="button" class="lk" data-gmgo="${m.id}">Показати мені</button><button type="button" class="lk" data-gmfog="${m.id}">${m.fg ? "Прибрати туман" : "Увімкнути туман"}</button><button type="button" class="lk red" data-gmdel="${m.id}">${G.arm === m.id ? "Точно видалити?" : "Видалити"}</button></div></li>`).join("") || `<li class="mut">Поки порожньо.</li>`}</ul>
         ${G.upl ? `<p class="up"><progress max="1" value="${G.upl.v}"></progress>${esc(G.upl.t)}</p>` : `<label class="btn fb">Додати карту<input type="file" id="gtFile" accept=".stil,image/*"></label>`}${G.maps.size > 1 ? `<button type="button" class="lk" data-gmove aria-pressed="${G.tool === "mapmove"}">${G.tool === "mapmove" ? "Готово, карти на місці" : "Пересувати карти"}</button>` : ""}
         <p class="mut">Нова карта стає поруч із наявними, щоб світ ріс. Для підвалу чи печери зробіть окрему сцену. Зайнято ${(G.size / 1048576).toFixed(0)} МБ із 5 ГБ.</p>`;
@@ -8804,7 +8840,7 @@ function atkMode(A, T, melee) {
       if(o.k === "f" && f) await addFoe(f, "", o); else send({t: "add", o: {...(o.k === "n" ? statOf(bestiary().find(x => x.id === "commoner")) : plain ? PLAIN(1) : {}), nv: 1, s: 1, ...o, ...(shop ? {shop: {ty: shop, by: 50, d: 0, it: stockOf(shop)}} : {})}});
     }
     P.members.forEach((b, i) => { const c = U.start[i % U.start.length]; send({t: "add", o: {k: "h", ref: b.id, name: shortName(eff(b)), x: c[0], y: c[1]}}); });
-    (U.docs || []).forEach(q => send({t: "doc", ...q})); g.upl = null; G.panel = "maps"; panel(); fit(); toast("Полігон готовий. Коли гравці зберуться, натисніть «Показати гравцям».");
+    (U.docs || []).forEach(q => send({t: "doc", tr: 1, ...q})); if(U.train) send({t: "train", v: 1}); g.upl = null; G.panel = "maps"; panel(); fit(); toast("Полігон готовий. Коли гравці зберуться, натисніть «Показати гравцям».");
   }
   async function sendImage(q){
     const g = G, id = newId(), {b} = q, W = b.width, H = b.height; let Z = 0; while(Math.max(W, H) > TPX * 2 ** Z) Z++; let total = 0, done = 0; for(let z = 0; z <= Z; z++) total += Math.ceil(W / (TPX * 2 ** z)) * Math.ceil(H / (TPX * 2 ** z));
@@ -8829,6 +8865,7 @@ function atkMode(A, T, melee) {
     if(q("[data-gpause]")) return d({t: "pause", v: G.pause ? 0 : 1});
     if(b = q("[data-gz]")){ const k = b.dataset.gz; if(!G.cam) return; if(k === "names"){ G.names = !G.names; lsS("names", G.names ? "1" : ""); b.setAttribute("aria-pressed", G.names); G.dirty = true; } else if(k === "eye"){ G.asP = !G.asP; b.setAttribute("aria-pressed", G.asP); G.dirty = true; } else k === "me" ? home(true) : k === "fit" ? fit() : zoomAt(k === "in" ? 1.4 : 1 / 1.4); return; }
     if(q("[data-gclose]")){ G.panel = ""; if(!["fog","ruler","ping","pen","wall","light"].includes(G.tool)) setTool("move"); else panel(); return; }
+    if(q("[data-gtf]")) return d({t: "tf", v: G.tf ? 0 : 1}); if(q("[data-gtrs]")){ if(armed("trs")) d({t: "treset"}); return trBar(); }
     if(await campClick(q, D)) return;
     if(q("[data-gun]")){ G.sel = ""; selBox(); G.dirty = true; return; }
     if(q("[data-gwcl]")) return winOff();
@@ -8904,7 +8941,7 @@ function atkMode(A, T, melee) {
   });
   R1().addEventListener("change", async e => {
     if(!G) return; const el = e.target, D = el.dataset, t = G.toks.get(G.sel), o = D.gopt, num1 = s => parseInt(String(s).replace(/[−–]/g, "-").replace(/\s/g, "")); if(o){ G[o] = el.checked; if(o === "asR" || o === "hidR") actBar(); } if("gls" in D) lsS(D.gls, el.checked ? "1" : "0");
-    if(el.id === "gtFile" && el.files[0]){ pickMap(el.files[0]); el.value = ""; } if(el.id === "gtSong" && el.files.length) addSongs([...el.files]); if(el.id === "gtLc"){ G.lq.c = el.value === "" || /^Усі /.test(el.value) ? "" : el.value; G.ln = 60; $("#gtLg").innerHTML = libGrid(); hydrate($("#gtLg")); } if(el.id === "gtFt"){ G.ft = el.value; G.foeQ = ""; $("#gtQ").value = ""; $("#gtFo").innerHTML = foeList(); hydrate($("#gtFo")); } if(el.id === "gtTo") G.ct = el.value; if(el.id === "gtTk"){ G.tk = el.value; if(t && t.k === "h") G.sel = ""; if(G.win.t === "shop") openShop(G.win); } if(el.id === "gtWho"){ G.dh = el.value; if(!el.value) G.sel = G.sel && G.toks.get(G.sel).k === "h" ? "" : G.sel; else { const h = [...G.toks.values()].find(x => x.ref === el.value); G.sel = h ? h.id : ""; } selBox(); dicePanel(); }
+    if(el.id === "gtFile" && el.files[0]){ pickMap(el.files[0]); el.value = ""; } if(el.id === "gtSong" && el.files.length) addSongs([...el.files]); if(el.id === "gtLc"){ G.lq.c = el.value === "" || /^Усі /.test(el.value) ? "" : el.value; G.ln = 60; $("#gtLg").innerHTML = libGrid(); hydrate($("#gtLg")); } if(el.id === "gtTrn") send({t: "train", v: el.checked ? 1 : 0}); if(el.id === "gtFt"){ G.ft = el.value; G.foeQ = ""; $("#gtQ").value = ""; $("#gtFo").innerHTML = foeList(); hydrate($("#gtFo")); } if(el.id === "gtTo") G.ct = el.value; if(el.id === "gtTk"){ G.tk = el.value; if(t && t.k === "h") G.sel = ""; if(G.win.t === "shop") openShop(G.win); } if(el.id === "gtWho"){ G.dh = el.value; if(!el.value) G.sel = G.sel && G.toks.get(G.sel).k === "h" ? "" : G.sel; else { const h = [...G.toks.values()].find(x => x.ref === el.value); G.sel = h ? h.id : ""; } selBox(); dicePanel(); }
     if("gfp" in D) (G.fs ||= {})[D.gfp] = el.checked; if("gauto" in D) send({t: "mus", w: "auto", v: el.checked}); if("gseek" in D) send({t: "mus", w: "seek", v: +el.value}); if(!G.dm) return;
     if("gvis" in D) send({t: "env", o: {vis: el.checked ? 1 : 0}}); if("geye" in D){ const k = [...G.toks.values()].find(q => q.k === "h" && q.ref === D.h), n = num1(el.value); if(k) send({t: "upd", id: k.id, o: {[D.geye]: Number.isFinite(n) ? Math.round(n / FT) : null}}); setTimeout(() => G && panel(), 300); }
     if("gperm" in D) send({t: "perm", uid: D.u, k: D.gperm, v: el.checked ? 1 : 0}); if("gps" in D) send({t: "ps", uid: D.gps, sc: el.value}); if("gfv1" in D){ const n = num1(el.value); if(Number.isFinite(n)) send({t: "fset", id: D.gfv1, v: n}); }
@@ -8949,18 +8986,18 @@ function atkMode(A, T, melee) {
   const soft = () => { if(busy) return; if(photo || forge || typing() || editing || pickState || document.querySelector("#charview details[open]")){ pending = true; return; } rerender(); };
   let first = true;
   store.watch(
-    s => { state = Object.assign({progress:{}, revealed:{}, endings:{}}, s); if(first){ first = false; route(); setTimeout(weekly, 4000); } else soft(); },
-    p => { party = p; if(!first) soft(); },
+    s => { state = Object.assign({progress:{}, revealed:{}, endings:{}}, s); if(first){ first = false; route(); setTimeout(() => { if(!isTester()) weekly(); }, 4000); } else soft(); },
+    p => { const k = party.tester; party = p; if(k) party.tester = k; if(!first) soft(); },
     e => toast("Немає зв'язку з базою: " + (e.code || e.message))
   );
   store.watchBrew(o => { brew = Object.fromEntries(Object.entries(o).filter(([, e]) => { try{ return BT[e.type] && e.x.n && !!BAL[e.type](cook(e.type, clone(e.x))); }catch(x){ return false; } })); KBM = null; WT = null; WN = null; UN = null; if(!first) soft(); });
   store.watchTable(u => { u = /^https?:\/\/[^\s"<>]+$/.test(u) ? u : ""; if(u === tableUrl) return; tableUrl = u; if(!first){ if(view === "#tableview") renderTable(); renderNav(); } });
   store.onAuth(async u => {
-    if(keyOff){ keyOff(); keyOff = null; } player = null;
+    if(keyOff){ keyOff(); keyOff = null; } player = null; P.members = CREW;
     if(u && /^k[0-9a-f]{24}@/.test(u.email || "")){ user = null; campaign = null; preview = false; playerLogin(u); return; }
     user = u; if(u){ await afterLogin(); weekly(); store.loadKeys().then(k => { keys = k; }).catch(e => { if(e.code === "permission-denied"){ rulesBad = true; if(view === "#deskview" && !typing()) renderDesk(); } }); } else { campaign = null; preview = false; route(false); }
   });
-  setInterval(weekly, 36e5);
+  setInterval(() => { if(!isTester()) weekly(); }, 36e5);
 })();
 
 </script>
