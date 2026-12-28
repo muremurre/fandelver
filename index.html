@@ -355,10 +355,10 @@ button,a,input,select{-webkit-tap-highlight-color:transparent}
 
 @media (min-width:901px){.charv{background:linear-gradient(90deg,var(--pine) 372px,transparent 0)}.hs{position:sticky;top:var(--top);align-self:start;max-height:calc(100vh - var(--top));overflow-y:auto;scrollbar-width:thin;scrollbar-color:#45645a transparent}}
 /* кубик */
-.roll{position:fixed;right:32px;bottom:28px;z-index:45;max-width:min(520px,calc(100vw - 24px));display:flex;align-items:center;gap:16px;padding:13px 12px 13px 16px;background:var(--bgd);color:var(--lt);border-radius:6px;box-shadow:0 0 0 2px var(--gold),0 14px 30px rgba(0,0,0,.35);visibility:hidden;opacity:0}
-.roll.on{visibility:visible;opacity:1;animation:rollin .28s cubic-bezier(.2,1.3,.4,1)}.roll svg{color:var(--gold-hi);flex:none}.roll.on svg{animation:spin .5s ease-out}
-.roll div{line-height:1.25;min-width:0}.roll b{display:block;font-size:19px}.roll span{display:block;font-size:16px;color:#cdbd99}.roll .rx{color:var(--gold-hi)}.roll strong{font:700 46px/1 var(--body);font-variant-numeric:lining-nums;color:var(--gold-hi);margin-left:auto}
-.roll button{align-self:flex-start;width:32px;height:32px;background:none;border:0;color:#cdbd99;font-size:22px;line-height:1;padding:0}
+
+
+
+
 @keyframes rollin{from{transform:translateY(20px);opacity:0}}@keyframes spin{from{transform:rotate(-200deg)}}
 
 /* стіл майстра */
@@ -416,7 +416,7 @@ button,a,input,select{-webkit-tap-highlight-color:transparent}
   .row{grid-template-columns:minmax(0,1fr) auto auto;gap:8px}.row .d{min-width:0;font-size:17px}.row .b em{display:none}.row .b svg{display:none}.row .b{min-width:58px;padding-inline:12px}
   .bio{grid-template-columns:minmax(0,1fr)}.bio>:first-child{order:2}.purse input{width:130px}
   .additem{grid-template-columns:1fr 64px 76px}.additem .b{grid-column:1/-1}
-  .roll{left:12px;right:12px;bottom:calc(80px + env(safe-area-inset-bottom));max-width:none}.toast{bottom:auto;top:62px;width:max-content}#mine .lg{display:none}
+  .toast{bottom:auto;top:62px;width:max-content}#mine .lg{display:none}
   .deskv{grid-template-columns:minmax(0,1fr)}.dk-a,.dk-i,.dk-p{padding:20px 16px}.dk-a h1{font-size:34px}.dk-p{display:block}.pm{border-bottom:1px solid var(--night-2)}
   .card-edit{grid-template-columns:minmax(0,1fr)}.card-edit fieldset,.ce-actions{grid-column:1;min-width:0}.ce-portrait{grid-row:auto;max-width:260px}.ce-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ce-grid.six{grid-template-columns:repeat(3,minmax(0,1fr))}
   .modal{padding:8px}.modal-box{padding:20px 16px}.kbm-box{max-height:94vh;max-height:94dvh}
@@ -447,7 +447,7 @@ body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 .top nav [aria-current]{color:var(--gold-hi);box-shadow:none;background:radial-gradient(ellipse 60% 70% at 50% 100%,rgba(226,160,80,.32),transparent),linear-gradient(90deg,transparent,var(--gold-hi),transparent) bottom/100% 2px no-repeat}
 .top nav .locked{color:#7d705a}.locked small{color:#a08e6b}
 .pvbar{background:#3a2c14;color:var(--lt);border-bottom:1px solid var(--gold)}
-.music.open .mpop,.toast,.roll,.modal-box{background:#0d0b09;box-shadow:0 0 0 1px var(--gold),0 0 0 4px #0d0b09,0 0 0 5px #4d402b,0 18px 50px #000;border:0;border-radius:0;color:var(--lt)}
+.music.open .mpop,.toast,.modal-box{background:#0d0b09;box-shadow:0 0 0 1px var(--gold),0 0 0 4px #0d0b09,0 0 0 5px #4d402b,0 18px 50px #000;border:0;border-radius:0;color:var(--lt)}
 .modal{background:rgba(0,0,0,.78)}.modal-box input{background:#080706}
 .bnav{border-top:1px solid #6b5a3a;background:linear-gradient(#15110d,#0a0807)}
 
@@ -509,7 +509,7 @@ body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 .u{border-radius:0;background:linear-gradient(90deg,#1e1914,#14110e);box-shadow:inset 0 0 0 1px #2f2820}.u .z button{border-radius:0;border-color:#4d402b}.u .z .rm{border:0}
 .u.on{background:linear-gradient(90deg,#4a1810,#1c0d09);box-shadow:0 0 0 1px var(--gold-hi),0 0 24px rgba(224,100,46,.28)}.u.on span{color:#d6bfa2}
 .pm{border-color:#33291c}.pm>img{border-radius:0;box-shadow:0 0 0 1px #6b5a3a}
-.roll strong{text-shadow:0 0 24px rgba(240,160,80,.7)}
+
 .colophon,.colophon button{color:var(--ink-2)}
 @media (max-width:1280px){.charv{background:linear-gradient(90deg,var(--pine) 320px,transparent 0)}}
 @media (max-width:900px){.hcard,.hcard>img{height:112px}.charv{background:none}.hs-pic{height:auto;background:none}.hs-pic::before{display:none}.hs-pic>div:not(.hs-ac){background:none}.hs-pic>img,.hs-pic>.noimg{border-radius:0;box-shadow:0 0 0 1px var(--gold)}.hs-top{border-bottom:1px solid #6b5a3a;background:#0e0c0a}.hs-ac svg{color:#3a2f20}
@@ -589,7 +589,7 @@ body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 .dsr.s .on::before{background:var(--gold-hi)}.dsr.f button::before{border-color:#c2503a}.dsr.f .on::before{background:#d2503a}
 .dsb,.hdr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.dsb .b,.hdr .b{min-height:44px;padding:4px 16px}.hdr span{margin-right:auto}.hdr .b:disabled{opacity:.45}
 .hs-hp .thp{font-style:normal;font-weight:700;color:var(--gold-hi)}.hs-act{grid-template-columns:1fr 1fr}
-.roll .re{width:auto;height:auto;min-height:36px;margin-top:8px;padding:4px 12px;border:1px solid var(--gold);color:var(--gold-hi);font-size:16px}
+
 @media (max-width:1180px){.vit{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.vt span{line-height:1.15}.vit{gap:8px}.vi{padding:4px 10px;gap:12px}.vt{padding:4px 10px;justify-content:space-between}.vit .b{padding:4px 6px}.death,.restp{padding:12px 14px 14px}}
 @media (max-width:520px){.vit .b{white-space:normal;font-size:16.5px;line-height:1.15}.restp .hdr span{flex-basis:100%}}
@@ -597,10 +597,10 @@ body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 .rs .slot{display:flex;flex-wrap:wrap}.rsn{display:flex;align-items:center;gap:8px}.rsn .b{min-width:40px}
 .resf{display:grid;grid-template-columns:minmax(0,1fr) 70px auto auto;gap:8px;margin:12px 0}.resf .link{grid-column:1/-1;justify-self:start}
 .exh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0}.exh .b{min-width:42px;min-height:40px}.exh b{font-size:22px;min-width:18px;text-align:center}.exh small{font-size:15.5px;color:var(--ink-2)}.exh.on b,.exh.on small{color:#e07a5e}.exh .b:disabled,.rs .b:disabled{opacity:.4}
-.tw{font-style:normal;font-weight:400}.roll .pks{flex:1}.roll .pks p{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0}.roll .pks .re{margin:0}
+.tw{font-style:normal;font-weight:400}
 .ro [data-resi]{pointer-events:none}
 @media (max-width:520px){.resf{grid-template-columns:1fr 70px}.resf select,.resf .b{grid-column:auto}}
-.row [data-two]{grid-column:2/-1;justify-self:end;width:auto;padding-inline:16px;margin-top:-2px}
+
 .rs>.slot:last-child,.rs>.rsn:last-child{grid-column:2/-1;justify-self:end}
 /* вікно листа */
 .shb{position:relative;width:min(620px,100%);max-height:92vh;max-height:92dvh;overflow:auto;padding:24px 26px 0;outline:0}.shb::after{content:"";display:block;height:22px}
@@ -618,8 +618,8 @@ body{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 /* лист */
 .mxh{background:none!important;border:0!important;transform:none!important;width:auto!important;height:auto!important;font:inherit!important;color:inherit;padding:0 2px!important;grid-row:auto!important;grid-column:auto!important;text-decoration:underline;text-decoration-color:#6b5a3a;text-underline-offset:5px}.mxh::before{content:none!important}
 button.hs-ac{border:0;background:none;color:inherit;padding:0}@media (min-width:901px){button.hs-ac{display:none}}
-.wn{display:block;border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--lt);text-align:left}.wn:hover,.nv:hover{color:var(--gold-hi)}
-.sk li{display:flex;align-items:stretch}.sk li>button:first-child{flex:1;min-width:0}.sk .nv{flex:none;min-width:48px;text-align:right;border:0;background:none;color:var(--gold-hi);font:700 19px/1 var(--body);font-variant-numeric:lining-nums;text-decoration:underline;text-decoration-color:#5a4b33;text-underline-offset:5px}
+.wn{display:block;border:0;background:none;padding:0;font:inherit;font-weight:700;color:var(--lt);text-align:left}.wn:hover{color:var(--gold-hi)}
+.sk li{display:flex;align-items:stretch}.sk li>button:first-child{flex:1;min-width:0}
 .lvb{grid-column:1/-1;border-color:var(--gold)!important;color:var(--gold-hi)!important}
 .acb{border:1px solid #5a4b33;background:none;color:var(--ink);padding:4px 14px;min-height:42px;font-size:17px}.acb b{font-size:22px;color:var(--gold-hi)}
 .gear{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 16px}.gp{display:none}.gt{border:1px dashed #4d402b;padding:12px 14px;display:flex;flex-direction:column;gap:2px;min-width:0}.gt.on{border:1px solid var(--gold);background:#17120d}.gt>span{color:var(--ink-2);font-size:16px}.gt b{font-size:18px;color:var(--ink);line-height:1.2;overflow-wrap:anywhere}.gt.on b{color:var(--lt)}.gt small{color:var(--ink-2);font-size:16px;line-height:1.25}.gt .link{align-self:flex-start;margin-top:auto;padding-top:6px}
@@ -703,11 +703,11 @@ a.wayl:hover .fl,a.wayl:focus-visible .fl{filter:saturate(1) brightness(1.1) dro
 .seg{border:1px solid var(--b3)}.seg button{font-size:16px;color:var(--ink-3)}.seg [aria-pressed=true]{background:#2c1d10;color:var(--gold-hi)}
 .row,.row:hover,.spl li,.spl li:hover,.items li:not(.kb-empty){background:none;border:0!important}
 .acts .row{display:grid;grid-template-columns:auto minmax(0,1fr) auto 124px;gap:4px 14px;padding:7px 0;align-items:center}.row .wn,.row div b{font:600 20px/1.2 var(--body);color:var(--lt)}.row div span,.row div>span{display:block;font-size:16px;line-height:1.25;color:var(--ink-3)}.row .d{font:400 22px/1 var(--title);color:var(--lt)}
-.hit{background:none;box-shadow:none;font-size:27px;min-width:52px;padding:4px 8px}.hit:hover{box-shadow:inset 0 0 0 1px var(--b2)}.dg,.sp .b.f{gap:9px;background:linear-gradient(#6d140e,#430a07);color:#f5e9d6;box-shadow:inset 0 0 0 1px #93402c,inset 0 0 0 3px #2b0705;font-size:21px}.dg:hover{background:linear-gradient(#8a1c13,#560e09);box-shadow:inset 0 0 0 1px #c0603f,inset 0 0 0 3px #2b0705}.dg:disabled{opacity:.45}.dg.crit{background:linear-gradient(#d58a35,#8a4a12);color:#1a0b04;box-shadow:inset 0 0 0 1px #ffd9a8}.di{color:#f0c9a0;flex:none}.crit .di{color:inherit}.sp .b.f{font-size:18px;padding-inline:8px}
-.acts .rs>.slot{justify-self:end;flex-wrap:nowrap;grid-column:3}.acts .rs>.slot:last-child,.acts .rs>.rsn:last-child,.acts .rs>.dg:last-child:nth-child(3),.acts .rs>.link:last-child{grid-column:3/-1;justify-self:end}.acts .rs>.dg:last-child:nth-child(3){grid-column:4;justify-self:stretch}.row [data-two]{grid-column:3/-1;font-size:18px}.resl{margin:10px 0 0}
+.hit{background:none;box-shadow:none;font-size:27px;min-width:52px;padding:4px 8px}.hit:hover{box-shadow:inset 0 0 0 1px var(--b2)}.dg{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:42px;box-sizing:border-box;padding:4px 12px;background:#1a0b08;color:#f5e9d6;box-shadow:inset 0 0 0 1px #5a2a1e;font-size:21px}.di{color:#f0c9a0;flex:none}
+.acts .rs>.slot{justify-self:end;flex-wrap:nowrap;grid-column:3}.acts .rs>.slot:last-child,.acts .rs>.rsn:last-child,.acts .rs>.dg:last-child:nth-child(3),.acts .rs>.link:last-child{grid-column:3/-1;justify-self:end}.acts .rs>.dg:last-child:nth-child(3){grid-column:4;justify-self:stretch}.row>.two2{grid-column:3/-1;justify-self:end;font-size:17px;color:var(--ink-3)}.resl{margin:10px 0 0}
 .two{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;margin-top:6px}
 .chips>*{border:1px solid var(--b3);background:#0f0b09;color:var(--ink-2);padding:6px 14px;font-size:16.5px;display:inline-flex;align-items:center;gap:7px}.chips>button:hover{background:#2a1c11;color:var(--lt)}.chips>.on,.chips>.on:hover{background:#2c1d10;border-color:var(--bz);color:#f0dfc0}.chips>.bad,.chips>.bad:hover{background:#430a07;border-color:#93402c}
-.sk button{border-bottom-color:#231a13;font-size:18px}.sk .nv{font:400 23px/1 var(--title);color:var(--lt);text-decoration-color:var(--b3);border-bottom:1px solid #231a13}.sk .pf span::before{content:"";display:inline-block;width:9px;height:9px;margin:0 10px 2px 2px;transform:rotate(45deg);background:var(--bz)}
+.sk button{border-bottom-color:#231a13;font-size:18px}.sk b{font:400 23px/1 var(--title);color:var(--lt)}.sk .pf span::before{content:"";display:inline-block;width:9px;height:9px;margin:0 10px 2px 2px;transform:rotate(45deg);background:var(--bz)}
 .link{color:var(--ink-2)}
 .robar{background:#120d0a;border-color:var(--b3)}
 /* малий герой угорі вкладок */
@@ -741,7 +741,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--bz)!important}
 .wp .dot{background:#0c0908;border-color:var(--b2);border-radius:0;transform:rotate(45deg) scale(.78)}.wp .dot>*{transform:rotate(-45deg)}.wp .dot{font-size:0}.wp .dot svg{color:inherit}.wp.done .dot{background:linear-gradient(#a32a19,#5a0f0a);box-shadow:0 0 0 1px var(--bz);color:#ffe0b8}.wp.current .dot{background:#2c1d10;border-color:var(--bz);box-shadow:0 0 18px #e2653f88}.leaf h2{text-transform:none}
 .dkt{background:none;border-color:var(--b3)}.dkt button{font:18px var(--body);letter-spacing:0}.dkt [aria-pressed=true]{color:var(--lt);background:linear-gradient(#a32a19,#a32a19) bottom/100% 2px no-repeat}.dk-i{background:#0c0908b3;border-color:var(--b3)}.dk-p{background:none}.fi>*{background:#120d0a;border-color:var(--b3)}.u{background:#120d0a;box-shadow:inset 0 0 0 1px var(--b3)}.u .n{font:400 26px/1 var(--title)}.u.on{background:linear-gradient(90deg,#430a07,#160907);box-shadow:0 0 0 1px var(--bz)}.pm{border-color:#231a13}.pm>img{box-shadow:0 0 0 1px var(--b2)}
 .setup{border-color:var(--b2);background:#120d0a}.death{background:linear-gradient(#300b07,#120706)}.death,.restp{border-color:var(--b2)}.death h2,.restp h2{font-size:26px}
-.roll{background:#0d0a08;box-shadow:0 0 0 1px var(--bz),0 0 0 5px #0d0a08,0 0 0 6px var(--b3),0 14px 30px #000}.roll strong{font:400 56px/1 var(--title);color:var(--lt);text-shadow:0 0 24px #e2653faa}.roll svg{color:var(--bz)}
+
 .toast{background:#0d0a08;box-shadow:0 0 0 1px var(--bz),0 10px 24px #000}
 .gate{background:radial-gradient(ellipse at 50% 40%,#1f130c,#080605 70%)}
 .empty .btn{margin-top:6px}
@@ -781,7 +781,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--bz)!important}
 .view h1::after,.view h1::before,.now h1::after{content:none!important}
 .way .arc{margin:-20px -6px 0;-webkit-mask:linear-gradient(#000 64%,transparent 97%);mask:linear-gradient(#000 64%,transparent 97%)}.way .arc::before{content:none}.way .arc-in,.way .arc>svg{inset:20px 20px 0;width:auto;height:auto}.way .arc>svg{width:calc(100% - 40px);height:calc(100% - 20px)}
 .hs-pic .arc{margin:-20px -20px 0}.hs-pic .arc-in,.hs-pic .arc>svg{inset:20px 20px 0;width:auto;height:auto}.hs-pic .arc>svg{width:calc(100% - 40px);height:calc(100% - 20px)}
-.sk .nv{width:auto;display:block;padding:7px 4px}
+
 .vit{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .wlock{top:auto;bottom:84px;width:44px;height:44px;margin-left:-22px;margin-top:0}
 .hs-hp input{text-align:center}
@@ -810,9 +810,8 @@ input,select,textarea,button,output{font-variant-numeric:lining-nums!important}
 @media (min-width:901px){.hs-hp label{grid-column:2}.ro .hs-hp{grid-template-columns:0 1fr 0}}
 @media (max-width:900px){.ro .hs-hp,.ro .hmini .hs-hp{grid-template-columns:1fr}.ro .hs-hp label{grid-column:1}.robar{flex-wrap:wrap}.robar span{flex:1 1 200px}.robar .b{width:100%}}
 /* гість без ключа: дивиться, але не кидає */
-.nr .acts .seg,.nr [data-cast],.nr .one,.nr .ita [data-two]{display:none!important}
-.nr #charview :disabled{cursor:default;opacity:1;filter:none}.nr #charview .abs>button:disabled>svg{filter:none}.nr #charview .hit:disabled{box-shadow:none}.nr #charview .dg:disabled{background:#1a0b08;box-shadow:inset 0 0 0 1px #5a2a1e}.nr #charview .sk button:disabled{background:none}
-@media (min-width:901px){.nr .acts .sp .d{grid-column:4;justify-self:center}}
+.nr #charview :disabled{cursor:default;opacity:1;filter:none}
+@media (min-width:901px){.acts .sp .d{grid-column:4;justify-self:center}}
 /* правки після перевірки всіх ширин */
 .party-lead{margin-bottom:52px}
 .hs-doll>.hs-cam{right:0;top:18px}
@@ -820,7 +819,7 @@ input,select,textarea,button,output{font-variant-numeric:lining-nums!important}
 @media (min-width:901px) and (max-width:1180px){.charv[data-t=magic]{grid-template-columns:minmax(0,1fr)}.charv[data-t=magic] .hm{width:100%}.mg-n{gap:26px}}
 @media (max-width:900px){.lgk{display:none}.hs-doll>.hs-cam{display:none}
   .acts .row,.acts .rs,.acts .sp{grid-template-columns:50px minmax(0,1fr) auto auto;gap:2px 10px;padding:9px 0}.acts .row>.tl{grid-column:1;grid-row:1/3;align-self:start}.acts .row>div{display:contents}.acts .row>div>.wn,.acts .row>div>b{grid-column:2;grid-row:1;align-self:center}.acts .row>div>span{grid-column:2/-1;grid-row:2}
-  .acts .row>.hit,.acts .rs>.slot:not(:last-child),.acts .rs>.rsn:not(:last-child){grid-column:3;grid-row:1;justify-self:end}.acts .row>.dg,.acts .rs>.dg:last-child:nth-child(3),.acts .sp>.b.f{grid-column:4;grid-row:1}.acts .rs>.slot:last-child,.acts .rs>.rsn:last-child,.acts .rs>.link:last-child{grid-column:3/-1;grid-row:1;justify-self:end}.acts .row>[data-two]{grid-column:2/-1;grid-row:3;justify-self:end;margin-top:4px}.nr .acts .sp .phd{display:inline}
+  .acts .row>.hit,.acts .rs>.slot:not(:last-child),.acts .rs>.rsn:not(:last-child){grid-column:3;grid-row:1;justify-self:end}.acts .row>.dg,.acts .rs>.dg:last-child:nth-child(3){grid-column:4;grid-row:1}.acts .rs>.slot:last-child,.acts .rs>.rsn:last-child,.acts .rs>.link:last-child{grid-column:3/-1;grid-row:1;justify-self:end}.acts .row>.two2{grid-column:2/-1;grid-row:3;justify-self:end;margin-top:4px}.acts .sp .phd{display:inline}
 }
 @media (min-width:561px) and (max-width:900px){
   .hero0>svg{height:460px}.now{padding:52px 28px 0;min-height:430px}.now>*{max-width:390px}.now h1{font-size:44px}
@@ -1010,6 +1009,7 @@ input,select,textarea,button,output{font-variant-numeric:lining-nums!important}
 .gt-bar .hx{position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);padding:1px 9px 2px;background:#140c09;border:1px solid #a37c42;color:#ffe9cf;font:14.5px/1.3 var(--body);white-space:nowrap}.gt-bar .ac{position:absolute;left:-9px;top:-3px;width:32px;height:36px;display:grid;place-items:center;font:600 15px var(--body);color:#ffe9cf}.gt-bar .ac svg{position:absolute;inset:0;width:32px;height:36px;color:#3a2a1b;stroke:#a37c42;stroke-width:26}.gt-bar .ac b{position:relative;font-weight:600}
 .gt-bar .str{position:relative;flex:0 1 auto;min-width:0;height:60px;display:flex;align-items:center;gap:8px;padding:0 48px 0 50px;margin:20px -38px 0;background:linear-gradient(#17100cf7,#0a0706f7);border:solid #a37c42;border-width:1px 0;box-shadow:inset 0 1px 0 #3d2c1a,inset 0 -1px 0 #3d2c1a,0 10px 26px #000b}.gt-bar .cap{width:14px;height:62px;margin:20px 0 0 38px;background:linear-gradient(#17100cf7,#0a0706f7);border:solid #a37c42;border-width:1px 1px 1px 0;box-sizing:border-box}.gt-bar .str:has(+.cap){margin-right:0;padding-right:4px}.gt-bar .str+.cap{margin-left:0}
 .gt-bar .sc{display:flex;align-items:center;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none;overscroll-behavior:contain}.gt-bar .sl{position:relative;flex:none;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid #4a3824;background:radial-gradient(#2a1c12,#120b08);color:#e6d3ac}.gt-bar .sl .tl{all:unset;display:grid;place-items:center;color:inherit}.gt-bar .sl svg{width:30px;height:30px}.gt-bar .sl.q{color:#b9a98c}.gt-bar .sl.q svg{width:24px;height:24px}.gt-bar .sl em{position:absolute;right:2px;bottom:0;font:600 13px/15px var(--body);color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}.gt-bar .sl:hover:not(:disabled),.gt-bar .sl[aria-pressed=true]{border-color:#d8ad62;color:#fff0cc;box-shadow:0 0 12px #d8942f66}.gt-bar .sl[aria-pressed=true]{background:#4a140c}.gt-bar .sl.none{opacity:.5}.gt-bar .sl.tx{width:auto;display:flex;align-items:center;gap:6px;padding:0 10px 0 7px;font-size:15px;white-space:nowrap}
+.gtb .gt-bar .gbk{flex:none;display:flex;align-items:center;gap:8px;height:46px;padding:0 12px 0 9px;border:1px solid #d8ad62;background:linear-gradient(#6d140e,#430a07);color:#ffe6b0;font:16px/1.1 var(--body);text-align:left;box-shadow:0 0 14px #d8942f55}.gt-bar .gbk span{width:min-content}.gt-bar .gbk svg{flex:none;width:30px;height:30px}.gtb .gt-bar .gbk:hover{background:linear-gradient(#8a1c13,#560e09);color:#fff}
 .gt-bar .dv{flex:none;width:8px;height:8px;transform:rotate(45deg);background:#a37c42;margin:0 5px}.gt-bar .bigs{display:flex;flex:none;gap:2px;padding-left:8px;border-left:1px solid #4a3824}.gtb .gt-bar .big{display:grid;justify-items:center;gap:2px;min-width:50px;height:52px;padding:5px 5px 0;border:0;background:none;color:#e9cf98;font-size:13px;line-height:1}.gt-bar .big span{color:#c9b48c}.gt-bar .big svg{width:26px;height:26px}.gt-bar .big:hover,.gt-bar .big[aria-pressed=true]{background:#2c0f0a;color:#fff0cc}
 .gt-bar .tab{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);height:25px;padding:0 26px;display:flex;align-items:center;gap:15px;font-size:14.5px;background:#17100cf7;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 100%,0 100%);white-space:nowrap}.gt-bar .tab b{font-weight:400;display:flex;gap:7px;align-items:center}.gt-bar .tab b::before{content:"";width:9px;height:9px;transform:rotate(45deg);background:#e2a43c;box-shadow:0 0 7px #e2a43c}.gt-bar .tab .no{color:#8a7d6c}.gt-bar .tab .no::before{background:none;border:1px solid #6b5a48;box-shadow:none;width:8px;height:8px}.gt-bar .tab .set{color:#ffb08a}.gt-bar .tab .lk{min-height:0}.gt-bar .tab .ck{min-height:0;gap:6px}.gt-bar .tab .ck input{width:16px;height:16px}
 .gt-bar .mvl{position:absolute;left:46px;right:44px;top:-2px;height:3px;background:#2a2016}.gt-bar .mvl i{display:block;height:3px;background:linear-gradient(90deg,#8a6a2e,#ffd98a);box-shadow:0 0 8px #e2a43c;transition:width .35s}
@@ -1046,6 +1046,7 @@ body.emb .top,body.emb .colophon,body.emb .hsw,body.emb #bnav a{display:none!imp
   .gt-sheet{border:0}
 }
 @media(min-width:901px){.on-table .toast{bottom:152px}}
+@media(min-width:901px) and (max-width:1280px){.gtb:is(.sided,:has(.gt-sheet:not(.hidden))) .gt-bar :is(.gbk,.big) span{display:none}.gtb:is(.sided,:has(.gt-sheet:not(.hidden))) .gt-bar .gbk{padding:0 8px}.gtb:is(.sided,:has(.gt-sheet:not(.hidden))) .gt-bar .big{min-width:36px;place-items:center;padding:0 4px}}
 @media(max-width:900px){.gtb.fighting:has(.gt-bar:not(.hidden)) .gt-feed{top:146px}}
 @media(max-width:900px) and (max-height:560px){.gt-bar .bigs,.gt-bar .str:has(~.endt) .bigs{flex-direction:row;right:62px;bottom:calc(100% + 34px)}}
 .gt-win .wr .wn{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:2px 0;border:0;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}.gt-win .wr .wn:hover b{color:#f0c46a}.gt-win .wn .nn{display:grid;gap:1px;min-width:0}.gt-win .wn small{color:#a3927a;font-size:13px;line-height:1.25}.gt-win .wr .wn .tl{width:44px;height:44px}.gt-win .wi{padding:8px 10px 12px;border-bottom:1px solid #2a1f16;background:#0b0705;font-size:15px;line-height:1.45}.gt-win .wi dl{margin:0 0 6px}.gt-win .wi dl>div{display:flex;gap:8px}.gt-win .wi dt{color:#a3927a}.gt-win .wi dd{margin:0}
@@ -1160,7 +1161,6 @@ body.emb .top,body.emb .colophon,body.emb .hsw,body.emb #bnav a{display:none!imp
 
 <footer class="colophon"><span id="sync"></span>. <button id="dmBtn" type="button">Увійти</button></footer>
 <nav class="bnav" id="bnav" aria-label="Меню"></nav>
-<div id="roll" class="roll" role="status" aria-live="polite"></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <div id="photoModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="photoH">
@@ -5269,7 +5269,7 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
   let view = "#home";
   function show(v){ view = v; VIEWS.forEach(x => $(x).classList.toggle("hidden", x !== v)); document.body.classList.toggle("on-hero", v === "#charview"); }
   // «мій герой»: вибирає лише майстер або гравець із ключем на всіх героїв, гість тільки дивиться
-  // кубики кидають лише майстер і гравці з ключем
+  // позначати в листі можуть лише майстер і гравці з ключем
   const canRoll = () => !preview && !!(user || player);
   const canPick = () => !preview && !!(user || (player && player.heroes[0] === "*"));
   const myHero = () => { if(player && player.heroes[0] !== "*") return player.heroes[0]; if(!canPick()) return ""; const id = localStorage.getItem("fandelver-hero"); return P.members.some(m => m.id === id) ? id : ""; };
@@ -5278,7 +5278,6 @@ window.PORTRAITS={"ada":"data:image/webp;base64,UklGRv7EAABXRUJQVlA4IPLEAACw/gKd
     if(isTester()){ if(h === "stil" || h === "maysternya"){ h = "gra"; history.replaceState(null, "", "#gra"); } else if(h !== "gra") testPull(); }
     const [pid, st] = h.split("/"), p = META.find(x => x.id === pid), m = P.members.find(x => "hero-" + x.id === h);
     const hs = hero;
-    if(!(m && m === hs)) $("#roll").classList.remove("on");
     current = null; hero = null;
     if(p && canOpen(p.id)){
       const k = parseInt(st);
@@ -6006,38 +6005,14 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     return [w.n, sign(mod + prof + (w.mb || 0)), dice + (w.o && w.o.xd ? "+" + w.o.xd : "") + (mod + (w.mb || 0) ? sign(mod + (w.mb || 0)) : ""), t.join(" ").replace(/^./, c => c.toUpperCase())];
   }
 
-  /* ---------- кубики ---------- */
+  /* ---------- числа ---------- */
   const signed = v => (v >= 0 ? "+" : "−") + Math.abs(v);
   const toNum = s => { const m = String(s == null ? "" : s).replace(/[−–]/g, "-").match(/[+-]?\d+/); return m ? +m[0] : null; };
   const die = n => { const a = new Uint32Array(1); crypto.getRandomValues(a); return 1 + Math.floor(a[0] / 4294967296 * n); };
-  let adv = 0;            // 1 перевага, -1 перешкода
-  let crit = "";          // атака, що щойно влучила критично
-  function rollDice(expr, bonus = 0, dbl = false){
-    const s = String(expr).split(" / ")[0].replace(/[−–]/g, "-").replace(/\s+/g, "");
-    let total = bonus, any = false; const parts = [];
-    s.replace(/([+-]?)(?:(\d*)[кkdд](\d+)|(\d+))/gi, (_, sg, c, f, flat) => {
-      const k = sg === "-" ? -1 : 1;
-      if(f){ any = true; const r = Array.from({length: Math.min(60, (+c || 1) * (dbl ? 2 : 1))}, () => die(+f)); total += k * r.reduce((a,b) => a + b, 0); parts.push(r.join("+")); }
-      else { total += k * +flat; bonus += k * +flat; }
-      return "";
-    });
-    return any ? {total: Math.max(0, total), txt: `на кубиках ${parts.join(", ")}${bonus ? `, ${bonus > 0 ? "бонус" : "штраф"} ${signed(bonus)}` : ""}`} : null;
-  }
   function rollD20(bonus, kind, who){
     const cm = condMode(who === undefined ? hero : who, kind), adv = cm.mode; bonus += cm.pen;
     const a = die(20), b = adv ? die(20) : a, r = adv > 0 ? Math.max(a,b) : adv < 0 ? Math.min(a,b) : a;
     return {r, a, b, adv, bonus, why: cm.why, total: r + bonus, txt: `випало ${r}${adv ? ` (${a} і ${b}, ${adv > 0 ? "перевага" : "перешкода"})` : ""}${bonus ? `, ${bonus > 0 ? "бонус" : "штраф"} ${signed(bonus)}` : ""}`};
-  }
-  function showRoll(title, total, txt, extra, re){
-    if(!canRoll()) return;
-    const el = $("#roll"), can = re && inspOf(re.b) && canEdit(re.b); showRoll.re = can ? re : null;
-    el.innerHTML = `<svg width="46" height="46" aria-hidden="true"><use href="#d20"/></svg><div><b>${esc(title)}</b><span>${esc(txt)}</span>${extra ? `<span class="rx">${esc(extra)}</span>` : ""}${can ? `<button type="button" class="re" data-reroll>Перекинути за натхнення</button>` : ""}</div><strong>${esc(total)}</strong><button type="button" data-rollclose aria-label="Закрити результат">×</button>`;
-    el.classList.remove("on"); void el.offsetWidth; el.classList.add("on");
-    clearTimeout(showRoll.t); showRoll.t = setTimeout(() => el.classList.remove("on"), 12000);
-  }
-  function check(title, bonus, kind){
-    const b = hero, go = x => showRoll(title, x.total, x.txt, [x.r === 20 ? "Натуральні 20!" : x.r === 1 ? "Натуральна 1" : "", x.why].filter(Boolean).join(". ").replace(/^./, c => c.toUpperCase()), b && {b, x, go});
-    go(rollD20(bonus, kind));
   }
 
   /* ---------- правила: навички, рятівні кидки, заклинання ---------- */
@@ -6060,35 +6035,11 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     if(x.up && d && at > x.l) for(let i = x.l; i < at; i++){ const q = x.up.match(/^(\d+)(к\d+)$/), w = dice.match(/^(\d+)(к\d+)$/); dice = q && w && q[2] === w[2] ? (+w[1] + +q[1]) + q[2] : dice + "+" + x.up; }
     return {heal, sv, plus, dice, atk: /Атака заклинанням/.test(e), dc: 8 + profOf(m) + castMod(m), hit: profOf(m) + castMod(m), show: dice ? dice + (plus ? signed(plus) : "") : sv ? "СК " + (8 + profOf(m) + castMod(m)) : ""};
   }
-  async function castSpell(id, ritual, at){
-    if(!canRoll()) return;
-    if(!canEdit(hero) && kbFind("spells", id).l > 0){ await putHero(hero, {}); return; }
-    const b = hero, m = eff(b), x = kbFind("spells", id), patch = {}; let note = "", f = spellFx(m, x);
-    if(x.l > 0 && !ritual && !at && pickSlot(b, x)) return;
-    if(x.l > 0 && !ritual){
-      const slots = clone(slotsOf(b)), l = Object.keys(slots).map(Number).sort((a,c) => a - c).find(k => k >= (at || x.l) && slots[k].u < slots[k].m);
-      if(!l){ toast(`Немає вільної комірки ${x.l} кола. Відновіть їх довгим відпочинком.`); return; }
-      slots[l].u++; f = spellFx(m, x, l); patch.slots = slots; note = `Витрачено комірку ${l} кола`;
-    }
-    if(ritual) note = "Ритуал: на 10 хвилин довше, без комірки";
-    if(x.k && canEdit(b)) patch.conc = id;
-    if(Object.keys(patch).length) await saveHero(b, patch);
-    if(hero === b) renderHero();
-    const sv = f.sv ? `Рятівний кидок цілі: ${f.sv}, СК ${f.dc}` : "";
-    const tail = [sv, note].filter(Boolean).join(". ");
-    if(f.atk){
-      let was = null, d = null;
-      const go = h => { const c = h.r === 20; if(f.dice && c !== was) d = rollDice(f.dice, f.plus, c); was = c;
-        showRoll(x.n + ", атака", h.total, h.txt, [d ? `Шкода, якщо влучили: ${d.total}${c ? " (критичний удар)" : ""}` : "", h.why, tail].filter(Boolean).join(". "), {b, x: h, go}); };
-      go(rollD20(f.hit, "atk"));
-    }else if(f.dice){ const d = rollDice(f.dice, f.plus); showRoll(`${x.n}, ${f.heal ? "зцілення" : "шкода"}`, d.total, d.txt, tail); }
-    else showRoll(x.n, f.sv ? f.dc : "✓", sv || "Заклинання накладено", note);
-  }
 
   /* ---------- лист персонажа ---------- */
   const HTABS = [["fight","Бій","sw","Бій"],["magic","Заклинання","st","Магія"],["bag","Сумка","bg","Сумка"],["bio","Про героя","gr","Герой"]];
   const TABI = {fight: "crossed-swords", magic: "spell-book", bag: "backpack", bio: "scroll-quill"};
-  let heroTab = "fight", tune = false, allSkills = false, markSk = false, bagQ = "", bagCat = "all", spTab = "ready";
+  let heroTab = /[?&]tab=bag/.test(location.search) ? "bag" : "fight", tune = false, allSkills = false, markSk = false, bagQ = "", bagCat = "all", spTab = "ready";
   const shortName = m => String(m.name).split(" ")[0];
   const maxHp = m => toNum(m.hp) || 0;
   const curHp = (b, m) => Math.max(0, Math.min(maxHp(m), toNum(hpNow(b, m)) || 0));
@@ -6097,8 +6048,8 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
   // «7» задає значення, «-3» чи «+2» змінює поточне
   const hpInput = (v, cur) => { const s = String(v).trim().replace(/[−–]/g, "-"), n = parseInt(s); return isNaN(n) ? cur : /^[+-]/.test(s) ? cur + n : n; };
 
-  // без ключа числа видно, але кидати їх не можна: кнопки стають звичайним текстом
-  const ROLLS = "[data-atk],[data-dmg],[data-check],[data-cast],[data-castl],[data-adv],[data-res],[data-resi],[data-vit],[data-ds],[data-reroll]";
+  // лист лише показує: кидки й закляття живуть на столі. Без ключа не можна й позначати витрачене
+  const ROLLS = "[data-res],[data-resi],[data-vit],[data-ds]";
   const lockRolls = () => { if(!canRoll()) document.querySelectorAll(ROLLS.split(",").map(q => "#charview " + q).join(",")).forEach(e => { e.disabled = true; }); };
   let spSel = "", bagSel = "";
   const hpBlock = (b, m) => `<div class="hs-hp"><button type="button" data-hp="-1" data-s="−" aria-label="Мінус 1 хіт">−</button>
@@ -6125,11 +6076,10 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
           : cell(m.ac, "КБ", "ac", gi("shield", 72)) + cell(m.init, "Ініціатива", "init", use("k20", 74)) + cell(exhOf(b) && +walk ? Math.max(0, walk - 5 * exhOf(b)) : walk, same ? "Хода й політ" : fly ? `Хода, політ ${fly[1]}` : "Швидкість", "speed", gi(fly ? "feathered-wing" : "walking-boot", 72)) + cell(m.passive, "Пасивне сприйняття", "passive", gi("all-seeing-eye", 72))}</div></div>
       <div class="abs">${m.stats.map(([k,sc],i) => tune
           ? `<div class="abt"><span>${k}</span><b>${esc(sc)}</b><i><button type="button" data-ab="${i}" data-d="-1" aria-label="${k}: мінус 1">−</button><button type="button" data-ab="${i}" data-d="1" aria-label="${k}: плюс 1">+</button></i></div>`
-          : `<button type="button" data-check="ab${i}" class="${+sc === best ? "hi" : ""}" aria-label="Перевірка: ${k} ${signed(ab(m,i))}">${use(+sc === best ? "shB" : "shA", 92)}<span><u>${k}</u><u class="sm">${k.slice(0, 3)}</u></span><b>${signed(ab(m,i))}</b><small>${esc(sc)}</small></button>`).join("")}</div>${tune ? `<p class="hs-hint">Зміни зберігаються одразу.</p>` : ""}`;
+          : `<button type="button" data-why="ab${i}" class="${+sc === best ? "hi" : ""}" aria-label="${k} ${signed(ab(m,i))}: звідки число">${use(+sc === best ? "shB" : "shA", 92)}<span><u>${k}</u><u class="sm">${k.slice(0, 3)}</u></span><b>${signed(ab(m,i))}</b><small>${esc(sc)}</small></button>`).join("")}</div>${tune ? `<p class="hs-hint">Зміни зберігаються одразу.</p>` : ""}`;
   }
   const pips = (b, only) => Object.entries(slotsOf(b)).filter(([l,v]) => v.m > 0 && (!only || +l === only)).sort((a,c) => a[0] - c[0]).map(([l,v]) => `<span class="slot">${only ? "" : `<em>${ROM[l]}</em>`}${Array.from({length: v.m}, (_,i) => `<button type="button" class="pip gem ${i < v.u ? "used" : ""}" data-slot="${l}" data-i="${i}" aria-label="${l} коло, комірка ${i+1}${i < v.u ? ", витрачена" : ""}"></button>`).join("")}</span>`).join("");
   const mySpells = b => spellsOf(b).map(x => ({...x, d: kbFind("spells", x.id)})).filter(x => x.d).sort((a,c) => a.d.l - c.d.l || a.d.n.localeCompare(c.d.n, "uk"));
-  const castBtn = (m, d) => { const f = spellFx(m, d); return `<button type="button" class="b f" data-cast="${d.id}">${f.dice ? dieIc(f.dice) : ""}${d.l === 0 && f.dice ? "Кинути" : "Накласти"}</button>`; };
 
   const slotLine = b => { const p = pips(b); return p ? `<div class="slots">${p}</div>` : ""; };
   function tabFight(b, m){
@@ -6138,24 +6088,24 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     const G = {a: "", b: "", r: "", o: ""}, kindOf = t => /бонусна/i.test(t) ? "b" : /реакція/i.test(t) ? "r" : /дія/i.test(t) ? "a" : "o";
     G.a = m.attacks.map((a,i) => { const it = itemOf(a[0]), w = KB().weapons.find(x => x.n === a[0]) || (it && it.t === "weapons" ? it.x : null), h2 = twoHand(a, w), n = toNum(a[1]), dmg = /\d*[кkdд]\d/i.test(a[2]);
         return `<div class="row">${itemTile(a[0])}<div><button type="button" class="wn" data-why="atk${i}">${esc(a[0])}</button><span>${esc([a[3], w && w.p].filter(Boolean).join(". "))}</span></div>
-          ${n == null ? `<span class="d">${esc(a[1])}</span>` : `<button type="button" class="b hit" data-atk="${i}" aria-label="Атака: ${esc(a[0])} ${signed(n)}">${signed(n)}</button>`}
-          ${dmg ? `<button type="button" class="b dg ${crit === b.id + i ? "crit" : ""}" data-dmg="${i}" aria-label="Шкода ${esc(a[2])}">${dieIc(a[2])}${esc(a[2].split(" / ")[0])}</button>` : `<span class="d">${esc(a[2])}</span>`}${dmg && h2 ? `<button type="button" class="b" data-dmg="${i}" data-two="1" aria-label="Шкода двома руками ${esc(h2)}">${esc(h2)}<em class="tw"> двома</em></button>` : ""}</div>`; }).join("") || `<p class="kb-empty">Атак ще немає. Додайте зброю з довідника у вкладці «Сумка».</p>`;
-    sp.forEach(x => { const f = spellFx(m, x.d); G[kindOf(x.d.t)] += `<div class="row sp">${tileOf("spells", x.d)}<div><button type="button" class="wn" data-ssel="${x.id}">${esc(x.d.n)}</button><span>${x.d.l ? x.d.l + " коло" : "Замовляння"}, ${esc(lc(x.d.r))}${x.d.k ? ", концентрація" : ""}${f.show ? `<em class="phd">, ${esc(f.show)}</em>` : ""}</span></div><span class="d">${esc(f.show)}</span>${castBtn(m, x.d)}</div>`; });
+          ${n == null ? `<span class="d">${esc(a[1])}</span>` : `<button type="button" class="b hit" data-why="atk${i}" aria-label="Атака: ${esc(a[0])} ${signed(n)}, звідки число">${signed(n)}</button>`}
+          ${dmg ? `<span class="dg">${dieIc(a[2])}${esc(a[2].split(" / ")[0])}</span>` : `<span class="d">${esc(a[2])}</span>`}${dmg && h2 ? `<span class="two2">${esc(h2)} двома</span>` : ""}</div>`; }).join("") || `<p class="kb-empty">Атак ще немає. Додайте зброю з довідника у вкладці «Сумка».</p>`;
+    sp.forEach(x => { const f = spellFx(m, x.d); G[kindOf(x.d.t)] += `<div class="row sp">${tileOf("spells", x.d)}<div><button type="button" class="wn" data-ssel="${x.id}">${esc(x.d.n)}</button><span>${x.d.l ? x.d.l + " коло" : "Замовляння"}, ${esc(lc(x.d.r))}${x.d.k ? ", концентрація" : ""}${f.show ? `<em class="phd">, ${esc(f.show)}</em>` : ""}</span></div><span class="d">${esc(f.show)}</span></div>`; });
     resRows(b, m).forEach(([t, h]) => G[t ? kindOf(t) : "o"] += h);
     const T = {a: "Дія", b: "Бонусна дія", r: "Реакція", o: "Інше"};
     return `${heroTop(b, m)}${vitals(b, m)}${slotLine(b)}
-      <section class="acts">${["a","b","r","o"].filter(k => G[k]).map(k => grp(k === "o" ? "" : k, T[k], k === "a" ? `<div class="seg" role="group" aria-label="Кидок к20">${[[-1,"Перешкода"],[0,"Звичайно"],[1,"Перевага"]].map(([v,l]) => `<button type="button" data-adv="${v}" aria-pressed="${adv===v}">${l}</button>`).join("")}</div>` : "") + G[k]).join("")}${resForm(b, m)}</section>
+      <section class="acts">${["a","b","r","o"].filter(k => G[k]).map(k => grp(k === "o" ? "" : k, T[k]) + G[k]).join("")}${resForm(b, m)}</section>
     <div class="two"><section>
       ${grp("", "Стани")}<div class="chips">
         ${conc ? `<button type="button" class="on" data-unconc aria-label="Завершити концентрацію: ${esc(conc.n)}">Концентрація: ${esc(conc.n)} ×</button>` : ""}
         ${conds.map(c => kbFind("conditions", c)).filter(Boolean).map(c => `<button type="button" class="on bad" data-uncond="${c.id}" aria-label="Зняти стан: ${esc(c.n)}">${gi(iconOf("conditions", c), 20)}${esc(c.n)} ×</button>`).join("")}
         <select id="condAdd" aria-label="Додати стан"><option value="">+ стан</option>${KB().conditions.filter(c => !conds.includes(c.id)).map(c => `<option value="${c.id}">${esc(c.n)}</option>`).join("")}</select></div>${exhHTML(b)}
       ${conds.map(c => kbFind("conditions", c)).filter(Boolean).map(c => `<p class="condx"><b>${esc(c.n)}.</b> ${esc(c.x)}</p>`).join("")}
-      ${grp("", "Рятівні кидки")}<ul class="sk">${m.stats.map(([k],i) => `<li><button type="button" ${markSk ? "data-setsv" : "data-check"}="${markSk ? "" : "sv"}${i}" class="${svProf(m).includes(i) ? "pf" : ""}"><span>${k}</span>${markSk ? `<b>${signed(save(m,i))}</b></button>` : `</button><button type="button" class="nv" data-why="sv${i}" aria-label="${k} ${signed(save(m,i))}: звідки число">${signed(save(m,i))}</button>`}</li>`).join("")}</ul>
+      ${grp("", "Рятівні кидки")}<ul class="sk">${m.stats.map(([k],i) => `<li><button type="button" ${markSk ? "data-setsv" : "data-why"}="${markSk ? "" : "sv"}${i}" class="${svProf(m).includes(i) ? "pf" : ""}"><span>${k}</span><b>${signed(save(m,i))}</b></button></li>`).join("")}</ul>
     </section><section>
       ${grp("", "Навички", `<span class="skb">${known.length && !markSk ? `<button type="button" class="link" data-allsk>${allSkills ? "Лише володіння" : "Показати всі"}</button>` : ""}<button type="button" class="link" data-marksk>${markSk ? "Готово" : "Позначити"}</button></span>`)}
       ${markSk ? `<p class="condx">Натискайте на навичку: ${dot(1)} володіння, ${dot(2)} експертиза, ${dot(0)} немає. Так само позначте рятівні кидки.</p>` : known.length ? "" : `<p class="condx">Показано всі, бо володіння ще не вказано. Натисніть «Позначити» й виберіть навички героя.</p>`}
-      <ul class="sk">${list.map(s => `<li><button type="button" ${markSk ? "data-setsk" : "data-check"}="${markSk ? "" : "sk-"}${s[0]}"><span>${markSk ? dot((m.sk||{})[s[0]] || 0) : ""}${s[1]}${(m.sk||{})[s[0]] === 2 ? " <small>експертиза</small>" : allSkills && known.includes(s) ? " <small>володіння</small>" : ""}</span>${markSk ? `<b>${signed(skill(m, s))}</b></button>` : `</button><button type="button" class="nv" data-why="sk-${s[0]}" aria-label="${s[1]} ${signed(skill(m, s))}: звідки число">${signed(skill(m, s))}</button>`}</li>`).join("")}</ul>
+      <ul class="sk">${list.map(s => `<li><button type="button" ${markSk ? "data-setsk" : "data-why"}="${markSk ? "" : "sk-"}${s[0]}"><span>${markSk ? dot((m.sk||{})[s[0]] || 0) : ""}${s[1]}${(m.sk||{})[s[0]] === 2 ? " <small>експертиза</small>" : allSkills && known.includes(s) ? " <small>володіння</small>" : ""}</span><b>${signed(skill(m, s))}</b></button></li>`).join("")}</ul>
       <p class="condx">Пасивно: Сприйняття ${esc(m.passive)}, Прозорливість ${10 + skill(m, SK.find(s => s[0] === "ins"))}, Розслідування ${10 + skill(m, SK.find(s => s[0] === "inv"))}.</p>
     </section></div>`;
   }
@@ -6165,7 +6115,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     return `<article class="card fr" id="spCard"><header>${tileOf("spells", d, {cls: "xl"})}<div><h2>${esc(d.n)}</h2><p>${esc(d.s)}, ${d.l ? d.l + " коло" : "замовляння"}${d.rit ? ", ритуал" : ""}</p></div></header>
       <ul class="spi">${ln(use("ac-" + k, 20), d.t)}${ln(gi("arrow-scope", 22), d.r)}${ln(gi("hourglass", 21), d.d)}${ln(gi("hand", 21), d.c)}${f.sv ? ln(use("k20", 22), `Рятівний кидок: ${f.sv}, СК ${f.dc}`) : f.atk ? ln(use("k20", 22), `Атака ${signed(f.hit)}`) : ""}${f.dice ? ln(dieIc(f.dice), (f.heal ? "Зцілення " : "Шкода ") + f.show) : ""}</ul>
       <div class="spx">${kbText("spells", d)}</div>
-      <div class="spact">${castBtn(m, d)}${d.l ? `<span class="one">${"<i class='gem'></i>"} одна комірка</span>` : ""}${d.rit ? `<button type="button" class="link" data-cast="${x.id}" data-rit="1">Накласти як ритуал</button>` : ""}${d.l > 0 ? `<label class="prep"><input type="checkbox" data-prep="${x.id}" ${x.p ? "checked" : ""}> підготовлено</label>` : ""}<button type="button" class="link" data-unspell="${x.id}">Прибрати зі списку</button></div></article>`;
+      <div class="spact">${d.l > 0 ? `<label class="prep"><input type="checkbox" data-prep="${x.id}" ${x.p ? "checked" : ""}> підготовлено</label>` : ""}<button type="button" class="link" data-unspell="${x.id}">Прибрати зі списку</button></div></article>`;
   }
   // на якому рівні відкриється наступне коло
   function nextCircle(b, m){ const top = Math.max(0, ...Object.entries(slotsOf(b)).filter(([, v]) => v.m).map(([l]) => +l)), c = clsOf(m); if(!top || top > 8 || !c) return null; for(let L = lvlOf(m) + 1; L <= 20; L++){ const s = slotsAt(c, L) || {}; if(Object.keys(s).some(l => +l === top + 1)) return {l: top + 1, L}; } return null; }
@@ -6215,7 +6165,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
         <p>${esc(x.q)} шт${x.w == null ? `, вага за шт <input class="iwt" data-iw="${k}" inputmode="decimal" placeholder="фнт" aria-label="Вага за штуку: ${esc(x.n)}">` : ", " + num(x.q * x.w) + " фнт"}</p></div></header>
       ${it ? `<details class="itx"><summary>Опис і правила</summary>${kbBody(it.t, it.x)}</details>` : ""}
       ${ed && it && MGB[it.x.id] ? `<label class="mgb">${/Обладунок/.test(it.x.cat) ? "Яка це броня?" : "Яка це зброя?"}<select data-mgb="${k}"><option value="">Виберіть, щоб користуватися</option>${MGB[it.x.id].map(([n, a]) => `<option value="${esc(n)}">${esc(a)}</option>`).join("")}</select></label>` : ""}
-      <div class="ita">${at ? `${toNum(at[1]) == null ? "" : `<button type="button" class="b hit" data-atk="${ai}" aria-label="Атака ${esc(at[1])}">${signed(toNum(at[1]))}</button>`}${/к\d/.test(at[2]) ? `<button type="button" class="b dg" data-dmg="${ai}" aria-label="Шкода ${esc(at[2])}">${dieIc(at[2])}${esc(at[2].split(" / ")[0])}</button>` : ""}` : ""}${ed ? wearBtn(b, m, x.n) : ""}
+      <div class="ita">${at ? `${toNum(at[1]) == null ? "" : `<button type="button" class="b hit" data-why="atk${ai}" aria-label="Атака ${esc(at[1])}: звідки число">${signed(toNum(at[1]))}</button>`}${/к\d/.test(at[2]) ? `<span class="dg">${dieIc(at[2])}${esc(at[2].split(" / ")[0])}</span>` : ""}` : ""}${ed ? wearBtn(b, m, x.n) : ""}
         <span class="itq"><button type="button" class="b" data-inv="dec" data-i="${k}" aria-label="Менше: ${esc(x.n)}">−</button><button type="button" class="b" data-inv="inc" data-i="${k}" aria-label="Більше: ${esc(x.n)}">+</button><button type="button" class="link idl" data-inv="del" data-i="${k}" aria-label="Прибрати: ${esc(x.n)}">Викинути</button></span></div></article>`;
   }
   function tabBio(b, m){
@@ -6242,7 +6192,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
       $("#charview").style.setProperty("--cc", m.color);
       $("#charview").dataset.t = editing ? "edit" : heroTab;
       const mini = editing || heroTab === "fight" ? "" : `<div class="hmini"><button type="button" class="mcam" data-photo aria-label="Змінити фото">${medal(b)}</button><div class="hmn">${nameBlock(m)}</div>${hpBlock(b, m)}</div>`;
-      $("#charview").innerHTML = heroAside(b, m) + `<main class="hm">${canEdit(b) ? "" : `<p class="robar"><svg width="20" height="20" aria-hidden="true"><use href="#lock"/></svg><span>${preview ? "Так бачить героя гість без ключа: лише дивитися." : player ? "Це чужий герой: можна лише дивитися й кидати кубики." : "Лише перегляд. Щоб кидати кубики й змінювати героя, потрібен ключ від майстра."}</span>${player || preview ? "" : `<button type="button" class="b" data-login>Увійти за ключем</button>`}</p>`}${editing ? editorHTML(b, m) : `
+      $("#charview").innerHTML = heroAside(b, m) + `<main class="hm">${canEdit(b) ? "" : `<p class="robar"><svg width="20" height="20" aria-hidden="true"><use href="#lock"/></svg><span>${preview ? "Так бачить героя гість без ключа: лише дивитися." : player ? "Це чужий герой: можна лише дивитися." : "Лише перегляд. Щоб змінювати героя, потрібен ключ від майстра."}</span>${player || preview ? "" : `<button type="button" class="b" data-login>Увійти за ключем</button>`}</p>`}${editing ? editorHTML(b, m) : `
         <div class="htabs"><div role="group" aria-label="Розділи листа">${HTABS.map(([k,l]) => `<button type="button" data-htab="${k}" aria-pressed="${heroTab === k}">${gi(TABI[k], 24)}${l}</button>`).join("")}</div>
           <nav class="hsw" aria-label="Інші персонажі">${P.members.map(x => `<a href="#hero-${x.id}" class="${x === b ? "on" : ""}" title="${esc(eff(x).name)}" aria-label="${esc(eff(x).name)}">${thumb(x)}</a>`).join("")}</nav></div>${mini}
         <div class="hbody">${{fight: tabFight, magic: tabMagic, bag: tabBag, bio: tabBio}[heroTab](b, m)}</div>`}</main>`;
@@ -6273,33 +6223,6 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     if(!o.srv && /^-/.test(s) && to && (party[b.id] || {}).conc) toast(`Концентрація: рятунок Статури, СК ${Math.min(30, Math.max(10, Math.floor(-n / 2)))}.`);
     if(Object.keys(patch).length) await saveHero(b, patch);
   }
-  // натхнення перекидає один к20: з перевагою чи перешкодою вигідно міняти менший кубик
-  function reD20(x){
-    const n = die(20), hi = Math.max(x.a, x.b), lo = Math.min(x.a, x.b), a = x.adv ? hi : n, b = n, r = x.adv > 0 ? Math.max(a, b) : x.adv < 0 ? Math.min(a, b) : n;
-    return {...x, a, b, r, total: r + x.bonus, txt: `натхнення: замість ${x.adv ? lo : x.r} випало ${n}${x.adv ? `, залишили ${r}` : ""}${x.bonus ? `, ${x.bonus > 0 ? "бонус" : "штраф"} ${signed(x.bonus)}` : ""}`};
-  }
-  async function inspire(){
-    const re = showRoll.re; if(!re || !inspOf(re.b) || !canEdit(re.b)) return; showRoll.re = null;
-    if(!await saveHero(re.b, {insp: false})) return;
-    await re.go(reD20(re.x)); if(hero === re.b) renderHero();
-  }
-  async function deathSave(b, x, was){
-    was = was || {ds: dsOf(b)}; x = x || rollD20(0, "death", b); const d = {...was.ds}, patch = {}; let msg;
-    if(x.r === 20){ patch.hpNow = 1; patch.ds = null; msg = "Натуральні 20! Герой приходить до тями з 1 хітом"; }
-    else{
-      if(x.r === 1) d.f = Math.min(3, d.f + 2); else if(x.total >= 10) d.s = Math.min(3, d.s + 1); else d.f = Math.min(3, d.f + 1);
-      if(d.s >= 3 && d.f < 3){ d.s = 0; d.f = 0; d.st = 1; }
-      patch.hpNow = 0; patch.ds = d; msg = d.f >= 3 ? "Третій провал. Герой гине" : d.st ? "Третій успіх. Стан стабільний" : x.r === 1 ? "Натуральна 1: одразу два провали" : x.total >= 10 ? "Успіх" : "Провал";
-    }
-    if(!await saveHero(b, patch)) return;
-    if(hero === b) renderHero(); showRoll(`${shortName(eff(b))}: кидок від смерті`, x.total, x.txt, msg, {b, x, go: y => deathSave(b, y, was)});
-  }
-  async function hitDie(b){
-    const m = eff(b), left = hdLeft(b, m), cur = curHp(b, m), con = ab(m, 2), f = hdDie(m); if(!left || !cur || cur >= maxHp(m)) return;
-    const r = die(f), g = Math.max(1, r + con);
-    if(!await saveHero(b, {hpNow: Math.min(maxHp(m), cur + g), hdu: lvlOf(m) - left + 1})) return;
-    renderHero(); showRoll(`${shortName(m)}: кістка хітів`, "+" + g, `к${f}: ${r}${con ? `, Статура ${signed(con)}` : ""}`, `Тепер ${curHp(b, m)} з ${maxHp(m)} хітів`);
-  }
   async function endShort(b){
     restOpen = ""; const pact = clsOf(eff(b)) === "Чаклун";
     if(pact){ const slots = clone(slotsOf(b)); Object.values(slots).forEach(v => v.u = 0); await saveHero(b, {slots, res: resRest(b)}); } else await saveHero(b, {res: resRest(b)});
@@ -6312,31 +6235,28 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
   }
   const vitTags = (b, m) => { const d = dsOf(b), t = thpOf(b); return [curHp(b, m) ? "" : d.f >= 3 ? "загинув" : d.st ? "без тями, стабільний" : `при смерті: успіхів ${d.s}, провалів ${d.f}`, t ? `тимчасових хітів ${t}` : "", exhOf(b) ? `виснаження ${exhOf(b)}` : "", inspOf(b) ? "натхнення" : ""].filter(Boolean); };
   function vitals(b, m){
-    const ed = canEdit(b), cur = curHp(b, m), max = maxHp(m), ds = dsOf(b), left = hdLeft(b, m), con = ab(m, 2), t = thpOf(b), on = inspOf(b);
+    const ed = canEdit(b), cur = curHp(b, m), max = maxHp(m), ds = dsOf(b), left = hdLeft(b, m), t = thpOf(b), on = inspOf(b);
     const dots = (k, l) => `<div class="dsr ${k}"><span>${l}</span>${[1,2,3].map(i => `<button type="button" data-ds="${k}${i}" ${ed ? "" : "disabled"} class="${ds[k] >= i ? "on" : ""}" aria-label="${l}: ${i}" aria-pressed="${ds[k] >= i}"></button>`).join("")}</div>`;
     const dead = ds.f >= 3, death = cur || !max ? "" : `<div class="death ${dead ? "dead" : ds.st ? "st" : ""}" role="group" aria-label="Рятівні кидки від смерті"><h2>${dead ? "Герой загинув" : ds.st ? "Стан стабільний" : "На межі смерті"}</h2>
-      ${ds.st ? `<p>Герой без тями, але вже не помирає. Нова шкода знову почне кидки.</p>` : dead ? `<p>Повернути його може лише магія. Коли це станеться, впишіть нові хіти.</p>` : `<p>На початку кожного ходу кидайте к20: 10 і більше успіх, менше провал.</p>`}
+      ${ds.st ? `<p>Герой без тями, але вже не помирає. Нова шкода знову почне кидки.</p>` : dead ? `<p>Повернути його може лише магія. Коли це станеться, впишіть нові хіти.</p>` : `<p>У бою на столі кубик кидається сам на початку вашого ходу: 10 і більше успіх, менше провал. Поза столом позначте результат тут.</p>`}
       ${ds.st ? "" : `<div class="dsg">${dots("s", "Успіхи")}${dots("f", "Провали")}</div>`}
-      ${ds.st || dead || !ed ? "" : `<div class="dsb"><button type="button" class="b f" data-vit="death">Кинути кубик</button><button type="button" class="b" data-vit="stab">Стабілізували</button></div>`}</div>`;
-    const rest = restOpen !== b.id || !ed ? "" : `<div class="restp"><h2>Короткий відпочинок</h2><p>Щонайменше година спокою. Витрачайте кістки хітів, щоб підлікуватися.</p>
-      <div class="hdr"><span>Кістки хітів <b>${left} з ${lvlOf(m)}</b></span><button type="button" class="b f" data-vit="hd" ${left && cur < max ? "" : "disabled"}>Кинути к${hdDie(m)}${con ? signed(con) : ""}</button><button type="button" class="b" data-vit="endshort">Завершити</button></div>
+      ${ds.st || dead || !ed ? "" : `<div class="dsb"><button type="button" class="b" data-vit="stab">Стабілізували</button></div>`}</div>`;
+    const rest = restOpen !== b.id || !ed ? "" : `<div class="restp"><h2>Короткий відпочинок</h2><p>Щонайменше година спокою. Кістки хітів кидаються на столі, коли майстер оголошує короткий відпочинок.</p>
+      <div class="hdr"><span>Кістки хітів <b>${left} з ${lvlOf(m)}</b></span><button type="button" class="b" data-vit="endshort">Завершити</button></div>
       ${cur >= max ? `<p>Хіти повні, лікуватися не треба.</p>` : left ? "" : `<p>Кістки скінчилися. Вони повернуться після довгого відпочинку.</p>`}</div>`;
     return `${death}<div class="vit"><label class="vt"><span>Тимчасові хіти</span><input id="thpIn" value="${t || ""}" placeholder="0" inputmode="numeric" autocomplete="off" ${ed ? "" : "disabled"}></label>
-      <button type="button" class="vi ${on ? "on" : ""}" data-vit="insp" aria-pressed="${on}" ${ed ? "" : "disabled"}><i aria-hidden="true"></i><span>Героїчне натхнення<small>${on ? "є, можна перекинути к20" : "немає"}</small></span></button>
+      <button type="button" class="vi ${on ? "on" : ""}" data-vit="insp" aria-pressed="${on}" ${ed ? "" : "disabled"}><i aria-hidden="true"></i><span>Героїчне натхнення<small>${on ? "є, можна перекинути к20 на столі" : "немає"}</small></span></button>
       ${ed ? `<button type="button" class="b" data-vit="short" aria-expanded="${restOpen === b.id}">Короткий відпочинок</button><button type="button" class="b" data-vit="long">Довгий відпочинок</button>` : ""}</div>${rest}`;
   }
   async function vitClick(t){
-    if(t.closest("[data-reroll]")){ await inspire(); return true; }
     if(!hero) return false; const b = hero, d = t.closest("[data-ds]"), z = t.closest("[data-vit]");
     if(d){ const k = d.dataset.ds[0], i = +d.dataset.ds[1], ds = dsOf(b), nx = {...ds, [k]: ds[k] === i ? i - 1 : i}; if(nx.s >= 3 && nx.f < 3){ nx.s = nx.f = 0; nx.st = 1; } await saveHero(b, {ds: nx}); renderHero(); return true; }
     if(!z) return false; const a = z.dataset.vit;
     if(a === "insp"){ await saveHero(b, {insp: !inspOf(b)}); renderHero(); }
     if(a === "short"){ if(!curHp(b, eff(b))) toast("З 0 хітів відпочити не можна. Спершу героя треба підлікувати."); else { restOpen = restOpen === b.id ? "" : b.id; renderHero(); } }
     if(a === "long") await longRest(b);
-    if(a === "hd") await hitDie(b);
     if(a === "endshort") await endShort(b);
     if(a === "stab"){ await saveHero(b, {ds: {s: 0, f: 0, st: 1}}); renderHero(); }
-    if(a === "death") await deathSave(b);
     return true;
   }
   /* ---------- здібності з обмеженим числом використань, виснаження, вплив станів, стріли, гаманець ---------- */
@@ -6375,7 +6295,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     const ed = canEdit(b);
     return resOf(b, m).map(x => [x.act, `<div class="row rs">${tile(ICA[x.id] || nameIcon(x.n) || "star-swirl", {cls: /бонусна/.test(x.act || "") ? "tb" : /реакція/.test(x.act || "") ? "tr" : ""})}<div><b>${esc(x.n)}</b><span>${esc([x.t || "", x.m ? "відновлює " + REST[x.r] : /дія|реакц/.test(x.act || "") ? "" : x.act].filter(Boolean).join(", "))}</span></div>
         ${resEdit && ed ? `<button type="button" class="link" data-res="del" data-id="${x.id}">Прибрати</button>` : `${x.m > 0 && x.m <= 6 ? `<span class="slot">${Array.from({length: x.m}, (_, i) => `<button type="button" class="pip ${i < x.u ? "used" : ""}" data-resi="${i}" data-id="${x.id}" aria-label="${esc(x.n)}, ${i + 1}${i < x.u ? ", витрачено" : ""}"></button>`).join("")}</span>` : x.m ? `<span class="rsn"><button type="button" class="b" data-res="minus" data-id="${x.id}" aria-label="Витратити 1: ${esc(x.n)}">−</button><b>${x.m - x.u}/${x.m}</b><button type="button" class="b" data-res="plus" data-id="${x.id}" aria-label="Повернути 1: ${esc(x.n)}">+</button></span>` : ""}
-        ${x.d ? `<button type="button" class="b dg" data-res="roll" data-id="${x.id}" ${x.m && x.u >= x.m ? "disabled" : ""}>${dieIc(x.d)}${esc(x.d)}</button>` : ""}`}</div>`]);
+        ${x.d ? `<span class="dg">${dieIc(x.d)}${esc(x.d)}</span>` : ""}`}</div>`]);
   }
   function resForm(b, m){
     if(!canEdit(b)) return "";
@@ -6391,14 +6311,6 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     if(a === "plus" && x.u) await resSet(b, id, x.u - 1);
     if(a === "del") await saveHero(b, {res: d.own.some(o => o.id === id) ? {...d, own: d.own.filter(o => o.id !== id)} : {...d, off: d.off.concat(id)}});
     if(a === "back") await saveHero(b, {res: {...d, off: []}});
-    if(a === "roll"){
-      const r = rollDice(x.d), ed = canEdit(b), patch = {};
-      if(ed && x.m) patch.res = {...d, u: {...d.u, [id]: x.u + 1}};
-      let note = x.m && ed ? `Лишилося ${x.m - x.u - 1} з ${x.m}` : "";
-      if(x.heal && ed){ const cur = curHp(b, m); if(!cur){ toast("З 0 хітів цим не скористатися."); return true; } patch.hpNow = Math.min(maxHp(m), cur + r.total); note = `Тепер ${patch.hpNow} з ${maxHp(m)} хітів. ` + note; }
-      if(Object.keys(patch).length && !await saveHero(b, patch)) return true;
-      renderHero(); showRoll(x.n, (x.heal ? "+" : "") + r.total, r.txt, note); return true;
-    }
     renderHero(); return true;
   }
   /* виснаження 2024: −2 до кожного кидка к20 і −5 футів швидкості за рівень, шостий рівень — смерть */
@@ -6411,19 +6323,13 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
   const condPatch = (b, c) => ({conds: [...((party[b.id] || {}).conds || []), c], ...(c === "incapacitated" || FAILS.includes(c) ? {conc: ""} : {})});
   const loud = (b, m) => { const a = wornArmor(b, m); return !!(a && a.st); }; // обладунок заважає скрадатися
   function condMode(b, kind){
-    const why = [], C = (b && (party[b.id] || {}).conds) || []; let up = adv > 0, dn = adv < 0; if(kind === "ste"){ kind = "chk"; if(b && loud(b, eff(b))){ dn = true; why.push("важкий обладунок"); } }
+    const why = [], C = (b && (party[b.id] || {}).conds) || []; let up = false, dn = false; if(kind === "ste"){ kind = "chk"; if(b && loud(b, eff(b))){ dn = true; why.push("важкий обладунок"); } }
     C.forEach(c => { const v = (CONDR[c] || {})[kind]; if(v){ if(v > 0) up = true; else dn = true; why.push(lc((kbFind("conditions", c) || {}).n)); } });
     const auto = /^s[01]$/.test(kind || "") && C.some(c => FAILS.includes(c)), e = b && kind ? exhOf(b) : 0;
     return {mode: up === dn ? 0 : up ? 1 : -1, pen: -2 * e, why: [why.length ? "через: " + why.join(", ") : "", e ? `виснаження −${2 * e}` : "", auto ? "зі станом героя цей кидок провалюється автоматично" : ""].filter(Boolean).join("; ")};
   }
   /* стріли й болти */
   const AMMO = [[/арбалет/i, /болт/i, "Болтів"], [/лук/i, /^стріл/i, "Стріл"], [/пращ/i, /^кул.*пращ/i, "Куль"], [/мушкет|пістол/i, /^кул.*вогнеп/i, "Куль"], [/трубк/i, /^голк/i, "Голок"]];
-  async function spendAmmo(b, name){
-    const a = AMMO.find(x => x[0].test(name)); if(!a || !canEdit(b)) return "";
-    const iv = inv(b), items = clone(iv.items), i = items.findIndex(x => a[1].test(x.n) && !/футляр/i.test(x.n)); if(i < 0) return `${a[2]} у сумці немає`;
-    const left = items[i].q - 1; if(left > 0) items[i].q = left; else items.splice(i, 1);
-    return await saveHero(b, {items, gold: iv.gold}) ? `${a[2]} лишилося: ${left}` : "";
-  }
   /* гаманець: «-5 ср» платить, «+12 зм» додає, решту рахує сайт */
   const COIN = {"мм": 1, "ср": 10, "ем": 50, "зм": 100, "пм": 1000};
   function coins(s){ let t = 0, ok = false; const r = String(s).replace(/(\d+(?:[.,]\d+)?)\s*(мм|ср|ем|зм|пм)?/gi, (_, n, c) => { t += parseFloat(n.replace(",", ".")) * COIN[(c || "зм").toLowerCase()]; ok = true; return ""; }); return ok && !/[a-zа-яіїєґ0-9]/i.test(r) ? Math.round(t) : String(s).trim() ? null : 0; }
@@ -6438,13 +6344,6 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
   }
   // універсальна зброя: другий кубик для двох рук
   function twoHand(a, w){ const p = String(a[2]).split(" / "); if(p[1]){ const t = p[1].trim(), k = p[0].match(/[+−–-]\s*\d+$/); return /[+−–-]\s*\d+$/.test(t) || !k ? t : t + k[0]; } const v = w && (w.p || "").match(/Універсальна \((\d+к\d+)\)/); return v ? a[2].replace(/\d*к\d+/, v[1]) : ""; }
-  /* вибір кола комірки */
-  function pickSlot(b, x){
-    const s = slotsOf(b), m = eff(b), l = Object.keys(s).map(Number).sort((a, c) => a - c).filter(k => k >= x.l && s[k].u < s[k].m); if(l.length < 2) return false;
-    const el = $("#roll"); clearTimeout(showRoll.t); showRoll.re = null;
-    el.innerHTML = `<div class="pks"><b>${esc(x.n)}: яка комірка?</b><p>${l.map(k => `<button type="button" class="re" data-castl="${x.id}" data-l="${k}">${k} коло${x.up ? ", " + esc(spellFx(m, x, k).show) : ""}</button>`).join("")}</p></div><button type="button" data-rollclose aria-label="Закрити">×</button>`;
-    el.classList.remove("on"); void el.offsetWidth; el.classList.add("on"); return true;
-  }
   /* ---------- число пояснює себе, рівень, спорядження, риси, вибір заклинань ---------- */
   let sh = null, FT = null, fxSrc = "";
   const feats24 = () => FT || (FT = JSON.parse($("#featdata").textContent));
@@ -6503,7 +6402,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
       if(r.shl) add(r.shl.n, m.shield ? "у руці" : "із сумки", signed((toNum(r.shl.ac) || 2) + (r.shl.mb || 0)));
       if(+m.acx) add("Інші бонуси", "з редактора", signed(+m.acx)); bon("ac"); return {title: RKEY.ac, cur: toNum(m.ac), total: r.ac, R, k};
     }
-    if(k === "init"){ add(st(1), "бонус характеристики", signed(md(1))); if(r.alert) add("Талант «Пильність»", "бонус майстерності", signed(r.prof)); bon("init"); return {title: RKEY.init, cur: toNum(m.init), total: r.init, R, k, roll: "init", s: 1}; }
+    if(k === "init"){ add(st(1), "бонус характеристики", signed(md(1))); if(r.alert) add("Талант «Пильність»", "бонус майстерності", signed(r.prof)); bon("init"); return {title: RKEY.init, cur: toNum(m.init), total: r.init, R, k, s: 1}; }
     if(k === "hp"){
       if(r.c){ add("Перший рівень", `повна кістка к${r.c.hd}`, r.c.hd); if(r.L > 1) add(`Рівні з 2 по ${r.L}`, `середнє к${r.c.hd}, по ${r.c.hd / 2 + 1}`, signed((r.c.hd / 2 + 1) * (r.L - 1))); add(st(2), "за кожен рівень", signed(md(2) * r.L)); if(r.dwarf) add("Дворфська міцність", "+1 за рівень", signed(r.L)); }
       bon("hp"); return {title: RKEY.hp, cur: toNum(m.hp), total: r.hp, R, k, note: "Якщо хіти на рівнях кидали кубиком, різниця нормальна."};
@@ -6512,8 +6411,9 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     if(k === "prof"){ add(`${r.L} рівень`, "росте на 5, 9, 13 і 17 рівнях", signed(r.prof)); return {title: RKEY.prof, cur: profOf(m), total: r.prof, R, k, s: 1}; }
     if(k === "speed"){ const e = exhOf(b); add("Записано в листі", m.speed, toNum(m.speed)); if(r.arm && r.arm.str && +m.stats[0][1] < r.arm.str) add(r.arm.n, `треба Сила ${r.arm.str}`, "−10"); if(e) add("Виснаження", `рівень ${e}`, signed(-5 * e)); return {title: "Швидкість", cur: toNum(m.speed), total: null, R, k, text: m.speed}; }
     if(k === "dc"){ const i = CAST[clsKey(m, CAST)]; add("Основа", "", 8); add("Бонус майстерності", "", signed(profOf(m))); add(i == null ? "Найкраща характеристика розуму" : st(i), "бонус характеристики", signed(castMod(m))); return {title: "СК ваших заклинань", cur: 8 + profOf(m) + castMod(m), total: null, R, k, info: 1}; }
-    if(z = k.match(/^sk-(.+)/)){ const s = SK.find(x => x[0] === z[1]), v = (m.sk || {})[s[0]] || 0; add(st(s[2]), "бонус характеристики", signed(md(s[2]))); add(v === 2 ? "Експертиза" : v ? "Володіння" : "Без володіння", v ? `бонус майстерності${v === 2 ? " двічі" : ""}` : "", signed(profOf(m) * v)); if((m.skx || {})[s[0]]) add("Особливість класу", "", signed(m.skx[s[0]])); return {title: s[1], cur: skill(m, s), total: null, R, k, s: 1, roll: k, sk: v}; }
-    if(z = k.match(/^sv(\d)/)){ const i = +z[1], v = svProf(m).includes(i); add(st(i), "бонус характеристики", signed(md(i))); add(v ? "Володіння" : "Без володіння", "", signed(v ? profOf(m) : 0)); bon("save"); return {title: "Рятівний кидок: " + m.stats[i][0], cur: save(m, i), total: null, R, k, s: 1, roll: k, sv: v ? 1 : 0}; }
+    if(z = k.match(/^sk-(.+)/)){ const s = SK.find(x => x[0] === z[1]), v = (m.sk || {})[s[0]] || 0; add(st(s[2]), "бонус характеристики", signed(md(s[2]))); add(v === 2 ? "Експертиза" : v ? "Володіння" : "Без володіння", v ? `бонус майстерності${v === 2 ? " двічі" : ""}` : "", signed(profOf(m) * v)); if((m.skx || {})[s[0]]) add("Особливість класу", "", signed(m.skx[s[0]])); return {title: s[1], cur: skill(m, s), total: null, R, k, s: 1, sk: v}; }
+    if(z = k.match(/^ab(\d)/)){ add(st(+z[1]), "від числа відняти 10 і поділити навпіл", signed(md(+z[1]))); return {title: m.stats[z[1]][0], cur: md(+z[1]), total: null, R, k, s: 1}; }
+    if(z = k.match(/^sv(\d)/)){ const i = +z[1], v = svProf(m).includes(i); add(st(i), "бонус характеристики", signed(md(i))); add(v ? "Володіння" : "Без володіння", "", signed(v ? profOf(m) : 0)); bon("save"); return {title: "Рятівний кидок: " + m.stats[i][0], cur: save(m, i), total: null, R, k, s: 1, sv: v ? 1 : 0}; }
     if(z = k.match(/^atk(\d+)/)){ const a = m.attacks[+z[1]]; if(!a) return null; const w = KB().weapons.find(x => normN(x.n) === normN(a[0])); if(!w) return {title: a[0], cur: toNum(a[1]), total: null, R: [{n: "Записано вручну", t: "такої зброї немає в довіднику", v: a[1]}], k, s: 1, info: 1};
       const e = weaponAttack(m, w), i = w.fin ? (md(1) >= md(0) ? 1 : 0) : w.rng ? 1 : 0; add(st(i), w.fin ? "фехтувальна: краща з двох" : "бонус характеристики", signed(md(i))); add("Бонус майстерності", "", signed(profOf(m))); if(w.mb) add("Магія зброї", "", signed(w.mb));
       return {title: a[0] + ": атака", cur: toNum(a[1]), total: toNum(e[1]), R, k, s: 1, dmg: [a[2], e[2]], atk: +z[1], e}; }
@@ -6530,8 +6430,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
         ${x.sk != null ? `<div class="seg3" role="group" aria-label="Володіння">${["Немає","Володіння","Експертиза"].map((l, i) => `<button type="button" class="b" data-sh="sk" data-v="${i}" aria-pressed="${x.sk === i}">${l}</button>`).join("")}</div>` : ""}
         ${x.sv != null ? `<div class="seg3" role="group" aria-label="Володіння">${["Немає","Володіння"].map((l, i) => `<button type="button" class="b" data-sh="sv" data-v="${i}" aria-pressed="${x.sv === i}">${l}</button>`).join("")}</div>` : ""}
         ${["ac","init","hp","passive"].includes(x.k) ? `<form class="shf" data-shf="bon"><h3>Додати бонус</h3><div><input name="n" placeholder="Звідки, напр. благословення" aria-label="Звідки бонус" maxlength="60" required><input name="v" type="number" min="-20" max="50" value="1" aria-label="Скільки" required><button type="submit" class="b">Додати</button></div></form>` : ""}
-        ${RKEY[x.k] || x.k === "speed" ? `<form class="shf" data-shf="num"><h3>Вписати своє</h3><div><input name="v" value="${esc(x.text != null ? x.text : f(x.cur))}" aria-label="Своє значення" required><button type="submit" class="b">Записати</button></div></form>` : ""}`}
-      ${x.roll && canRoll() ? `<button type="button" class="link" data-sh="roll" data-r="${x.roll}">Кинути к20 ${f(x.cur)}</button>` : ""}`;
+        ${RKEY[x.k] || x.k === "speed" ? `<form class="shf" data-shf="num"><h3>Вписати своє</h3><div><input name="v" value="${esc(x.text != null ? x.text : f(x.cur))}" aria-label="Своє значення" required><button type="submit" class="b">Записати</button></div></form>` : ""}`}`;
   }
 
   /* --- 3. підвищення рівня --- */
@@ -6721,7 +6620,6 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     const gz = t.closest("[data-gear]"); if(gz && sh){ await gearDo(sh.b, gz.dataset.gear, gz.dataset.id); if(gz.dataset.gear !== "noatt") closeSh(); else drawSh(); return; }
     const z = t.closest("[data-sh]"); if(!z || !sh) return; const b = sh.b, m = eff(b), a = z.dataset.sh, id = z.dataset.id;
     if(a === "close"){ closeSh(); return; }
-    if(a === "roll"){ const k = z.dataset.r; closeSh(); const q = explain(b, m, k); check(k === "init" ? `${shortName(m)}: ініціатива` : q.title, q.cur, k === "init" ? "init" : k.startsWith("sv") ? "s" + k[2] : "chk"); return; }
     if(a === "take"){ const x = explain(b, m, sh.k); if(x.atk != null){ const l = clone(m.attacks); l[x.atk] = x.e; await setCard(b, {attacks: l}); } else { const p = {[sh.k]: x.s ? signed(x.total) : String(x.total)}; await setCard(b, p); if(sh.k === "hp" && toNum(hpNow(b, eff(b))) > x.total) await saveHero(b, {hpNow: x.total}); } }
     if(a === "bondel") await change(b, d => { d.fx = {...fxOf(b), own: fxOf(b).own.filter(f => f.id !== id)}; });
     if(a === "sk") await change(b, (d, c) => { const k = sh.k.slice(3), s = {...(m.sk || {})}; if(+z.dataset.v) s[k] = +z.dataset.v; else delete s[k]; c.sk = s; });
@@ -7255,7 +7153,6 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
       if(t.closest("#phSave")){ const {b, url, pos, fresh} = photo; const ok = await saveHero(b, fresh ? {portrait: url, ppos: pos} : {ppos: pos}); closePhoto(); if(ok) toast("Фото збережено. Його вже бачать усі."); return; }
       if(t.closest("#phBack")){ const b = photo.b, d = Object.assign({}, party[b.id]); delete d.portrait; delete d.ppos; const ok = await putHero(b, d); closePhoto(); if(ok) toast("Повернуто початкове фото."); return; }
     }
-    if(t.closest("[data-rollclose]")){ $("#roll").classList.remove("on"); return; }
     if(z = t.closest("[data-way]")){ wayOn = z.dataset.way; renderMap(); return; }
     if(t.closest("[data-maplock]")){ toast("Карта ще в розробці. Майстер відкриє її пізніше."); return; }
     if(view === "#deskview" && isDM() && t.closest("#deskview") && (await adminClick(t) || await deskClick(t))) return;
@@ -7269,28 +7166,8 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
       if(z = t.closest("[data-setsk]")){ const sk = {...(m.sk || {})}, k = z.dataset.setsk, v = ((sk[k] || 0) + 1) % 3; if(v) sk[k] = v; else delete sk[k]; await setCard(hero, {sk}); renderHero(); return; }
       if(z = t.closest("[data-setsv]")){ const i = +z.dataset.setsv, l = svProf(m); await setCard(hero, {sv: l.includes(i) ? l.filter(x => x !== i) : l.concat(i)}); renderHero(); return; }
       if(t.closest("[data-allsk]")){ allSkills = !allSkills; renderHero(); return; }
-      if(z = t.closest("[data-adv]")){ adv = +z.dataset.adv; renderHero(); return; }
       if(z = t.closest("[data-sptab]")){ spTab = z.dataset.sptab; renderHero(); return; }
       if(z = t.closest("[data-bagcat]")){ bagCat = z.dataset.bagcat; renderHero(); return; }
-      if(z = t.closest("[data-check]")){
-        const k = z.dataset.check;
-        if(k === "init") check(`${shortName(m)}: ініціатива`, toNum(m.init) || 0, "init");
-        else if(k.startsWith("sk-")){ const s = SK.find(x => x[0] === k.slice(3)); check(s[1], skill(m, s), s[0] === "ste" ? "ste" : "chk"); }
-        else if(k.startsWith("sv")) check(`Рятівний кидок: ${m.stats[k[2]][0]}`, save(m, +k[2]), "s" + k[2]);
-        else check(`Перевірка: ${m.stats[k[2]][0]}`, ab(m, +k[2]), "chk");
-        return;
-      }
-      if(z = t.closest("[data-atk]")){
-        const a = m.attacks[+z.dataset.atk]; if(wornShield(hero, m) && AMMO.some(q => q[0].test(a[0])) && isTwo(wpBy(a[0]) || {})) return toast("Ця зброя дворучна, заважає щит. Спершу зніміть його."); const b = hero, id = hero.id + z.dataset.atk;
-        const go = x => { crit = x.r === 20 ? id : "";
-          showRoll(a[0] + ", атака", x.total, x.txt, [x.r === 20 ? "Критичний удар! Наступний кидок шкоди подвоїть кубики" : x.r === 1 ? "Натуральна 1: промах" : "", am, x.why].filter(Boolean).join(". "), {b, x, go}); };
-        const am = await spendAmmo(b, a[0]); go(rollD20(toNum(a[1]) || 0, "atk")); renderHero(); return;
-      }
-      if(z = t.closest("[data-dmg]")){
-        const a = m.attacks[+z.dataset.dmg], c = crit === hero.id + z.dataset.dmg, x = rollDice(z.dataset.two ? twoHand(a, KB().weapons.find(w => w.n === a[0])) : a[2], 0, c); crit = "";
-        if(x) showRoll(a[0] + ", шкода", x.total, x.txt, c ? "Критичний удар: кубики подвоєно" : lc(a[3])); renderHero(); return;
-      }
-      if(z = t.closest("[data-cast]")){ ev.preventDefault(); await castSpell(z.dataset.cast, !!z.dataset.rit); return; }
       if(t.closest("[data-unconc]")){ await saveHero(hero, {conc: ""}); renderHero(); return; }
       if(z = t.closest("[data-uncond]")){ await saveHero(hero, {conds: ((party[hero.id] || {}).conds || []).filter(c => c !== z.dataset.uncond)}); renderHero(); return; }
     }
@@ -7354,7 +7231,6 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     const hp = t.closest("[data-hp]");
     if(hp && hero){ const dn = +hp.dataset.hp < 0; if(dn && !curHp(hero, eff(hero)) && !thpOf(hero)) return; await applyHp(hero, dn ? "-1" : "+1"); if(hero) renderHero(); return; }
     if(await vitClick(t) || await resClick(t) || await sheetClick(t, ev)) return;
-    const cl = t.closest("[data-castl]"); if(cl && hero){ await castSpell(cl.dataset.castl, false, +cl.dataset.l); return; }
     const ex = t.closest("[data-exh]"); if(ex && hero){ const b = hero; await saveHero(b, {exh: Math.max(0, Math.min(6, exhOf(b) + +ex.dataset.exh))}); renderHero(); return; }
     const pip = t.closest("[data-slot]");
     if(pip && hero){
@@ -7582,7 +7458,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
       const a = e.dataset.desk;
       if(a !== "end") endArm = false;
       if(a === "next") nextTurn();
-      if(a === "party"){ adv = 0; P.members.forEach(b => { if(!desk.ini.list.some(x => x.id === b.id)) desk.ini.list.push({u: uid(), k: "h", id: b.id, n: rollD20(toNum(eff(b).init) || 0, "init", b).total}); }); startIni(); saveDesk(true); renderDesk(); }
+      if(a === "party"){ P.members.forEach(b => { if(!desk.ini.list.some(x => x.id === b.id)) desk.ini.list.push({u: uid(), k: "h", id: b.id, n: rollD20(toNum(eff(b).init) || 0, "init", b).total}); }); startIni(); saveDesk(true); renderDesk(); }
       if(a === "end"){ if(!endArm){ endArm = true; renderDesk(); setTimeout(() => { if(endArm){ endArm = false; if(view === "#deskview" && !typing()) renderDesk(); } }, 4000); } else { endArm = false; desk.ini = {list: [], turn: "", round: 0}; saveDesk(true); renderDesk(); } }
       if((a === "mark" || a === "undo") && !busy){
         const p = deskPath(), i = done(p.id); busy = true;
@@ -8538,7 +8414,7 @@ function atkMode(A, T, near) {
     const tab = f || set ? `<div class="tab">${f ? pip("Дія" + (f.k ? ` ×${f.k}` : ""), f.a && !f.k) + pip("Бонусна", f.b) + pip("Реакція", f.x) + (t.lm ? pip(`Легендарні ${Math.max(0, t.lm - (f.la || 0))}`, (f.la || 0) >= t.lm) : "") + `<span>Рух ${left * FT} фт${cs.includes("prone") ? ", лежачи вдвічі дорожче" : ""}</span>` : ""}${set ? `<span class="set">${esc(set)}</span>` : ""}${f && f.un && (G.dm || f.un === 1) ? `<button type="button" class="lk" data-gundo1="${t.id}">Скасувати рух</button>` : ""}${f && !my && !G.dm ? `<label class="ck"><input type="checkbox" data-gopt="asR" ${asRe(t) ? "checked" : ""}> Як реакцію</label>` : ""}</div>` : "";
     const old = e.querySelector(".sc"), x0 = old && e.dataset.t === t.id ? old.scrollLeft : 0, act = document.activeElement, fx = act && act.id === "gtXd"; e.dataset.t = t.id; const k = hp && hp[1] ? Math.max(0, Math.min(100, hp[0] / hp[1] * 100)) : 100;
     e.innerHTML = `${mod}<button type="button" class="med" style="--hp:${k}%" ${b ? `data-gsheet="${b.id}"` : ""} aria-label="${esc(nameOf(t))}" data-tip="${esc(nameOf(t))}" data-sub="${b ? "лист героя" : ""}">${b ? thumb(b) : t.img ? pic1(t.img, t.ik) : `<span class="noimg">${esc(nameOf(t)[0] || "?")}</span>`}${ac ? `<span class="ac">${gi("shield", 32)}<b>${ac}</b></span>` : ""}${hp ? `<span class="hx">${hp[0]} / ${hp[1]}</span>` : ""}</button>
-      <div class="str">${tab}${f ? `<div class="mvl"><i style="width:${all ? left / all * 100 : 0}%"></i></div>` : ""}<div class="sc">${g.join(`<i class="dv"></i>`)}</div><div class="bigs"><button type="button" class="big" data-gmo aria-pressed="${!!G.mo}" data-tip="Налаштувати кидок" data-sub="перевага, додаткова шкода">${gi("dice-fire", 26)}<span>Кидок</span></button>${b ? `<button type="button" class="big" data-gsheet="${b.id}">${gi("scroll-unfurled", 26)}<span>Лист</span></button>` : ""}${mags ? `<button type="button" class="big" data-gbook>${gi("spell-book", 26)}<span>Книга</span></button>` : ""}<button type="button" class="big" data-gtool="dice">${ti("dice", 26)}<span>Кубики</span></button></div></div>
+      <div class="str">${tab}${f ? `<div class="mvl"><i style="width:${all ? left / all * 100 : 0}%"></i></div>` : ""}${mags ? `<button type="button" class="gbk" data-gbook aria-label="Книга заклинань">${gi("spell-book", 30)}<span>Книга заклинань</span></button>` : ""}<div class="sc">${g.join(`<i class="dv"></i>`)}</div><div class="bigs"><button type="button" class="big" data-gmo aria-pressed="${!!G.mo}" data-tip="Налаштувати кидок" data-sub="перевага, додаткова шкода">${gi("dice-fire", 26)}<span>Кидок</span></button>${b ? `<button type="button" class="big" data-gsheet="${b.id}">${gi("scroll-unfurled", 26)}<span>Лист</span></button><button type="button" class="big" data-gsheet="${b.id}" data-gtab="bag" aria-label="Інвентар">${gi(TABI.bag, 26)}<span>Інвентар</span></button>` : ""}<button type="button" class="big" data-gtool="dice">${ti("dice", 26)}<span>Кубики</span></button></div></div>
       ${G.fight && f && !G.fight.step ? `<button type="button" class="endt" data-gend ${my ? "" : "disabled"} aria-label="Завершити хід">${gi("hourglass", 34)}<span class="hx">${my ? "Завершити" : "Чекайте"}</span></button>` : `<span class="cap"></span>`}`; e.classList.remove("hidden"); hydrate(e); const n = e.querySelector(".sc"); n.scrollLeft = x0; if(fx){ const i = $("#gtXd"); if(i){ i.focus(); i.setSelectionRange(9, 9); } }
     if(G.bk) bookDraw();
   }
@@ -9184,9 +9060,9 @@ function atkMode(A, T, near) {
     if(b = q("[data-gbcast]")){ const t = dockT(), a = G.acts.find(x => x.id === b.dataset.gbcast); if(t && a){ bookOff(); startAim(t, a, +b.dataset.lv || undefined); } return true; } return !!q("#gtBk");
   }
   // лист відкриваємо тією самою сторінкою в рамці: працює все, що й на сайті, а стіл під нею не переривається
-  function sheet(id){
-    const e = $("#gtSh"); if(!e) return; if(!id || (!e.classList.contains("hidden") && e.dataset.h === id)){ e.classList.add("hidden"); return; } const b = heroOf(id); if(!b) return; const u = location.pathname + "?sheet=1#hero-" + id; e.dataset.h = id; let f = e.querySelector("iframe");
-    if(!f){ e.innerHTML = `<header><h2></h2><b class="yt hidden">Ваш хід</b><button type="button" class="x" data-gshx aria-label="Закрити лист">×</button></header><iframe title="Лист героя"></iframe>`; f = e.querySelector("iframe"); f.src = u; } else if(f.contentWindow.location.hash !== "#hero-" + id) f.contentWindow.location.hash = "hero-" + id;
+  function sheet(id, tab){
+    const e = $("#gtSh"); if(!e) return; const doc = () => (e.querySelector("iframe") || {}).contentDocument, tb = tab && doc() && doc().querySelector(`[data-htab="${tab}"]`); if(!id || (!e.classList.contains("hidden") && e.dataset.h === id && (!tab || (tb && tb.getAttribute("aria-pressed") === "true")))){ e.classList.add("hidden"); return; } const b = heroOf(id); if(!b) return; const u = location.pathname + "?sheet=1" + (tab ? "&tab=" + tab : "") + "#hero-" + id; e.dataset.h = id; let f = e.querySelector("iframe");
+    if(!f){ e.innerHTML = `<header><h2></h2><b class="yt hidden">Ваш хід</b><button type="button" class="x" data-gshx aria-label="Закрити лист">×</button></header><iframe title="Лист героя"></iframe>`; f = e.querySelector("iframe"); f.src = u; } else { if(f.contentWindow.location.hash !== "#hero-" + id) f.contentWindow.location.hash = "hero-" + id; if(tb) tb.click(); }
     e.querySelector("h2").textContent = shortName(eff(b)); e.classList.remove("hidden"); fightBar();
   }
   /* підказки: мишка наводить, палець тримає */
@@ -9245,7 +9121,7 @@ function atkMode(A, T, near) {
   const R1 = () => $("#tableview");
   R1().addEventListener("click", async e => {
     const q = s => e.target.closest(s), D = (s, k) => { const b = q(s); return b ? b.dataset[k] : null; }; let b, v; if(!G) return; const d = o => send(o), t = G.toks.get(G.sel);
-    tip(); if(bookClick(q, D)) return; if(b = q("[data-gsheet]")) return sheet(b.dataset.gsheet); if(q("[data-gshx]")) return sheet(); if(q("[data-gmo]")){ G.mo = !G.mo; return actBar(); }
+    tip(); if(bookClick(q, D)) return; if(b = q("[data-gsheet]")) return sheet(b.dataset.gsheet, b.dataset.gtab); if(q("[data-gshx]")) return sheet(); if(q("[data-gmo]")){ G.mo = !G.mo; return actBar(); }
     if(q("[data-gtb]")){ $(".gtb").classList.toggle("topen"); return; } if(q("[data-gmapt]")){ $("#gtFl").classList.toggle("hidden"); return; }
     if(b = q("[data-gtool]")) return setTool(b.dataset.gtool);
     if(b = q("[data-gside]")){ G.side = G.side === b.dataset.gside ? "" : b.dataset.gside; G.ed = null; G.de = null; G.dv = ""; return sidePanel(); } if(q("[data-gsx]")){ G.side = ""; return sidePanel(); }
