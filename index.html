@@ -7859,13 +7859,22 @@ function atkMode(A, T, melee) {
   let tN = null, tT = 0, tAt = 0;
   const testNet = async (body) => { const url = tableUrl; if(!url) throw 0; if(!tN || tN.url !== url || Date.now() > tN.till){ const r = await fetch(url + "/login", {method: "POST", body: JSON.stringify({token: await store.token()})}); if(!r.ok) throw 0; tN = {url, s: (await r.json()).s, till: Date.now() + 36e5}; } const r = await fetch(url + "/th", {method: body === undefined ? "GET" : "POST", headers: {authorization: "Bearer " + tN.s}, ...(body === undefined ? {} : {body})}); if(!r.ok){ tN = null; throw 0; } return r.json(); };
   const flush = () => { clearTimeout(tT); tT = setTimeout(async () => { const o = thD; if(!o) return; try{ await testNet(JSON.stringify(o)); if(thD === o) thD = null; }catch(e){ toast("Зміни тестового героя ще не збережено, пробую знову."); tT = setTimeout(flush, 5000); } }, 350); };
-  testPush = d => { const {portrait, ppos, ...o} = d; if(!send({t: "th", d: o})){ thD = o; flush(); } };
-  testPull = async () => { if(thD || Date.now() - tAt < 4000) return; tAt = Date.now(); try{ const {d} = await testNet(); if(thD || !isTester()) return; if(JSON.stringify(d || null) === JSON.stringify(party.tester || null)) return; if(d) party.tester = d; else delete party.tester; soft(); }catch(e){} };
+  // лист тестового героя поверх столу не має власного зв'язку: стіл віддає йому кожну зміну, а правки з листа зберігає сам
+  const toSheet = () => { const f = $("#gtSh iframe"); if(f && f.contentWindow) f.contentWindow.postMessage({fdvTh: party.tester || null}, location.origin); };
+  addEventListener("message", e => {
+    if(e.origin !== location.origin || !e.data || e.data.fdvTh === undefined) return; const d = e.data.fdvTh;
+    if(EMB){ if(e.source !== parent) return; if(d) party.tester = d; else delete party.tester; return soft(); }
+    const f = $("#gtSh iframe"); if(!f || e.source !== f.contentWindow) return; if(d === "?") return toSheet();
+    if(!d || typeof d !== "object" || !canEdit(TESTER)) return; party.tester = d; testPush(d); refreshHeroes();
+  });
+  if(EMB) parent.postMessage({fdvTh: "?"}, location.origin);
+  testPush = d => { const {portrait, ppos, ...o} = d; if(EMB) return parent.postMessage({fdvTh: o}, location.origin); toSheet(); if(!send({t: "th", d: o})){ thD = o; flush(); } };
+  testPull = async () => { if(EMB) return parent.postMessage({fdvTh: "?"}, location.origin); if(thD || Date.now() - tAt < 4000) return; tAt = Date.now(); try{ const {d} = await testNet(); if(thD || !isTester()) return; if(JSON.stringify(d || null) === JSON.stringify(party.tester || null)) return; if(d) party.tester = d; else delete party.tester; soft(); }catch(e){} };
   const ON = {
-    need(){ if(G.dm) snapUp(); }, nopol(){ gmsg("Полігон ще не готовий. Зачекайте, поки майстер його поставить."); }, th(d){ if(d.d) party.tester = d.d; else delete party.tester; refreshHeroes(); },
+    need(){ if(G.dm) snapUp(); }, nopol(){ gmsg("Полігон ще не готовий. Зачекайте, поки майстер його поставить."); }, th(d){ if(d.d) party.tester = d.d; else delete party.tester; toSheet(); refreshHeroes(); },
     hello(d){
       if(!d.obs){ gmsg(G.dm ? "Сервер стола старий. Завантажте нові файли в репозиторій fandelver-stil, і за хвилину стіл запрацює." : "Майстер саме оновлює стіл. Зачекайте трохи."); G.old = true; return; }
-      G.old = false; G.off0 = d.now - Date.now(); const chg = !G.scene || G.scene.id !== d.scene.id, had = G.maps.size; G.scene = d.scene; G.active = d.active; G.scenes = d.scenes; G.size = d.size; G.me = d.me; G.may = d.me.may; G.hs = d.hs; G.pause = d.pause; G.rest = d.rest || []; if(d.th !== undefined){ if(thD){ party.tester = thD; send({t: "th", d: thD}); thD = null; } else if(d.th) party.tester = d.th; else delete party.tester; } G.tf = d.tf; if(d.need && G.dm) snapUp(); G.lib0 = d.lib; if(d.info) G.info = d.info;
+      G.old = false; G.off0 = d.now - Date.now(); const chg = !G.scene || G.scene.id !== d.scene.id, had = G.maps.size; G.scene = d.scene; G.active = d.active; G.scenes = d.scenes; G.size = d.size; G.me = d.me; G.may = d.me.may; G.hs = d.hs; G.pause = d.pause; G.rest = d.rest || []; if(d.th !== undefined){ if(thD){ party.tester = thD; send({t: "th", d: thD}); thD = null; } else if(d.th) party.tester = d.th; else delete party.tester; toSheet(); } G.tf = d.tf; if(d.need && G.dm) snapUp(); G.lib0 = d.lib; if(d.info) G.info = d.info;
       G.maps = new Map(d.maps.map(m => { m.fog = bin(m.fog); fogBuild(m); return [m.id, m]; })); if(chg){ if(G.aim) aimOff(); bookOff(); winOff(); G.wnd = null; wndBox(); G.toks.clear(); G.drag = null; G.obsel = ""; G.nk = d.scene.night ? 1 : 0; G.anim = []; G.ink.clear(); }
       G.obs = new Map(d.obs.map(o => [o.id, o])); obCh({k: "w"}); setToks(d.toks, true); if(d.scene.tr) G.toks.forEach(t => { if(t.k !== "h" && fall(t) && !t.out) t.out = 1; }); if(G.sel && !G.toks.has(G.sel)) G.sel = ""; G.fight = d.fight; G.songs = d.songs; G.pend = d.pend || []; setWx(d.scene, chg);
       if(chg || (!had && G.maps.size) || !G.cam) home();
