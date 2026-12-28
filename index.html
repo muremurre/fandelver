@@ -6242,17 +6242,17 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
       ${ds.st ? `<p>Герой без тями, але вже не помирає. Нова шкода знову почне кидки.</p>` : dead ? `<p>Повернути його може лише магія. Коли це станеться, впишіть нові хіти.</p>` : `<p>У бою на столі кубик кидається сам на початку вашого ходу: 10 і більше успіх, менше провал. Поза столом позначте результат тут.</p>`}
       ${ds.st ? "" : `<div class="dsg">${dots("s", "Успіхи")}${dots("f", "Провали")}</div>`}
       ${ds.st || dead || !ed ? "" : `<div class="dsb"><button type="button" class="b" data-vit="stab">Стабілізували</button></div>`}</div>`;
-    const rest = restOpen !== b.id || !ed ? "" : `<div class="restp"><h2>Короткий відпочинок</h2><p>Щонайменше година спокою. Кістки хітів кидаються на столі, коли майстер оголошує короткий відпочинок.</p>
+    const rest = restOpen !== b.id || !isDM() ? "" : `<div class="restp"><h2>Короткий відпочинок</h2><p>Щонайменше година спокою. Кістки хітів кидаються на столі, коли майстер оголошує короткий відпочинок.</p>
       <div class="hdr"><span>Кістки хітів <b>${left} з ${lvlOf(m)}</b></span><button type="button" class="b" data-vit="endshort">Завершити</button></div>
       ${cur >= max ? `<p>Хіти повні, лікуватися не треба.</p>` : left ? "" : `<p>Кістки скінчилися. Вони повернуться після довгого відпочинку.</p>`}</div>`;
     return `${death}<div class="vit"><label class="vt"><span>Тимчасові хіти</span><input id="thpIn" value="${t || ""}" placeholder="0" inputmode="numeric" autocomplete="off" ${ed ? "" : "disabled"}></label>
-      <button type="button" class="vi ${on ? "on" : ""}" data-vit="insp" aria-pressed="${on}" ${ed ? "" : "disabled"}><i aria-hidden="true"></i><span>Героїчне натхнення<small>${on ? "є, можна перекинути к20 на столі" : "немає"}</small></span></button>
-      ${ed ? `<button type="button" class="b" data-vit="short" aria-expanded="${restOpen === b.id}">Короткий відпочинок</button><button type="button" class="b" data-vit="long">Довгий відпочинок</button>` : ""}</div>${rest}`;
+      <button type="button" class="vi ${on ? "on" : ""}" data-vit="insp" aria-pressed="${on}" ${isDM() ? "" : "disabled"}><i aria-hidden="true"></i><span>Героїчне натхнення<small>${on ? "є, можна перекинути к20 на столі" : isDM() ? "немає" : "немає, дає майстер"}</small></span></button>
+      ${isDM() ? `<button type="button" class="b" data-vit="short" aria-expanded="${restOpen === b.id}">Короткий відпочинок</button><button type="button" class="b" data-vit="long">Довгий відпочинок</button>` : ""}</div>${rest}`;
   }
   async function vitClick(t){
     if(!hero) return false; const b = hero, d = t.closest("[data-ds]"), z = t.closest("[data-vit]");
     if(d){ const k = d.dataset.ds[0], i = +d.dataset.ds[1], ds = dsOf(b), nx = {...ds, [k]: ds[k] === i ? i - 1 : i}; if(nx.s >= 3 && nx.f < 3){ nx.s = nx.f = 0; nx.st = 1; } await saveHero(b, {ds: nx}); renderHero(); return true; }
-    if(!z) return false; const a = z.dataset.vit;
+    if(!z) return false; const a = z.dataset.vit; if(a !== "stab" && !isDM()) return true;   // натхнення й відпочинок дає лише майстер
     if(a === "insp"){ await saveHero(b, {insp: !inspOf(b)}); renderHero(); }
     if(a === "short"){ if(!curHp(b, eff(b))) toast("З 0 хітів відпочити не можна. Спершу героя треба підлікувати."); else { restOpen = restOpen === b.id ? "" : b.id; renderHero(); } }
     if(a === "long") await longRest(b);
