@@ -5856,6 +5856,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
   async function putHero(b, d){
     if(!canEdit(b)){ toast(preview ? "Ви дивитесь як гравець. Поверніться, щоб змінювати." : player ? "Ваш ключ змінює лише вашого героя." : "Щоб змінювати героя, увійдіть за ключем."); return false; }
     if(!okP && b.id !== "tester"){ toast(WAIT); return false; }
+    if((d.items || []).some(x => x.bq)){ const p = withP(b, d, () => packOf(b)); d = {...d, items: d.items.map((x, i) => { const {bq, ...o} = x; return p.l[i] ? {...o, bq: p.l[i]} : o; })}; }
     const old = party[b.id] || {}, l = logEntry(b, old, d); if(jobNow) d.jl = [...(d.jl || []).slice(-14), jobNow]; party[b.id] = d;
     if(b.id === "tester"){ testPush(d); return true; }
     try{ await store.saveHero(b.id, d, l); return true; }
@@ -6076,7 +6077,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     return `<div class="htop ${tune ? "tuning" : ""}">${hpBlock(b, m)}
         <div class="four ${tune ? "tune" : ""}">${tune
           ? tn("ac", m.ac, "КБ") + tn("init", m.init, "Ініціатива") + tn("hp", m.hp, "Макс. хітів") + tn("passive", m.passive, "Пасивне сприйняття") + `<label class="w2"><input data-f="speed" class="cbin" value="${esc(m.speed)}" aria-label="Швидкість"><span>Швидкість</span></label>`
-          : cell(m.ac, "КБ", "ac", gi("shield", 72)) + cell(m.init, "Ініціатива", "init", use("k20", 74)) + cell(exhOf(b) && +walk ? Math.max(0, walk - 5 * exhOf(b)) : walk, same ? "Хода й політ" : fly ? `Хода, політ ${fly[1]}` : "Швидкість", "speed", gi(fly ? "feathered-wing" : "walking-boot", 72)) + cell(m.passive, "Пасивне сприйняття", "passive", gi("all-seeing-eye", 72))}</div></div>
+          : cell(m.ac, "КБ", "ac", gi("shield", 72)) + cell(m.init, "Ініціатива", "init", use("k20", 74)) + cell(+walk ? spdOf(b, m, +walk) : walk, loadOf(b, m).over ? "Перевантаження" : same ? "Хода й політ" : fly ? `Хода, політ ${spdOf(b, m, +fly[1])}` : "Швидкість", "speed", gi(fly ? "feathered-wing" : "walking-boot", 72)) + cell(m.passive, "Пасивне сприйняття", "passive", gi("all-seeing-eye", 72))}</div></div>
       <div class="abs">${m.stats.map(([k,sc],i) => tune
           ? `<div class="abt"><span>${k}</span><b>${esc(sc)}</b><i><button type="button" data-ab="${i}" data-d="-1" aria-label="${k}: мінус 1">−</button><button type="button" data-ab="${i}" data-d="1" aria-label="${k}: плюс 1">+</button></i></div>`
           : `<button type="button" data-why="ab${i}" class="${+sc === best ? "hi" : ""}" aria-label="${k} ${signed(ab(m,i))}: звідки число">${use(+sc === best ? "shB" : "shA", 92)}<span><u>${k}</u><u class="sm">${k.slice(0, 3)}</u></span><b>${signed(ab(m,i))}</b><small>${esc(sc)}</small></button>`).join("")}</div>${tune ? `<p class="hs-hint">Зміни зберігаються одразу.</p>` : ""}`;
@@ -6146,11 +6147,13 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     return "other";
   }
   function tabBag(b, m){
-    const iv = inv(b), known = iv.items.filter(x => x.w != null), weight = known.reduce((a,x) => a + x.q * x.w, 0), cap = (+m.stats[0][1] || 10) * 15, un = iv.items.length - known.length, att = gearOf(b, m).att;
+    const iv = inv(b), known = iv.items.filter(x => x.w != null), {pk, w: weight, cap, over} = loadOf(b, m), un = iv.items.length - known.length, att = gearOf(b, m).att;
     return `<div class="bagh"><label class="purse">${gi("two-coins", 36)}<input id="gold" type="text" value="${esc(iv.gold)}" placeholder="25 зм 4 ср" aria-label="Гаманець" title="Напишіть -5 ср, щоб заплатити, або +12 зм, щоб додати"></label><div class="attn" title="Магічні речі, на які налаштовано героя"><span>Налаштування ${att.length} з 3</span>${[0,1,2].map(i => `<i class="gem ${att[i] ? "" : "used"}"></i>`).join("")}</div></div>
       ${canEdit(b) ? `<p class="condx">У гаманці пишіть «-5 ср», щоб заплатити, або «+12 зм», щоб додати.</p>` : ""}
-      <div class="load"><span>Вага ${num(weight)} з ${cap} фнт</span><span>${un ? `ще ${un} без ваги` : `вільно ${num(Math.max(0, cap - weight))}`}</span></div>
+      <div class="load"><span>Вага ${num(weight)} з ${cap} фнт</span><span>${over ? `зайве ${num(weight - cap)} фнт` : un ? `ще ${un} без ваги` : `вільно ${num(cap - weight)}`}</span></div>
       <div class="hp load-b" aria-hidden="true"><i style="width:${Math.min(100, weight / cap * 100)}%"></i></div>
+      ${over ? `<p class="condx" role="status"><b>Перевантаження:</b> швидкість не більша за 5 фт, доки не скинете зайву вагу.</p>` : ""}
+      ${pk.cap ? `<div class="load"><span>У магічній сумці ${num(pk.w)} з ${pk.cap} фнт</span><span>на героя не тисне</span></div><div class="hp load-b" aria-hidden="true"><i style="width:${pk.w / pk.cap * 100}%"></i></div>` : ""}
       <form class="additem" id="addItem"><input id="bagQ" name="n" type="text" value="${esc(bagQ)}" placeholder="Знайти або додати предмет" autocomplete="off" aria-label="Знайти або додати предмет"><input name="q" type="number" min="1" value="1" aria-label="Кількість"><input name="w" type="number" min="0" step="0.05" placeholder="вага" aria-label="Вага за штуку, фунтів"><button type="submit" class="b f">Додати</button></form>
       <div class="chips">${[["all","Усе"],["arms","Зброя й броня"],["use","Витратне"],["other","Інше"]].map(([k,l]) => `<button type="button" class="${bagCat === k ? "on" : ""}" data-bagcat="${k}" aria-pressed="${bagCat === k}">${l}</button>`).join("")}<button type="button" data-kbopen="items">+ З довідника</button><button type="button" data-fgnew="weapons">+ Своя річ</button></div>
       <div id="bagList">${bagList(b)}</div>`;
@@ -6163,12 +6166,13 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
       <p class="rars">${["Звичайна","Незвичайна","Рідкісна","Дуже рідкісна","Легендарна"].map((n, i) => `<span><i class="r${i}"></i>${n}</span>`).join("")}</p>`;
   }
   function itemCard(b, m, {x, k}){
-    const it = itemOf(x.n), ed = canEdit(b), ai = m.attacks.findIndex(a => normN(a[0]) === normN(x.n)), at = m.attacks[ai];
+    const it = itemOf(x.n), ed = canEdit(b), ai = m.attacks.findIndex(a => normN(a[0]) === normN(x.n)), at = m.attacks[ai], pk = packOf(b), inb = pk.l[k], bag = BAGCAP[magId(x.n)], ins = bag ? inv(b).items.map((y, i) => pk.l[i] ? `${y.n}${pk.l[i] > 1 ? " ×" + pk.l[i] : ""}` : "").filter(Boolean) : [];
     return `<article class="card fr it" data-n="${esc(x.n)}"><header>${itemTile(x.n, {cls: "xl"})}<div><h2>${esc(x.n)}</h2><p>${esc(it ? kbMeta(it.t, it.x).replace(/^./, c => c.toUpperCase()) : "Своя річ")}</p>
-        <p>${esc(x.q)} шт${x.w == null ? `, вага за шт <input class="iwt" data-iw="${k}" inputmode="decimal" placeholder="фнт" aria-label="Вага за штуку: ${esc(x.n)}">` : ", " + num(x.q * x.w) + " фнт"}</p></div></header>
+        <p>${esc(x.q)} шт${x.w == null ? `, вага за шт <input class="iwt" data-iw="${k}" inputmode="decimal" placeholder="фнт" aria-label="Вага за штуку: ${esc(x.n)}">` : ", " + num(x.q * x.w) + " фнт"}${inb ? `, у магічній сумці${x.q > 1 ? ` ${inb} шт` : ""}` : ""}</p></div></header>
+      ${bag ? `<p>${ins.length ? `Усередині: ${esc(ins.join(", "))}.` : "Усередині порожньо. Виберіть річ і натисніть «У магічну сумку»: її вага не тиснутиме на героя."}</p>` : ""}
       ${it ? `<details class="itx"><summary>Опис і правила</summary>${kbBody(it.t, it.x)}</details>` : ""}
       ${ed && it && MGB[it.x.id] ? `<label class="mgb">${/Обладунок/.test(it.x.cat) ? "Яка це броня?" : "Яка це зброя?"}<select data-mgb="${k}"><option value="">Виберіть, щоб користуватися</option>${MGB[it.x.id].map(([n, a]) => `<option value="${esc(n)}">${esc(a)}</option>`).join("")}</select></label>` : ""}
-      <div class="ita">${at ? `${toNum(at[1]) == null ? "" : `<button type="button" class="b hit" data-why="atk${ai}" aria-label="Атака ${esc(at[1])}: звідки число">${signed(toNum(at[1]))}</button>`}${/к\d/.test(at[2]) ? `<span class="dg">${dieIc(at[2])}${esc(at[2].split(" / ")[0])}</span>` : ""}` : ""}${ed ? wearBtn(b, m, x.n) : ""}
+      <div class="ita">${at ? `${toNum(at[1]) == null ? "" : `<button type="button" class="b hit" data-why="atk${ai}" aria-label="Атака ${esc(at[1])}: звідки число">${signed(toNum(at[1]))}</button>`}${/к\d/.test(at[2]) ? `<span class="dg">${dieIc(at[2])}${esc(at[2].split(" / ")[0])}</span>` : ""}` : ""}${ed ? wearBtn(b, m, x.n) : ""}${ed && pk.cap && inb < x.q && !NOBAG.includes(magId(x.n)) ? `<button type="button" class="b" data-inv="pack" data-i="${k}">У магічну сумку</button>` : ""}${ed && inb ? `<button type="button" class="b" data-inv="unpack" data-i="${k}">Вийняти</button>` : ""}
         <span class="itq"><button type="button" class="b" data-inv="dec" data-i="${k}" aria-label="Менше: ${esc(x.n)}">−</button><button type="button" class="b" data-inv="inc" data-i="${k}" aria-label="Більше: ${esc(x.n)}">+</button><button type="button" class="link idl" data-inv="del" data-i="${k}" aria-label="Прибрати: ${esc(x.n)}">Викинути</button></span></div></article>`;
   }
   function tabBio(b, m){
@@ -6412,7 +6416,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     }
     if(k === "passive"){ const s = SK.find(x => x[0] === "perc"), v = (m.sk || {}).perc || 0; add("Основа", "", 10); add(st(4), "бонус характеристики", signed(md(4))); if(v) add("Навичка «Сприйняття»", v === 2 ? "експертиза" : "володіння", signed(r.prof * v)); if((m.skx || {}).perc) add("Особливість", "", signed(m.skx.perc)); bon("passive"); return {title: RKEY.passive, cur: toNum(m.passive), total: r.passive, R, k}; }
     if(k === "prof"){ add(`${r.L} рівень`, "росте на 5, 9, 13 і 17 рівнях", signed(r.prof)); return {title: RKEY.prof, cur: profOf(m), total: r.prof, R, k, s: 1}; }
-    if(k === "speed"){ const e = exhOf(b); add("Записано в листі", m.speed, toNum(m.speed)); if(r.arm && r.arm.str && +m.stats[0][1] < r.arm.str) add(r.arm.n, `треба Сила ${r.arm.str}`, "−10"); if(e) add("Виснаження", `рівень ${e}`, signed(-5 * e)); return {title: "Швидкість", cur: toNum(m.speed), total: null, R, k, text: m.speed}; }
+    if(k === "speed"){ const e = exhOf(b); add("Записано в листі", m.speed, toNum(m.speed)); if(r.arm && r.arm.str && +m.stats[0][1] < r.arm.str) add(r.arm.n, `треба Сила ${r.arm.str}`, "−10"); if(e) add("Виснаження", `рівень ${e}`, signed(-5 * e)); if(loadOf(b, m).over) add("Перевантаження", "несе понад Силу × 15 фунтів", "не більше 5"); return {title: "Швидкість", cur: toNum(m.speed), total: null, R, k, text: m.speed}; }
     if(k === "dc"){ const i = CAST[clsKey(m, CAST)]; add("Основа", "", 8); add("Бонус майстерності", "", signed(profOf(m))); add(i == null ? "Найкраща характеристика розуму" : st(i), "бонус характеристики", signed(castMod(m))); return {title: "СК ваших заклинань", cur: 8 + profOf(m) + castMod(m), total: null, R, k, info: 1}; }
     if(z = k.match(/^sk-(.+)/)){ const s = SK.find(x => x[0] === z[1]), v = (m.sk || {})[s[0]] || 0; add(st(s[2]), "бонус характеристики", signed(md(s[2]))); add(v === 2 ? "Експертиза" : v ? "Володіння" : "Без володіння", v ? `бонус майстерності${v === 2 ? " двічі" : ""}` : "", signed(profOf(m) * v)); if((m.skx || {})[s[0]]) add("Особливість класу", "", signed(m.skx[s[0]])); return {title: s[1], cur: skill(m, s), total: null, R, k, s: 1, sk: v}; }
     if(z = k.match(/^ab(\d)/)){ add(st(+z[1]), "від числа відняти 10 і поділити навпіл", signed(md(+z[1]))); return {title: m.stats[z[1]][0], cur: md(+z[1]), total: null, R, k, s: 1}; }
@@ -6493,6 +6497,27 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
   // що вдягнено: записане в місцях плюс налаштовані речі, які мають своє місце
   function slOf(b){ const w = wornOf(b), o = {}; Object.entries(w.sl || {}).forEach(([k, l]) => { const v = l.filter(n => inBagN(b, n)); if(v.length) o[k] = v; }); w.att.filter(n => inBagN(b, n)).forEach(n => { const k = slotFor(n); if(k && !(o[k] || []).some(q => normN(q) === normN(n)) && (o[k] || []).length < (k === "ring" ? 2 : 1)) (o[k] = o[k] || []).push(n); }); return o; }
   function wornNames(b, m){ const g = gearOf(b, m); return new Set([g.arm && g.arm.n, g.shl && g.shl.n, ...g.h, ...g.att, ...Object.values(slOf(b)).flat()].filter(Boolean).map(normN)); }
+  /* магічні сумки: у речі x.bq це скільки її штук лежить усередині; понад ліміт, вдягнене чи без сумки лишається на героєві */
+  // shortcut: місткість усіх сумок спільна й лише у фунтах, без кишень ранця й кубічних футів; розділити, якщо знадобиться об'єм
+  const BAGCAP = {"bag-of-holding": 500, "handy-haversack": 900}, NOBAG = [...Object.keys(BAGCAP), "bag-of-devouring", "portable-hole", "efficient-quiver"];
+  const magId = n => (magBy(n) || {}).id || "";
+  function wornQ(b, m, n){ const g = gearOf(b, m), i = itemOf(n), k = [normN(n), i && normN(i.x.n)], c = l => l.filter(q => q && k.includes(normN(q))).length; return Math.max(c([g.arm && g.arm.n]), c([g.shl && g.shl.n]), c(g.h), c(g.att), c(Object.values(slOf(b)).flat())); }
+  function packOf(b){
+    const m = eff(b), its = inv(b).items, cap = its.reduce((a, x) => a + x.q * (BAGCAP[magId(x.n)] || 0), 0); let w = 0;
+    const l = its.map(x => { if(!cap || !x.bq || x.w == null || NOBAG.includes(magId(x.n))) return 0; const n = Math.max(0, Math.min(x.bq, x.q - wornQ(b, m, x.n), x.w ? Math.floor((cap - w) / x.w + 1e-9) : Infinity)); w += n * x.w; return n; });
+    return {cap, w, l};
+  }
+  // навантаження: речі без ваги не рахуються; понад Силу × 15 фунтів швидкість не більша за 5 футів (правила 2024)
+  function loadOf(b, m){ const pk = packOf(b), w = inv(b).items.reduce((a, x) => a + x.q * (x.w || 0), 0) - pk.w, cap = (+m.stats[0][1] || 10) * 15; return {pk, w, cap, over: w > cap + 1e-6}; }
+  const spdOf = (b, m, v) => Math.min(loadOf(b, m).over ? 5 : Infinity, Math.max(0, v - 5 * exhOf(b)));
+  async function packDo(b, k, put){
+    const iv = inv(b), items = clone(iv.items), x = items[k], p = packOf(b), had = p.l[k];
+    if(put && x.w == null) return toast("Спершу вкажіть вагу речі.");
+    if(put && x.q - wornQ(b, eff(b), x.n) <= had) return toast("Спершу зніміть річ з героя.");
+    x.bq = put ? Math.min(x.q, had + (x.w ? Math.floor((p.cap - p.w) / x.w + 1e-9) : x.q)) : 0;
+    if(put && x.bq <= had) return toast(`Не вміститься: у магічній сумці вільно ${num(p.cap - p.w)} фнт.`);
+    if(await saveHero(b, {items, gold: iv.gold})){ const now = packOf(b).l[k]; toast(put ? `У магічній сумці: ${x.n}${x.q > 1 ? `, ${now} з ${x.q}` : ""}` : `Вийнято: ${x.n}`); }
+  }
   const acLine = (b, m) => { const g = gearOf(b, m), p = [g.arm && `${lc(g.arm.n)} ${armorAC(g.arm, ab(m, 1))}`, g.shl && `${lc(g.shl.n)} ${(toNum(g.shl.ac) || 2) + (g.shl.mb || 0)}`].filter(Boolean); return `<button type="button" class="acb" data-why="ac">КБ <b>${esc(m.ac)}</b></button>${p.length ? `<span>${esc(p.join(", "))}</span>` : ""}`; };
   function dollHTML(b, m, mid){
     const g = gearOf(b, m), sl = slOf(b), it = {...sl, armor: g.arm ? [g.arm.n] : [], shield: g.shl ? [g.shl.n] : [], hand: g.h}, two = g.h.some(n => isTwo(wpBy(n)));
@@ -7182,6 +7207,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     }
     const ib = t.closest("[data-inv]");
     if(ib && hero){
+      if(ib.dataset.inv === "pack" || ib.dataset.inv === "unpack"){ await packDo(hero, +ib.dataset.i, ib.dataset.inv === "pack"); renderHero(); return; }
       const iv = inv(hero), items = clone(iv.items), k = +ib.dataset.i;
       if(ib.dataset.inv === "inc") items[k].q++;
       if(ib.dataset.inv === "dec"){ items[k].q--; if(items[k].q <= 0) items.splice(k,1); }
@@ -8276,7 +8302,7 @@ function atkMode(A, T, near) {
   function hsOf(b){
     const m = eff(b), d = party[b.id] || {}, [day, dark] = eyesHero(b, m), tx = [m.extra, m.traits].join(". "), grab = k => dtypes((tx.match(new RegExp("(?:" + k + ")[^:.;]{0,20}:\\s*([^.]+)", "ig")) || []).join(" ").replace(/^[^:]+:/, "")), race = m.race || "";
     const res = new Set(grab("спротив|опір|стійкість до")); if(/двор?ф|дварф/i.test(race)) res.add("pois"); if(/тифлінг/i.test(race)) res.add("fire"); if(/дампір/i.test(race) && /некрот/i.test(tx)) res.add("necr");
-    return {id: b.id, n: shortName(m), hp: curHp(b, m), max: maxHp(m), ac: toNum(m.ac) || 10, ini: toNum(m.init) || 0, spd: Math.max(0, (toNum(m.speed) || 30) - 5 * exhOf(b)), sv: [0,1,2,3,4,5].map(i => save(m, i)), str: ab(m, 0), thp: thpOf(b), pb: profOf(m), ath: skill(m, SK.find(q => q[0] === "ath")), acr: skill(m, SK.find(q => q[0] === "acr")), rc: rcOf(b, m), std: loud(b, m) ? 1 : 0, stl: skill(m, SK.find(q => q[0] === "ste")), thf: thief(b), res: [...res], imm: grab("імунітет"), vul: grab("вразливість"), day, dark, conds: d.conds || [], conc: d.conc || "", exh: exhOf(b), insp: inspOf(b) ? 1 : 0, hd: [hdDie(m), ab(m, 2), hdLeft(b, m)], cp: coins(inv(b).gold), ds: d.ds ? dsOf(b) : null};
+    return {id: b.id, n: shortName(m), hp: curHp(b, m), max: maxHp(m), ac: toNum(m.ac) || 10, ini: toNum(m.init) || 0, spd: spdOf(b, m, toNum(m.speed) || 30), sv: [0,1,2,3,4,5].map(i => save(m, i)), str: ab(m, 0), thp: thpOf(b), pb: profOf(m), ath: skill(m, SK.find(q => q[0] === "ath")), acr: skill(m, SK.find(q => q[0] === "acr")), rc: rcOf(b, m), std: loud(b, m) ? 1 : 0, stl: skill(m, SK.find(q => q[0] === "ste")), thf: thief(b), res: [...res], imm: grab("імунітет"), vul: grab("вразливість"), day, dark, conds: d.conds || [], conc: d.conc || "", exh: exhOf(b), insp: inspOf(b) ? 1 : 0, hd: [hdDie(m), ab(m, 2), hdLeft(b, m)], cp: coins(inv(b).gold), ds: d.ds ? dsOf(b) : null};
   }
   // досяжність у клітинках: зброя в руках, а якщо не вказано, то вся з листа
   function rcOf(b, m){ const h = gearOf(b, m).h, l = (h.length ? h : m.attacks.map(a => a[0])).map(wpBy); return l.some(w => w && /Досяжність/.test(w.p || "")) ? 2 : 1; }
