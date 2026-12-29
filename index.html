@@ -807,8 +807,8 @@ input,select,textarea,button,output{font-variant-numeric:lining-nums!important}
 #fgIc{border:0;background:none;padding:0;position:relative}#fgIc:hover .tl{--e:var(--bz)}.fgi small{display:block;text-align:center;color:var(--ink-2);font-size:15px;margin-top:4px}
 *{font-variant-numeric:lining-nums!important}
 .robar{margin:0 0 18px}
-@media (min-width:901px){.hs-hp label{grid-column:2}.ro .hs-hp{grid-template-columns:0 1fr 0}}
-@media (max-width:900px){.ro .hs-hp,.ro .hmini .hs-hp{grid-template-columns:1fr}.ro .hs-hp label{grid-column:1}.robar{flex-wrap:wrap}.robar span{flex:1 1 200px}.robar .b{width:100%}}
+@media (min-width:901px){.hs-hp label{grid-column:2}.nodm .hs-hp{grid-template-columns:0 1fr 0}}
+@media (max-width:900px){.nodm .hs-hp,.nodm .hmini .hs-hp{grid-template-columns:1fr}.nodm .hs-hp label{grid-column:1}.robar{flex-wrap:wrap}.robar span{flex:1 1 200px}.robar .b{width:100%}}
 /* гість без ключа: дивиться, але не кидає */
 .nr #charview :disabled{cursor:default;opacity:1;filter:none}
 @media (min-width:901px){.acts .sp .d{grid-column:4;justify-self:center}}
@@ -839,6 +839,8 @@ input,select,textarea,button,output{font-variant-numeric:lining-nums!important}
 .tl .bg{position:absolute;left:3px;bottom:3px;width:36%;height:36%;min-width:15px;min-height:15px;display:grid;place-items:center;border-radius:3px;background:#0b0908e6;color:#f0c46a;font:600 14px/1 var(--body);font-style:normal}.tl .bg .gi{width:92%;height:92%}.tl .bg.n{width:auto;padding:0 3px}.tl .bg.t{left:auto;right:3px;bottom:auto;top:3px;color:var(--c)}.tl.xl .bg{font-size:20px;left:7px;bottom:7px}.tl.xl .bg.t{left:auto;bottom:auto;right:7px;top:7px}
 .mgb{display:grid;gap:6px;margin:0 0 12px}.mgb select{width:100%;min-height:44px}
 .mgb select{background:#120d0a;color:var(--ink);border:1px solid #7a5a33;font:17px var(--body);padding:0 10px}
+/* хіти, комірки й здібності міняє лише стіл або майстер */
+.nodm #charview [data-hp],.nodm [data-slots],.nodm .rsn button{display:none!important}.nodm #charview :is(#hpIn,#thpIn,.pip):disabled{opacity:1;filter:none;pointer-events:none;-webkit-text-fill-color:currentColor}
 /* ігровий стіл */
 #tableview{flex:1;min-height:0}
 .on-table .colophon{display:none}
@@ -6049,9 +6051,9 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
   // «7» задає значення, «-3» чи «+2» змінює поточне
   const hpInput = (v, cur) => { const s = String(v).trim().replace(/[−–]/g, "-"), n = parseInt(s); return isNaN(n) ? cur : /^[+-]/.test(s) ? cur + n : n; };
 
-  // лист лише показує: кидки й закляття живуть на столі. Без ключа не можна й позначати витрачене
-  const ROLLS = "[data-res],[data-resi],[data-vit],[data-ds]";
-  const lockRolls = () => { if(!canRoll()) document.querySelectorAll(ROLLS.split(",").map(q => "#charview " + q).join(",")).forEach(e => { e.disabled = true; }); };
+  // лист лише показує: хіти, комірки й витрачені здібності міняє стіл або майстер, гравець сам не може
+  const ROLLS = "[data-res],[data-resi],[data-vit],[data-ds],[data-hp],#hpIn,#thpIn,[data-slot],[data-slots],[data-exh],[data-f=hp]";
+  const lockRolls = () => { document.body.classList.toggle("nodm", !isDM()); if(!isDM()) document.querySelectorAll(ROLLS.split(",").map(q => "#charview " + q).join(",")).forEach(e => { e.disabled = true; }); };
   let spSel = "", bagSel = "";
   const hpBlock = (b, m) => `<div class="hs-hp"><button type="button" data-hp="-1" data-s="−" aria-label="Мінус 1 хіт">−</button>
         <label><input id="hpIn" style="width:${Math.max(1, String(curHp(b,m)).length) * .56 + .2}em" value="${curHp(b,m)}" autocomplete="off" aria-label="Поточні хіти"><button type="button" class="mxh" data-why="hp" aria-label="Звідки максимум хітів">з ${esc(m.hp)} хітів</button>${thpOf(b) ? `<em class="thp" title="Тимчасові хіти">+${thpOf(b)}</em>` : ""}</label>
@@ -6236,10 +6238,10 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
   }
   const vitTags = (b, m) => { const d = dsOf(b), t = thpOf(b); return [curHp(b, m) ? "" : d.f >= 3 ? "загинув" : d.st ? "без тями, стабільний" : `при смерті: успіхів ${d.s}, провалів ${d.f}`, t ? `тимчасових хітів ${t}` : "", exhOf(b) ? `виснаження ${exhOf(b)}` : "", inspOf(b) ? "натхнення" : ""].filter(Boolean); };
   function vitals(b, m){
-    const ed = canEdit(b), cur = curHp(b, m), max = maxHp(m), ds = dsOf(b), left = hdLeft(b, m), t = thpOf(b), on = inspOf(b);
+    const ed = isDM(), cur = curHp(b, m), max = maxHp(m), ds = dsOf(b), left = hdLeft(b, m), t = thpOf(b), on = inspOf(b);
     const dots = (k, l) => `<div class="dsr ${k}"><span>${l}</span>${[1,2,3].map(i => `<button type="button" data-ds="${k}${i}" ${ed ? "" : "disabled"} class="${ds[k] >= i ? "on" : ""}" aria-label="${l}: ${i}" aria-pressed="${ds[k] >= i}"></button>`).join("")}</div>`;
     const dead = ds.f >= 3, death = cur || !max ? "" : `<div class="death ${dead ? "dead" : ds.st ? "st" : ""}" role="group" aria-label="Рятівні кидки від смерті"><h2>${dead ? "Герой загинув" : ds.st ? "Стан стабільний" : "На межі смерті"}</h2>
-      ${ds.st ? `<p>Герой без тями, але вже не помирає. Нова шкода знову почне кидки.</p>` : dead ? `<p>Повернути його може лише магія. Коли це станеться, впишіть нові хіти.</p>` : `<p>У бою на столі кубик кидається сам на початку вашого ходу: 10 і більше успіх, менше провал. Поза столом позначте результат тут.</p>`}
+      ${ds.st ? `<p>Герой без тями, але вже не помирає. Нова шкода знову почне кидки.</p>` : dead ? `<p>Повернути його може лише магія. Коли це станеться, майстер поставить нові хіти.</p>` : `<p>У бою на столі кубик кидається сам на початку вашого ходу: 10 і більше успіх, менше провал. Поза столом результат позначає майстер.</p>`}
       ${ds.st ? "" : `<div class="dsg">${dots("s", "Успіхи")}${dots("f", "Провали")}</div>`}
       ${ds.st || dead || !ed ? "" : `<div class="dsb"><button type="button" class="b" data-vit="stab">Стабілізували</button></div>`}</div>`;
     const rest = restOpen !== b.id || !isDM() ? "" : `<div class="restp"><h2>Короткий відпочинок</h2><p>Щонайменше година спокою. Кістки хітів кидаються на столі, коли майстер оголошує короткий відпочинок.</p>
@@ -6293,13 +6295,13 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
   const REST = {s: "короткий відпочинок", 1: "одне за короткий, усі за довгий", l: "довгий відпочинок"};
   // рядки здібностей: [тип дії, розмітка], щоб лист розклав їх по діях
   function resRows(b, m){
-    const ed = canEdit(b);
+    const ed = isDM();
     return resOf(b, m).map(x => [x.act, `<div class="row rs">${tile(ICA[x.id] || nameIcon(x.n) || "star-swirl", {cls: /бонусна/.test(x.act || "") ? "tb" : /реакція/.test(x.act || "") ? "tr" : ""})}<div><b>${esc(x.n)}</b><span>${esc([x.t || "", x.m ? "відновлює " + REST[x.r] : /дія|реакц/.test(x.act || "") ? "" : x.act].filter(Boolean).join(", "))}</span></div>
         ${resEdit && ed ? `<button type="button" class="link" data-res="del" data-id="${x.id}">Прибрати</button>` : `${x.m > 0 && x.m <= 6 ? `<span class="slot">${Array.from({length: x.m}, (_, i) => `<button type="button" class="pip ${i < x.u ? "used" : ""}" data-resi="${i}" data-id="${x.id}" aria-label="${esc(x.n)}, ${i + 1}${i < x.u ? ", витрачено" : ""}"></button>`).join("")}</span>` : x.m ? `<span class="rsn"><button type="button" class="b" data-res="minus" data-id="${x.id}" aria-label="Витратити 1: ${esc(x.n)}">−</button><b>${x.m - x.u}/${x.m}</b><button type="button" class="b" data-res="plus" data-id="${x.id}" aria-label="Повернути 1: ${esc(x.n)}">+</button></span>` : ""}
         ${x.d ? `<span class="dg">${dieIc(x.d)}${esc(x.d)}</span>` : ""}`}</div>`]);
   }
   function resForm(b, m){
-    if(!canEdit(b)) return "";
+    if(!isDM()) return "";
     return `<p class="resl"><button type="button" class="link" data-res="edit">${resEdit ? "Готово" : "Змінити здібності"}</button></p>${resEdit ? `<form id="resForm" class="resf"><input name="n" placeholder="Назва здібності" aria-label="Назва здібності" required maxlength="60"><input name="m" type="number" min="1" max="99" value="1" aria-label="Скільки разів"><select name="r" aria-label="Коли відновлюється"><option value="l">довгий відпочинок</option><option value="s">короткий відпочинок</option><option value="1">одне за короткий</option></select><button type="submit" class="b f">Додати</button>${resData(b).off.length ? `<button type="button" class="link" data-res="back">Повернути прибрані</button>` : ""}</form>` : ""}`;
   }
   const resSet = async (b, id, v) => { const d = resData(b); return saveHero(b, {res: {...d, u: {...d.u, [id]: v}}}); };
@@ -6316,7 +6318,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
   }
   /* виснаження 2024: −2 до кожного кидка к20 і −5 футів швидкості за рівень, шостий рівень — смерть */
   const exhOf = b => Math.max(0, Math.min(6, toNum((party[b.id] || {}).exh) || 0));
-  const exhHTML = b => { const e = exhOf(b); return !e && !canEdit(b) ? "" : `<div class="exh ${e ? "on" : ""}"><span>Виснаження</span>${canEdit(b) ? `<button type="button" class="b" data-exh="-1" aria-label="Зменшити виснаження" ${e ? "" : "disabled"}>−</button>` : ""}<b>${e}</b>${canEdit(b) ? `<button type="button" class="b" data-exh="1" aria-label="Збільшити виснаження" ${e < 6 ? "" : "disabled"}>+</button>` : ""}<small>${e >= 6 ? "Герой гине" : e ? `−${2 * e} до кидків к20, −${5 * e} фт швидкості` : "немає"}</small></div>`; };
+  const exhHTML = b => { const e = exhOf(b); return !e && !isDM() ? "" : `<div class="exh ${e ? "on" : ""}"><span>Виснаження</span>${isDM() ? `<button type="button" class="b" data-exh="-1" aria-label="Зменшити виснаження" ${e ? "" : "disabled"}>−</button>` : ""}<b>${e}</b>${isDM() ? `<button type="button" class="b" data-exh="1" aria-label="Збільшити виснаження" ${e < 6 ? "" : "disabled"}>+</button>` : ""}<small>${e >= 6 ? "Герой гине" : e ? `−${2 * e} до кидків к20, −${5 * e} фт швидкості` : "немає"}</small></div>`; };
   // які стани міняють кидок: atk — атака, chk — перевірка, init — ініціатива, s0…s5 — рятівний кидок
   const CONDR = {poisoned: {atk: -1, chk: -1, init: -1}, blinded: {atk: -1}, prone: {atk: -1}, restrained: {atk: -1, s1: -1}, frightened: {atk: -1, chk: -1, init: -1}, invisible: {atk: 1, init: 1}, incapacitated: {init: -1}};
   const FAILS = ["paralyzed", "petrified", "stunned", "unconscious"];
@@ -6421,7 +6423,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     return null;
   }
   function whyHTML(b, m){
-    const x = explain(b, m, sh.k), ed = canEdit(b), f = v => v == null ? "?" : x.s ? signed(v) : v; if(!x) return "";
+    const x = explain(b, m, sh.k), ed = canEdit(b) && (sh.k !== "hp" || isDM()), f = v => v == null ? "?" : x.s ? signed(v) : v; if(!x) return "";
     const bad = x.total != null && x.cur !== x.total, db = x.dmg && x.dmg[0] !== x.dmg[1] && Math.abs(dAvg(x.dmg[0]) - dAvg(x.dmg[1])) > .4;
     return `<div class="wh"><h2 id="shH">${esc(x.title)}</h2><b>${f(x.cur)}</b></div>
       <ul class="why">${x.R.map(r => `<li><div><b>${esc(r.n)}</b>${r.t ? `<span>${esc(r.t)}</span>` : ""}</div><b>${esc(r.v)}</b>${r.id && ed ? `<button type="button" class="idel" data-sh="bondel" data-id="${r.id}" aria-label="Прибрати: ${esc(r.n)}">×</button>` : ""}</li>`).join("")}${x.total != null ? `<li class="tot"><div><b>Разом за правилами</b></div><b>${f(x.total)}</b></li>` : ""}</ul>
@@ -7053,7 +7055,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
   const RF = [["prof","Бонус майстерності",r => signed(r.prof)],["ac","Клас броні",r => r.ac],["hp","Максимум хітів",r => r.hp],["hd","Кубик хітів",r => r.hd],["init","Ініціатива",r => signed(r.init)],["passive","Пасивне сприйняття",r => r.passive]];
   function edRefresh(first){
     const f = $("#cardEdit"); if(!f || !hero) return;
-    if(first){ const m = eff(hero); $("#edRules").innerHTML = RF.map(([k,l]) => `<div class="er"><label for="er-${k}">${l}</label><input id="er-${k}" name="${k}" value="${esc(m[k])}"><span id="erv-${k}"></span></div>`).join(""); }
+    if(first){ const m = eff(hero); $("#edRules").innerHTML = RF.map(([k,l]) => `<div class="er"><label for="er-${k}">${l}</label><input id="er-${k}" name="${k}" value="${esc(m[k])}" ${k === "hp" && !isDM() ? "readonly" : ""}><span id="erv-${k}"></span></div>`).join(""); }
     const m = draftOf(), r = ruleSheet(hero, m), sc = m.stats.map(x => x[1]), pb = pointBuy(sc, asiAt(r.L));
     sc.forEach((v, i) => $("#edm" + i).textContent = modOf(v));
     $("#clsOwn").classList.toggle("hidden", f.cls1.value !== "*");
