@@ -5830,6 +5830,8 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
     const m = Object.assign({}, b, c), pd = party[b.id] || {};
     m.pos = pd.ppos || (pd.portrait ? "50% 20%" : b.pos);
     if(c.scores) m.stats = b.stats.map((s,i) => [s[0], c.scores[i], modOf(c.scores[i])]);
+    // повністю однакові записи атак показуємо раз; з різними числами могли змінити вручну
+    if(m.attacks) m.attacks = m.attacks.filter((a, i, l) => l.findIndex(z => z.join("|") === a.join("|")) === i);
     if(pd.fx || pd.worn) m.svb = bonSum(b, "save");
     return m;
   }
@@ -7243,7 +7245,7 @@ $("#strip").innerHTML = P.members.map(b => { const m = eff(b); return `<a class=
         const patch = {items, gold: iv.gold};
         if(type === "weapons"){
           const c = Object.assign({}, (party[hero.id] && party[hero.id].card) || {});
-          c.attacks = (c.attacks || m.attacks).concat([weaponAttack(m, x)]);
+          if(!m.attacks.some(q => normN(q[0]) === normN(x.n))) c.attacks = m.attacks.concat([weaponAttack(m, x)]);
           patch.card = c;
         }
         await saveHero(hero, patch); toast(type === "weapons" ? `${x.n}: додано в інвентар і в атаки` : `Додано в інвентар: ${x.n}`);
